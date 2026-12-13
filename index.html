@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#3E2723" />
+  <title>ศูนย์รวมโครงการ | DEVON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['"IBM Plex Sans Thai"', '"IBM Plex Sans"', 'sans-serif'] },
+      colors: {
+        canvas:'#FAFAF9', surface:'#FFFFFF',
+        espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},
+        terracotta:{DEFAULT:'#D96B27',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},
+        ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}
+      }
+    }}};
+  </script>
+  <style>
+    :root{--bg-canvas:#FAFAF9;--bg-surface:#FFF;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#D96B27;--accent-yellow:#EAB308;--border-warm:#E7E2DE}
+    html{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:var(--bg-canvas);color:var(--ink-primary);-webkit-font-smoothing:antialiased}
+    body{line-height:1.65;caret-color:var(--accent-orange);overflow-x:hidden}
+    .app-shell{display:flex;min-height:100vh;width:100%}
+    #sidebar{position:sticky;top:0;height:100vh;height:100dvh;flex:0 0 18rem;overflow-y:auto;overscroll-behavior:contain}
+    .app-content{flex:1 1 0%;min-width:0}
+    #sidebar-close-btn{display:none}
+    @media(max-width:1023px){
+      .app-shell{display:block}
+      #sidebar{position:fixed;top:0;bottom:0;left:0;width:min(18rem,86vw);height:100vh;height:100dvh;max-height:100dvh;z-index:50;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.16)}
+      #sidebar.open{transform:translateX(0)}
+      #sidebar-close-btn{display:inline-flex}
+      #sidebar-backdrop{z-index:40}
+      body.menu-open{overflow:hidden}
+      .app-content{width:100%}
+    }
+    @media(min-width:1024px){
+      #sidebar{transform:none!important}
+      #sidebar-backdrop{display:none!important}
+    }
+    ::selection{background:#FEF9C3;color:#3E2723}
+    .tabular-nums{font-variant-numeric:tabular-nums}
+    ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#F5F2F0}::-webkit-scrollbar-thumb{background:#C7BCB6;border-radius:4px}::-webkit-scrollbar-thumb:hover{background:#5D4037}
+    :focus-visible{outline:2px solid #D96B27;outline-offset:2px}
+    .nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;transition:background .15s,color .15s}
+    .nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
+    .nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
+    .card{background:#fff;border:1px solid #E7E2DE;border-radius:12px;box-shadow:0 1px 2px rgba(62,39,35,.04)}
+    .status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+    .status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+    .status-progress{background:#FFF1E8;color:#B44B12;border:1px solid #D96B2740}
+    .status-review{background:#FEF9C3;color:#713F12;border:1px solid #EAB30880}
+    .status-planning{background:#EFEBE9;color:#5D4037;border:1px solid #5D403730}
+    .status-done{background:#F1F5F0;color:#426044;border:1px solid #9BB59B}
+    .kpi-icon{width:36px;height:36px;border-radius:9px;display:grid;place-items:center}
+    .progress-track{height:7px;background:#F0ECE9;border-radius:999px;overflow:hidden}.progress-fill{height:100%;border-radius:999px;background:#5D4037}
+    .progress-fill.warning{background:#D96B27}
+    .modal-backdrop{background:rgba(62,39,35,.48)}
+    @media(max-width:1023px){#sidebar{transform:translateX(-100%)}#sidebar.open{transform:translateX(0)}}
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-espresso">
+  <!-- Mobile header -->
+  <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
+    <div class="flex items-center gap-3">
+      <button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+      </button>
+      <div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div>
+    </div>
+    <span class="text-xs rounded-full bg-ochre-bg text-ochre-text px-2.5 py-1 font-medium">สุทธิก่อน VAT</span>
+  </header>
+  <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
+
+  <div class="app-shell">
+  <aside id="sidebar" aria-label="เมนูหลัก" class="bg-espresso text-white flex flex-col justify-between border-r border-espresso-light">
+    <div class="flex justify-end px-4 pt-3 lg:hidden">
+      <button id="sidebar-close-btn" type="button" aria-label="ปิดเมนู" class="items-center gap-2 rounded-lg px-3 py-2 text-sm text-white bg-espresso-light hover:bg-[#6D4C41] focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>
+        ปิดเมนู
+      </button>
+    </div>
+    <div>
+      <div class="px-6 py-5 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21"/></svg>
+          </div>
+          <div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div>
+        </div>
+      </div>
+      <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
+      <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+        <a class="nav-link active" href="01-project-hub-fixed.html" aria-current="page">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
+        </a>
+        <a class="nav-link" href="02-customer-requirements.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span>
+        </a>
+        <a class="nav-link" href="03-quotations.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span>
+        </a>
+        <a class="nav-link" href="04-standard-prices-vendors.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span>
+        </a>
+        <a class="nav-link" href="05-boq-cost-estimation.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span>
+        </a>
+        <a class="nav-link" href="06-procurement-budget-control.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span>
+        </a>
+        <a class="nav-link" href="07-project-cost-tracking.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span>
+        </a>
+        <a class="nav-link" href="08-document-approval-center.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
+          <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
+        </a>
+      </nav>
+    </div>
+    <div class="p-4 border-t border-white/10 space-y-3">
+      <div class="rounded-lg bg-espresso-light/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed">
+        <div class="font-medium text-white mb-1">เกณฑ์การแสดงผล</div>
+        <div>ยอดเงินทั้งหมดแสดงเป็น <strong class="text-ochre-bg font-medium">ราคาสุทธิก่อน VAT</strong> ไม่รวมภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย</div>
+      </div>
+      <div class="flex items-center gap-3 px-1">
+        <div class="w-9 h-9 rounded-full bg-espresso-light border border-white/20 grid place-items-center text-xs font-semibold">สช</div>
+        <div class="min-w-0"><div class="text-sm font-medium text-white">สมชาย วัฒนากุล</div><div class="text-xs text-[#D7CCC8]">หัวหน้างานและผู้อนุมัติ</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-content flex flex-col min-h-screen">
+    <header class="bg-surface border-b border-[#E7E2DE] px-5 sm:px-8 py-5">
+      <div class="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-xs text-espresso-light mb-1"><span>Workspace</span><span class="text-[#BCAFA9]">/</span><span class="text-terracotta-ink font-medium">ศูนย์รวมโครงการ</span></div>
+          <h1 class="text-2xl font-bold text-espresso leading-normal">ศูนย์รวมโครงการ</h1>
+          <p class="text-sm text-espresso-light mt-1">ภาพรวมสถานะ ความคืบหน้า และงบประมาณของทุกโครงการในองค์กร</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-canvas border border-[#E7E2DE] text-xs font-medium text-espresso-light"><span class="w-2 h-2 rounded-full bg-terracotta"></span>ข้อมูล ณ 10 ธ.ค. 2569 · 16:45 น.</div>
+          <button id="new-project-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-terracotta-ink hover:bg-terracotta-inkHover text-white text-sm font-semibold shadow-sm transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14m-7-7h14"/></svg>สร้างโครงการใหม่
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 px-5 sm:px-8 py-6 sm:py-7">
+      <div class="max-w-[1440px] mx-auto space-y-6">
+        <section aria-label="สรุปภาพรวมโครงการ">
+          <div class="flex items-center justify-between mb-3"><div><h2 class="font-semibold text-espresso">ภาพรวมการดำเนินงาน</h2><p class="text-xs text-espresso-light mt-0.5">สรุปข้อมูลโครงการทั้งหมดในระบบ</p></div><span class="text-xs text-espresso-light">ปีงบประมาณ 2569</span></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="card p-5">
+              <div class="flex justify-between items-start"><span class="text-sm text-espresso-light font-medium">โครงการทั้งหมด</span><span class="kpi-icon bg-espresso-soft text-espresso"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg></span></div>
+              <div class="mt-3 flex items-end gap-2"><span id="kpi-total" class="text-3xl font-bold tabular-nums">12</span><span class="text-xs text-espresso-light mb-1">โครงการ</span></div><div class="text-xs text-espresso-light mt-1">โครงการที่อยู่ในระบบทั้งหมด</div>
+            </article>
+            <article class="card p-5">
+              <div class="flex justify-between items-start"><span class="text-sm text-espresso-light font-medium">กำลังดำเนินการ</span><span class="kpi-icon bg-terracotta-soft text-terracotta-ink"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m5-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span></div>
+              <div class="mt-3 flex items-end gap-2"><span id="kpi-active" class="text-3xl font-bold tabular-nums">7</span><span class="text-xs text-espresso-light mb-1">โครงการ</span></div><div class="text-xs text-terracotta-ink mt-1 font-medium">อยู่ระหว่างก่อสร้างและติดตั้ง</div>
+            </article>
+            <article class="card p-5">
+              <div class="flex justify-between items-start"><span class="text-sm text-espresso-light font-medium">งบประมาณ BOQ รวม</span><span class="kpi-icon bg-espresso-soft text-espresso"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.8.9.7c1.2.9 3.1.9 4.2 0 1.2-.9 1.2-2.3 0-3.2-.6-.5-1.3-.7-2.1-.7s-1.5-.2-2-.7c-1.1-.9-1.1-2.3 0-3.2s2.9-.9 4 0l.4.3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span></div>
+              <div id="kpi-budget" class="mt-3 text-2xl font-bold tabular-nums tracking-tight">฿86,450,000.00</div><div class="text-xs text-espresso-light mt-1">ราคาสุทธิก่อน VAT</div>
+            </article>
+            <article class="card p-5">
+              <div class="flex justify-between items-start"><span class="text-sm text-espresso-light font-medium">รออนุมัติ / ตรวจสอบ</span><span class="kpi-icon bg-ochre-bg text-ochre-text"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.5 1.5m6.5-1.5a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></span></div>
+              <div class="mt-3 flex items-end gap-2"><span class="text-3xl font-bold tabular-nums">4</span><span class="text-xs text-espresso-light mb-1">รายการ</span></div><div class="text-xs text-ochre-text mt-1 font-medium">มีเอกสารรอการดำเนินการ</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+          <article class="card xl:col-span-2 p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div><h2 class="font-semibold text-espresso">ภาพรวมมูลค่าโครงการ</h2><p class="text-xs text-espresso-light mt-0.5">สัดส่วนงบประมาณตามสถานะโครงการ · ราคาสุทธิก่อน VAT</p></div>
+              <div class="text-right"><div class="text-xs text-espresso-light">มูลค่าโครงการรวม</div><div class="text-lg font-bold tabular-nums">฿86,450,000.00</div></div>
+            </div>
+            <div class="mt-5 flex h-3.5 w-full overflow-hidden rounded-full bg-[#F0ECE9]" aria-label="สัดส่วนมูลค่าโครงการตามสถานะ">
+              <div class="bg-terracotta" style="width:61%"></div><div class="bg-[#D6A34A]" style="width:24%"></div><div class="bg-[#9A8A80]" style="width:15%"></div>
+            </div>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-terracotta"></span><span class="text-espresso-light">กำลังดำเนินการ</span><strong class="ml-auto tabular-nums">61% · ฿52.73 ลบ.</strong></div>
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#D6A34A]"></span><span class="text-espresso-light">รอเริ่มงาน</span><strong class="ml-auto tabular-nums">24% · ฿20.75 ลบ.</strong></div>
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm bg-[#9A8A80]"></span><span class="text-espresso-light">เสร็จสิ้น</span><strong class="ml-auto tabular-nums">15% · ฿12.97 ลบ.</strong></div>
+            </div>
+          </article>
+          <article class="card p-5 sm:p-6">
+            <div class="flex items-center justify-between"><div><h2 class="font-semibold">งานที่ต้องติดตาม</h2><p class="text-xs text-espresso-light mt-0.5">รายการสำคัญในวันนี้</p></div><span class="text-xs font-semibold bg-ochre-bg text-ochre-text px-2 py-1 rounded-md">4 รายการ</span></div>
+            <div class="mt-4 space-y-3">
+              <div class="flex gap-3"><span class="mt-1 w-2 h-2 rounded-full bg-ochre shrink-0"></span><div class="min-w-0"><div class="text-sm font-medium">อนุมัติใบสั่งซื้อ PO-2569-0418</div><div class="text-xs text-espresso-light">อาคารสำนักงาน 5 ชั้น · วันนี้</div></div></div>
+              <div class="flex gap-3"><span class="mt-1 w-2 h-2 rounded-full bg-terracotta shrink-0"></span><div class="min-w-0"><div class="text-sm font-medium">ทบทวนงบหมวดงานโครงสร้าง</div><div class="text-xs text-espresso-light">คลังสินค้าอมตะซิตี้ · เกินกรอบ 3.4%</div></div></div>
+              <div class="flex gap-3"><span class="mt-1 w-2 h-2 rounded-full bg-ochre shrink-0"></span><div class="min-w-0"><div class="text-sm font-medium">ยืนยันแบบวัสดุพื้นกระเบื้อง</div><div class="text-xs text-espresso-light">ปรับปรุงคลินิกเฉพาะทาง · 11 ธ.ค.</div></div></div>
+              <div class="flex gap-3"><span class="mt-1 w-2 h-2 rounded-full bg-ochre shrink-0"></span><div class="min-w-0"><div class="text-sm font-medium">ตรวจรับวัสดุเหล็กเส้น</div><div class="text-xs text-espresso-light">อาคารเรียนวิศวกรรม · 12 ธ.ค.</div></div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="card overflow-hidden">
+          <div class="px-5 sm:px-6 py-4 border-b border-[#E7E2DE] flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+            <div><h2 class="text-lg font-semibold">รายการโครงการทั้งหมด</h2><p class="text-xs text-espresso-light mt-0.5">ค้นหาและติดตามสถานะ ความคืบหน้า และงบประมาณรายโครงการ</p></div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <div class="relative">
+                <svg class="w-4 h-4 text-espresso-light absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 5 5"/></svg>
+                <input id="project-search" type="search" placeholder="ค้นหารหัสหรือชื่อโครงการ..." class="w-full sm:w-64 pl-9 pr-3 py-2 text-sm bg-canvas border border-[#D6CFCB] rounded-lg placeholder:text-[#8B7B74]">
+              </div>
+              <select id="status-filter" aria-label="กรองสถานะโครงการ" class="px-3 py-2 text-sm bg-white border border-[#D6CFCB] rounded-lg text-espresso"><option value="all">ทุกสถานะ</option><option value="กำลังดำเนินการ">กำลังดำเนินการ</option><option value="รอเริ่มงาน">รอเริ่มงาน</option><option value="เสร็จสิ้น">เสร็จสิ้น</option></select>
+              <select id="manager-filter" aria-label="กรองผู้จัดการโครงการ" class="px-3 py-2 text-sm bg-white border border-[#D6CFCB] rounded-lg text-espresso"><option value="all">ผู้จัดการทุกคน</option><option value="นพดล ศรีสุข">นพดล ศรีสุข</option><option value="กิตติพงษ์ แซ่ตั้ง">กิตติพงษ์ แซ่ตั้ง</option><option value="ธนกร รัตนชัย">ธนกร รัตนชัย</option><option value="ปิยะพร มั่นคง">ปิยะพร มั่นคง</option><option value="วีระศักดิ์ ชัยชนะ">วีระศักดิ์ ชัยชนะ</option></select>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[1000px] text-left border-collapse">
+              <thead><tr class="bg-canvas border-b border-[#E7E2DE] text-xs font-semibold text-espresso-light">
+                <th class="py-3.5 px-5">รหัส / ชื่อโครงการ</th><th class="py-3.5 px-4">ผู้จัดการโครงการ</th><th class="py-3.5 px-4">สถานะ</th><th class="py-3.5 px-4 text-right">งบ BOQ (บาท)</th><th class="py-3.5 px-4">ความคืบหน้า</th><th class="py-3.5 px-4 text-right">ใช้ไป (บาท)</th><th class="py-3.5 px-5 text-right">งบคงเหลือ (บาท)</th>
+              </tr></thead>
+              <tbody id="project-table" class="divide-y divide-[#EFECE9] text-sm"></tbody>
+            </table>
+          </div>
+          <div class="px-5 py-3 border-t border-[#E7E2DE] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-espresso-light"><span id="result-count">แสดง 5 จาก 12 โครงการ</span><span>ยอดเงินทั้งหมดเป็นราคาสุทธิก่อน VAT</span></div>
+        </section>
+        <footer class="text-xs text-[#8B7B74] flex flex-col sm:flex-row justify-between gap-1 pb-2"><span>© 2569 DEVON · ระบบบริหารโครงการก่อสร้างและจัดซื้อ</span><span>UI Prototype · ข้อมูลตัวอย่างสำหรับการทดสอบระบบ</span></footer>
+      </div>
+    </main>
+  </div>
+  </div><!-- /.app-shell -->
+
+  <!-- Create project modal (prototype interaction) -->
+  <div id="project-modal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl border border-[#E7E2DE] w-full max-w-lg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="px-6 py-4 border-b border-[#E7E2DE] flex items-center justify-between"><div><h2 id="modal-title" class="text-lg font-semibold">สร้างโครงการใหม่</h2><p class="text-xs text-espresso-light mt-0.5">เพิ่มข้อมูลเบื้องต้นสำหรับโครงการก่อสร้าง</p></div><button id="close-modal" class="p-2 rounded-lg hover:bg-espresso-soft text-espresso-light" aria-label="ปิด"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <form id="project-form" class="p-6 space-y-4">
+        <div><label class="block text-sm font-medium mb-1" for="new-name">ชื่อโครงการ <span class="text-terracotta-ink">*</span></label><input id="new-name" required class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm" placeholder="เช่น โครงการก่อสร้างอาคารสำนักงาน"></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block text-sm font-medium mb-1" for="new-manager">ผู้จัดการโครงการ</label><input id="new-manager" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm" placeholder="ชื่อ-นามสกุล"></div>
+          <div><label class="block text-sm font-medium mb-1" for="new-budget">งบประมาณ BOQ (บาท)</label><input id="new-budget" type="number" min="0" step="0.01" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm tabular-nums" placeholder="0.00"></div>
+        </div>
+        <p class="text-xs text-espresso-light">* ข้อมูลที่เพิ่มจะอยู่ในตารางตัวอย่างของหน้านี้เท่านั้น ยังไม่มีการบันทึกลงฐานข้อมูล</p>
+        <div class="flex justify-end gap-2 pt-2 border-t border-[#E7E2DE]"><button type="button" id="cancel-modal" class="px-4 py-2 rounded-lg border border-[#D6CFCB] text-sm font-medium hover:bg-canvas">ยกเลิก</button><button type="submit" class="px-4 py-2 rounded-lg bg-terracotta-ink hover:bg-terracotta-inkHover text-white text-sm font-semibold">เพิ่มโครงการ</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-[60] bg-espresso text-white px-4 py-3 rounded-xl shadow-lg text-sm max-w-sm"></div>
+
+<script>
+  const projects = [
+    {id:'PRJ-6901',name:'โครงการก่อสร้างอาคารสำนักงาน 5 ชั้น (บางนา)',manager:'นพดล ศรีสุข',status:'กำลังดำเนินการ',budget:15000000,spent:12930000,progress:72,updated:'10 ธ.ค. 2569'},
+    {id:'PRJ-6902',name:'โครงการคลังสินค้าและลานโหลดสินค้า (อมตะซิตี้)',manager:'กิตติพงษ์ แซ่ตั้ง',status:'กำลังดำเนินการ',budget:12500000,spent:12860000,progress:84,updated:'10 ธ.ค. 2569'},
+    {id:'PRJ-6903',name:'โครงการอาคารเรียนและปฏิบัติการวิศวกรรม',manager:'ธนกร รัตนชัย',status:'กำลังดำเนินการ',budget:10200000,spent:6830000,progress:58,updated:'9 ธ.ค. 2569'},
+    {id:'PRJ-6904',name:'โครงการปรับปรุงอาคารคลินิกเฉพาะทาง (สาทร)',manager:'ปิยะพร มั่นคง',status:'รอเริ่มงาน',budget:6300000,spent:3170000,progress:18,updated:'8 ธ.ค. 2569'},
+    {id:'PRJ-6905',name:'โครงการโกดังโครงสร้างเหล็กและระบบสาธารณูปโภค',manager:'วีระศักดิ์ ชัยชนะ',status:'กำลังดำเนินการ',budget:4500000,spent:1910000,progress:43,updated:'10 ธ.ค. 2569'},
+    {id:'PRJ-6906',name:'โครงการต่อเติมอาคารผลิตและห้องควบคุมคุณภาพ',manager:'นพดล ศรีสุข',status:'กำลังดำเนินการ',budget:7800000,spent:5260000,progress:66,updated:'7 ธ.ค. 2569'},
+    {id:'PRJ-6907',name:'โครงการก่อสร้างอาคารพักพนักงาน 4 ชั้น',manager:'กิตติพงษ์ แซ่ตั้ง',status:'รอเริ่มงาน',budget:5200000,spent:650000,progress:8,updated:'6 ธ.ค. 2569'},
+    {id:'PRJ-6908',name:'โครงการปรับปรุงระบบระบายน้ำและถนนภายใน',manager:'ธนกร รัตนชัย',status:'เสร็จสิ้น',budget:3900000,spent:3720000,progress:100,updated:'3 ธ.ค. 2569'},
+    {id:'PRJ-6909',name:'โครงการอาคารศูนย์กระจายสินค้า 2 ชั้น',manager:'ปิยะพร มั่นคง',status:'กำลังดำเนินการ',budget:8900000,spent:6310000,progress:61,updated:'10 ธ.ค. 2569'},
+    {id:'PRJ-6910',name:'โครงการปรับปรุงสำนักงานและพื้นที่ต้อนรับ',manager:'วีระศักดิ์ ชัยชนะ',status:'เสร็จสิ้น',budget:2750000,spent:2630000,progress:100,updated:'1 ธ.ค. 2569'},
+    {id:'PRJ-6911',name:'โครงการก่อสร้างโรงจอดรถและหลังคาคลุม',manager:'นพดล ศรีสุข',status:'รอเริ่มงาน',budget:4850000,spent:420000,progress:5,updated:'30 พ.ย. 2569'},
+    {id:'PRJ-6912',name:'โครงการติดตั้งระบบปรับอากาศอาคารสำนักงาน',manager:'ธนกร รัตนชัย',status:'กำลังดำเนินการ',budget:4550000,spent:3290000,progress:76,updated:'9 ธ.ค. 2569'}
+  ];
+  const money = n => '฿' + Number(n).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const escapeHTML = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function badge(status){const cls=status==='กำลังดำเนินการ'?'status-progress':status==='รอเริ่มงาน'?'status-review':'status-done';return `<span class="status ${cls}">${status}</span>`}
+  function render(){
+    const q=document.getElementById('project-search').value.trim().toLowerCase();
+    const status=document.getElementById('status-filter').value;
+    const manager=document.getElementById('manager-filter').value;
+    const rows=projects.filter(p=>(status==='all'||p.status===status)&&(manager==='all'||p.manager===manager)&&(`${p.id} ${p.name} ${p.manager}`).toLowerCase().includes(q));
+    document.getElementById('project-table').innerHTML=rows.length?rows.map(p=>{
+      const remaining=p.budget-p.spent, pct=p.budget?Math.round(p.spent/p.budget*100):0, warning=pct>=90;
+      return `<tr class="${warning?'bg-[#FFF8F3]':'hover:bg-canvas/70'} transition-colors">
+        <td class="py-4 px-5"><div class="font-semibold text-espresso tabular-nums">${escapeHTML(p.id)}</div><div class="font-medium mt-0.5 leading-relaxed">${escapeHTML(p.name)}</div><div class="text-[11px] text-espresso-light mt-1">อัปเดต ${escapeHTML(p.updated)}</div></td>
+        <td class="py-4 px-4 whitespace-nowrap"><div class="font-medium">${escapeHTML(p.manager)}</div><div class="text-xs text-espresso-light">วิศวกรโครงการ</div></td>
+        <td class="py-4 px-4">${badge(p.status)}</td>
+        <td class="py-4 px-4 text-right tabular-nums whitespace-nowrap">${money(p.budget)}</td>
+        <td class="py-4 px-4 min-w-[170px]"><div class="flex justify-between text-xs mb-1.5"><span class="text-espresso-light">ดำเนินงานแล้ว</span><strong class="${p.progress===100?'text-espresso':'text-terracotta-ink'} tabular-nums">${p.progress}%</strong></div><div class="progress-track"><div class="progress-fill ${p.progress>=90?'warning':''}" style="width:${p.progress}%"></div></div></td>
+        <td class="py-4 px-4 text-right tabular-nums whitespace-nowrap ${warning?'text-terracotta-ink font-semibold':''}">${money(p.spent)}</td>
+        <td class="py-4 px-5 text-right tabular-nums whitespace-nowrap ${remaining<0?'text-terracotta-ink font-semibold':'font-medium'}">${money(remaining)}</td>
+      </tr>`;
+    }).join(''):`<tr><td colspan="7" class="py-12 text-center text-sm text-espresso-light">ไม่พบโครงการที่ตรงกับเงื่อนไขการค้นหา</td></tr>`;
+    document.getElementById('result-count').textContent=`แสดง ${rows.length} จาก ${projects.length} โครงการ`;
+    document.getElementById('kpi-total').textContent=projects.length;
+    document.getElementById('kpi-active').textContent=projects.filter(p=>p.status==='กำลังดำเนินการ').length;
+    document.getElementById('kpi-budget').textContent=money(projects.reduce((s,p)=>s+p.budget,0));
+  }
+  ['project-search','status-filter','manager-filter'].forEach(id=>document.getElementById(id).addEventListener(id==='project-search'?'input':'change',render));
+  const sidebar=document.getElementById('sidebar'), backdrop=document.getElementById('sidebar-backdrop'), menuBtn=document.getElementById('mobile-menu-btn');
+  const closeBtn=document.getElementById('sidebar-close-btn');
+  function closeMenu(){
+    sidebar.classList.remove('open');
+    backdrop.classList.add('hidden');
+    menuBtn.setAttribute('aria-expanded','false');
+    document.body.classList.remove('menu-open');
+  }
+  function openMenu(){
+    sidebar.classList.add('open');
+    backdrop.classList.remove('hidden');
+    menuBtn.setAttribute('aria-expanded','true');
+    document.body.classList.add('menu-open');
+    closeBtn?.focus();
+  }
+  menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());
+  closeBtn.addEventListener('click',closeMenu);
+  backdrop.addEventListener('click',closeMenu);
+  sidebar.querySelectorAll('a.nav-link').forEach(link=>link.addEventListener('click',closeMenu));
+  window.addEventListener('resize',()=>{if(window.innerWidth>=1024)closeMenu()});
+  const modal=document.getElementById('project-modal');
+  function openModal(){modal.classList.remove('hidden');modal.classList.add('flex');document.getElementById('new-name').focus()}
+  function closeModal(){modal.classList.add('hidden');modal.classList.remove('flex')}
+  document.getElementById('new-project-btn').addEventListener('click',openModal);
+  document.getElementById('close-modal').addEventListener('click',closeModal);
+  document.getElementById('cancel-modal').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  document.getElementById('project-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=document.getElementById('new-name').value.trim();
+    if(!name)return;
+    const next=6901+projects.length;
+    projects.unshift({id:`PRJ-${next}`,name,manager:document.getElementById('new-manager').value.trim()||'ยังไม่ระบุ',status:'รอเริ่มงาน',budget:Number(document.getElementById('new-budget').value)||0,spent:0,progress:0,updated:'10 ธ.ค. 2569'});
+    render();e.target.reset();closeModal();
+    const toast=document.getElementById('toast');toast.textContent='เพิ่มโครงการตัวอย่างในหน้านี้แล้ว';toast.classList.remove('hidden');setTimeout(()=>toast.classList.add('hidden'),3200);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeMenu()}});
+  render();
+</script>
+</body>
+</html>

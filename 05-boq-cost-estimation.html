@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3E2723">
+<title>BOQ และประมาณต้นทุน | DEVON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#D96B27',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
+</script>
+<style>
+:root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#D96B27;--border-warm:#E7E2DE}
+html{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:var(--bg-canvas);color:var(--ink-primary);-webkit-font-smoothing:antialiased}
+body{line-height:1.65;overflow-x:hidden}
+.app-shell{display:flex;min-height:100vh;width:100%}
+#sidebar{position:sticky;top:0;height:100vh;height:100dvh;flex:0 0 18rem;overflow-y:auto;overscroll-behavior:contain}
+.app-content{flex:1 1 0%;min-width:0}
+#sidebar-close-btn{display:none}
+@media(max-width:1023px){.app-shell{display:block}#sidebar{position:fixed;top:0;bottom:0;left:0;width:min(18rem,86vw);height:100vh;height:100dvh;max-height:100dvh;z-index:50;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.16)}#sidebar.open{transform:translateX(0)}#sidebar-close-btn{display:inline-flex}#sidebar-backdrop{z-index:40}body.menu-open{overflow:hidden}.app-content{width:100%}}
+@media(min-width:1024px){#sidebar{transform:none!important}#sidebar-backdrop{display:none!important}}
+::selection{background:#FEF9C3;color:#3E2723}
+.tabular-nums{font-variant-numeric:tabular-nums}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#F5F2F0}::-webkit-scrollbar-thumb{background:#C7BCB6;border-radius:4px}
+:focus-visible{outline:2px solid #D96B27;outline-offset:2px}
+.nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;transition:background .15s,color .15s}
+.nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
+.nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
+.card{background:#fff;border:1px solid #E7E2DE;border-radius:12px;box-shadow:0 1px 2px rgba(62,39,35,.04)}
+.status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.status-draft{background:#EFEBE9;color:#5D4037;border:1px solid #5D403730}
+.status-review{background:#FEF9C3;color:#713F12;border:1px solid #EAB30880}
+.status-sent{background:#FFF1E8;color:#B44B12;border:1px solid #D96B2740}
+.status-accepted{background:#F1F5F0;color:#426044;border:1px solid #9BB59B}
+.status-revise{background:#FCE7E7;color:#9F3434;border:1px solid #E6A5A5}
+.status-expired{background:#F5F2F0;color:#8B7B74;border:1px solid #D6CFCB}
+.modal-backdrop{background:rgba(62,39,35,.48)}
+input,select,textarea{min-width:0}
+</style>
+</head>
+<body class="min-h-screen bg-canvas text-espresso"><header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
+  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div>
+  <span class="text-xs rounded-full bg-ochre-bg text-ochre-text px-2.5 py-1 font-medium">สุทธิก่อน VAT</span>
+</header>
+<div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
+
+<div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
+
+<div class="app-shell"><aside id="sidebar" aria-label="เมนูหลัก" class="bg-espresso text-white flex flex-col justify-between border-r border-espresso-light">
+  <div class="flex justify-end px-4 pt-3 lg:hidden">
+    <button id="sidebar-close-btn" type="button" aria-label="ปิดเมนู" class="items-center gap-2 rounded-lg px-3 py-2 text-sm text-white bg-espresso-light hover:bg-[#6D4C41]">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>ปิดเมนู
+    </button>
+  </div>
+  <div>
+    <div class="px-6 py-5 border-b border-white/10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621.621 1.125 1.125 1.125 1.125V21M3 3h12m-.75 4.5H21"/></svg>
+        </div>
+        <div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div>
+      </div>
+    </div>
+    <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
+          <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+        <a class="nav-link" href="01-project-hub-fixed.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
+        </a>
+        <a class="nav-link" href="02-customer-requirements.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span>
+        </a>
+        <a class="nav-link" href="03-quotations.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span>
+        </a>
+        <a class="nav-link" href="04-standard-prices-vendors.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span>
+        </a>
+        <a class="nav-link active" href="05-boq-cost-estimation.html" aria-current="page">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span>
+        </a>
+        <a class="nav-link" href="06-procurement-budget-control.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span>
+        </a>
+        <a class="nav-link" href="07-project-cost-tracking.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span>
+        </a>
+        <a class="nav-link" href="08-document-approval-center.html">
+          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
+          <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
+        </a>
+      </nav>
+  </div>
+  <div class="p-4 border-t border-white/10 space-y-3">
+    <div class="rounded-lg bg-espresso-light/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed">
+      <div class="font-medium text-white mb-1">เกณฑ์การแสดงผล</div>
+      <div>ยอดเงินทั้งหมดแสดงเป็น <strong class="text-ochre-bg font-medium">ราคาสุทธิก่อน VAT</strong> ไม่รวมภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย</div>
+    </div>
+    <div class="flex items-center gap-3 px-1">
+      <div class="w-9 h-9 rounded-full bg-espresso-light border border-white/20 grid place-items-center text-xs font-semibold">สช</div>
+      <div class="min-w-0"><div class="text-sm font-medium text-white">สมชาย วัฒนากุล</div><div class="text-xs text-[#D7CCC8]">หัวหน้างานและผู้อนุมัติ</div></div>
+    </div>
+  </div>
+</aside>
+<div class="app-content flex flex-col min-h-screen">
+<header class="bg-surface border-b border-[#E7E2DE] px-5 sm:px-8 py-5"><div class="max-w-[1500px] mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4"><div><div class="text-xs text-espresso-light mb-1">WORKSPACE / COST ESTIMATION</div><h1 class="text-2xl font-bold">BOQ และประมาณต้นทุน</h1><p class="text-sm text-espresso-light mt-1">ทะเบียนเอกสาร BOQ ทั้งหมด เปิดดู แก้ไข หรือสร้างเอกสารใหม่ได้จากหน้านี้</p></div><a href="05-create-boq.html" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-espresso hover:bg-espresso-light text-white text-sm font-semibold shadow-sm"><span class="text-lg">＋</span> สร้าง BOQ ใหม่</a></div></header>
+<main class="flex-1 px-4 sm:px-6 lg:px-8 py-6"><div class="max-w-[1500px] mx-auto space-y-5">
+<section class="grid grid-cols-1 sm:grid-cols-3 gap-3"><article class="card p-4"><div class="text-xs text-espresso-light">เอกสาร BOQ ทั้งหมด</div><div id="kpi-docs" class="mt-1 text-2xl font-bold">0</div></article><article class="card p-4"><div class="text-xs text-espresso-light">มูลค่ารวมของเอกสาร (ก่อน VAT)</div><div id="kpi-value" class="mt-1 text-2xl font-bold tabular-nums">฿0.00</div></article><article class="card p-4"><div class="text-xs text-espresso-light">เอกสารที่แก้ไขล่าสุด</div><div id="kpi-latest" class="mt-1 text-base font-semibold">—</div></article></section>
+<section class="card overflow-hidden"><div class="p-4 sm:p-5 border-b border-[#E7E2DE] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"><div><h2 class="font-semibold">ทะเบียนเอกสาร BOQ</h2><p class="text-xs text-espresso-light mt-1">เลือกเปิดเอกสารเพื่อดูรายละเอียดและแก้ไขรายการ BOQ</p></div><div class="flex flex-col sm:flex-row gap-2"><input id="search-docs" placeholder="ค้นหารหัส / โครงการ / ชื่อเอกสาร" class="rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm w-full sm:w-72"><select id="filter-docs" class="rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm"><option value="all">เอกสารทั้งหมด</option><option value="recent">แก้ไขล่าสุด</option></select></div></div>
+<div class="overflow-x-auto"><table class="w-full min-w-[850px] text-sm"><thead class="bg-[#F7F5F3] text-espresso-light text-xs"><tr><th class="text-left px-4 py-3">รหัส BOQ</th><th class="text-left px-4 py-3">ชื่อเอกสาร / โครงการ</th><th class="text-center px-4 py-3">หมวดงาน</th><th class="text-center px-4 py-3">รายการ</th><th class="text-right px-4 py-3">ต้นทุนรวม (ก่อน VAT)</th><th class="text-left px-4 py-3">แก้ไขล่าสุด</th><th class="text-center px-4 py-3">สถานะ / การดำเนินการ</th><th class="text-center px-4 py-3">จัดการ</th></tr></thead><tbody id="documents-body" class="divide-y divide-[#EFECE9]"></tbody></table></div><div id="empty-docs" class="hidden p-10 text-center"><div class="text-3xl mb-2">📄</div><div class="font-semibold">ยังไม่มีเอกสาร BOQ</div><p class="text-sm text-espresso-light mt-1">กดปุ่ม “สร้าง BOQ ใหม่” เพื่อเริ่มจัดทำเอกสาร</p></div></section>
+<section class="rounded-xl border border-[#E7E2DE] bg-white p-4 text-xs text-espresso-light leading-relaxed">หมายเหตุ: เอกสาร BOQ ใน Prototype นี้จัดเก็บใน Local Storage ของเบราว์เซอร์เครื่องนี้ ราคาวัสดุและค่าแรงกรอกเองทั้งหมด ไม่มีการเชื่อมต่อฐานราคากลางจากหน้า 04 และยอดเงินแสดงก่อน VAT</section><footer class="text-xs text-[#8B7B74] flex flex-col sm:flex-row justify-between gap-1 pb-2"><span>© 2569 DEVON · ระบบบริหารโครงการก่อสร้างและจัดซื้อ</span><span>UI Prototype · ข้อมูลตัวอย่างสำหรับการทดสอบระบบ</span></footer></div></main></div></div><div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-[60] bg-espresso text-white px-4 py-3 rounded-xl shadow-lg text-sm"></div><script>
+const $=id=>document.getElementById(id), money=n=>'฿'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function docs(){try{return JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){return []}}
+function seed(){
+ let d=docs();let old={};try{old=JSON.parse(localStorage.getItem('DEVON-boq-v1')||'{}')}catch(e){}
+ const fallback={categories:[
+  {id:'cat-st',name:'หมวดงานโครงสร้าง',en:'Structural Work'},
+  {id:'cat-ar',name:'หมวดงานสถาปัตยกรรม',en:'Architectural Work'},
+  {id:'cat-eq',name:'หมวดงานระบบและอุปกรณ์ประกอบ',en:'MEP & Equipment'}],items:[
+  {id:'ST-01',category:'cat-st',name:'คอนกรีตผสมเสร็จกำลังอัด 280 ksc (งานฐานราก เสา และคาน)',qty:385,unit:'ลบ.ม.',material:2350,labor:480},
+  {id:'ST-02',category:'cat-st',name:'เหล็กเส้นข้ออ้อย SD40 ขนาด 16 มม. พร้อมตัดดัดและผูกเหล็ก',qty:28500,unit:'กก.',material:24.5,labor:4.5},
+  {id:'ST-03',category:'cat-st',name:'งานเสาเข็มเจาะระบบแห้ง Ø 0.50 ม. ลึก 21.00 ม.',qty:42,unit:'ต้น',material:14500,labor:3800},
+  {id:'AR-01',category:'cat-ar',name:'งานก่ออิฐมวลเบาหนา 7.5 ซม. พร้อมฉาบปูนเรียบ 2 ด้าน',qty:1620,unit:'ตร.ม.',material:310,labor:195},
+  {id:'AR-02',category:'cat-ar',name:'กระเบื้องแกรนิตโต้ผิวด้าน 60x60 ซม. พร้อมปูนกาวและยาแนว',qty:1180,unit:'ตร.ม.',material:420,labor:240},
+  {id:'EQ-01',category:'cat-eq',name:'ตู้เมนสวิตช์บอร์ด MDB 400A พร้อมอุปกรณ์ป้องกันไฟรั่วและเดินสายหลัก',qty:2,unit:'ชุด',material:85000,labor:18500}]};
+ const data=Array.isArray(old.categories)&&Array.isArray(old.items)&&old.items.length?old:fallback;
+ const total=data.items.reduce((sum,x)=>sum+(Number(x.qty)||0)*((Number(x.material)||0)+(Number(x.labor)||0)),0);
+ // Demo project matches accepted sample quotation QT-69004 on page 03.
+ const demo={id:'demo-boq-69012',code:'BOQ-690012',name:'BOQ งานต่อเติมอาคารผลิตและห้อง QC',project:'ต่อเติมอาคารผลิตและห้อง QC',projectCode:'CF-69012',updatedAt:new Date().toISOString(),total,categories:data.categories.length,items:data.items.length,data};
+ if(!d.some(x=>x.id==='demo-boq-69012'))d.push(demo);
+ localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(d));return d;
+}
+function render(){let all=seed();const q=$('search-docs').value.trim().toLowerCase();if($('filter-docs').value==='recent')all=[...all].sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));const shown=all.filter(d=>[d.code,d.name,d.project,d.projectCode].join(' ').toLowerCase().includes(q));$('kpi-docs').textContent=all.length;$('kpi-value').textContent=money(all.reduce((s,d)=>s+(Number(d.total)||0),0));$('kpi-latest').textContent=all.length?new Date([...all].sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt))[0].updatedAt).toLocaleDateString('th-TH'):'—';$('empty-docs').classList.toggle('hidden',shown.length>0);$('documents-body').innerHTML=shown.map(d=>`<tr class="hover:bg-[#FFFCFA]"><td class="px-4 py-4 font-semibold text-terracotta-ink">${d.code}</td><td class="px-4 py-4"><div class="font-semibold">${d.name}</div><div class="text-xs text-espresso-light mt-1">${d.project} · ${d.projectCode||'ไม่ระบุรหัสโครงการ'}</div></td><td class="px-4 py-4 text-center">${d.categories||0}</td><td class="px-4 py-4 text-center">${d.items||0}</td><td class="px-4 py-4 text-right font-semibold tabular-nums">${money(d.total)}</td><td class="px-4 py-4 text-xs">${new Date(d.updatedAt).toLocaleString('th-TH')}</td><td class="px-4 py-4"><div class="flex justify-center gap-2"><a class="rounded-lg bg-espresso text-white px-3 py-2 text-xs font-semibold hover:bg-espresso-light" href="05-create-boq.html?id=${encodeURIComponent(d.id)}">เปิดเอกสาร</a><button data-delete="${d.id}" class="rounded-lg border border-[#E7E2DE] px-3 py-2 text-xs hover:bg-red-50 hover:text-red-700">ลบ</button></div></td></tr>`).join('')}
+$('search-docs').addEventListener('input',render);$('filter-docs').addEventListener('change',render);$('documents-body').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(!confirm('ต้องการลบเอกสาร BOQ นี้หรือไม่?'))return;localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(docs().filter(d=>d.id!==b.dataset.delete)));render()});
+const sidebar=$('sidebar'),backdrop=$('sidebar-backdrop'),menuBtn=$('mobile-menu-btn'),closeBtn=$('sidebar-close-btn');function closeMenu(){sidebar.classList.remove('open');backdrop.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}function openMenu(){sidebar.classList.add('open');backdrop.classList.remove('hidden');menuBtn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');closeBtn?.focus()}menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());closeBtn.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);sidebar.querySelectorAll('a.nav-link').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(window.innerWidth>=1024)closeMenu()});render();
+</script><script>
+(()=>{
+ const $=id=>document.getElementById(id),read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+ const oldRender=render;
+ render=function(){
+  oldRender();const ds=docs(),quotes=read('cf_quotations_v1',[]);
+  [...$('documents-body').rows].forEach(tr=>{const d=shownDoc(ds,tr);if(!d)return;
+   const accepted=!!d.quoteAccepted||quotes.some(q=>q.project===d.project&&q.status==='ลูกค้ายอมรับ'&&q.quoteType!=='BOQ-VO');
+   const status=d.docType==='VO'?(d.voApproved?'อนุมัติแล้ว':'รอลูกค้าอนุมัติ'):d.locked?'ล็อก BOQ แล้ว':accepted?'พบใบเสนอราคาที่ลูกค้าอนุมัติ':'รอใบเสนอราคาอนุมัติ';
+   const cell=document.createElement('td');cell.className='px-3 py-3 text-center';
+   cell.innerHTML=`<div class="flex flex-col items-center gap-1"><span class="text-xs font-semibold ${d.locked?'text-[#426044]':accepted?'text-[#9A5B12]':'text-[#806F67]'}">${status}</span>${d.docType==='VO'?'':d.locked?`<button data-new-vo="${d.id}" class="text-xs font-semibold text-[#B44B12] underline">สร้าง BOQ-VO</button>`:accepted?`<button data-lock-boq="${d.id}" class="rounded-lg bg-[#426044] text-white px-3 py-1.5 text-xs font-semibold">ล็อก BOQ</button>`:`<span class="text-[10px] text-[#9A8C85]">รออนุมัติจากลูกค้า</span>`}</div>`;
+   tr.insertBefore(cell,tr.lastElementChild);
+  });
+ };
+ function shownDoc(ds,tr){const code=tr.cells[0]?.textContent.trim();return ds.find(d=>(d.code||d.id)===code)}
+ const tbody=$('documents-body');tbody.addEventListener('click',e=>{const lock=e.target.closest('[data-lock-boq]');if(lock){const ds=docs(),d=ds.find(x=>x.id===lock.dataset.lockBoq);if(!d)return;const q=read('cf_quotations_v1',[]).find(x=>x.project===d.project&&x.status==='ลูกค้ายอมรับ'&&x.quoteType!=='BOQ-VO');if(!q){alert('ยังไม่พบใบเสนอราคาที่ลูกค้าอนุมัติสำหรับโครงการนี้');return}if(!confirm('ล็อก BOQ ตั้งต้นฉบับนี้หรือไม่? หลังล็อกจะไม่สามารถแก้ไขต้นฉบับได้ และการเปลี่ยนแปลงต้องสร้าง BOQ-VO แยกฉบับ'))return;d.locked=true;d.lockedAt=new Date().toISOString();d.quoteAccepted=true;d.quoteId=q.id;write('DEVON-boq-documents-v1',ds);render();return}const vo=e.target.closest('[data-new-vo]');if(vo){location.href='05-create-boq.html?voOf='+encodeURIComponent(vo.dataset.newVo);}});
+ render();
+})();
+</script>
+</body></html>
