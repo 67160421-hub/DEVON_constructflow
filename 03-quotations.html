@@ -41,6 +41,63 @@ body{line-height:1.65;overflow-x:hidden}
 .modal-backdrop{background:rgba(62,39,35,.48)}
 input,select,textarea{min-width:0}
 </style>
+<script>
+/* ui-dialog: หน้าต่างยืนยัน/แจ้งเตือนในหน้าเว็บ ใช้แทนป๊อปอัปของเบราว์เซอร์ */
+(function(){
+ if(window.uiDialog)return;
+ var chain=Promise.resolve();
+ function style(){
+  if(document.getElementById('uidlg-style'))return;
+  var s=document.createElement('style');s.id='uidlg-style';
+  s.textContent=[
+   '.uidlg-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(62,39,35,.55)}',
+   '.uidlg{box-sizing:border-box;width:100%;max-width:26rem;max-height:90vh;overflow:auto;background:#FFFFFF;color:#3E2723;border:1px solid #E7E2DE;border-radius:14px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);font-family:inherit;line-height:1.6}',
+   '.uidlg-t{margin:0;padding:18px 20px 0;font-size:1.0625rem;font-weight:600;color:#3E2723;overflow-wrap:break-word}',
+   '.uidlg-body{padding:8px 20px 0}',
+   '.uidlg-m{margin:0;font-size:.9375rem;color:#5D4037;white-space:pre-line;overflow-wrap:anywhere}',
+   '.uidlg-dl{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.45rem .9rem;margin:.25rem 0 0;font-size:.9375rem}',
+   '.uidlg-dl dt{color:#5D4037}.uidlg-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}',
+   '.uidlg-bar{display:flex;justify-content:flex-end;gap:8px;padding:18px 20px 20px}',
+   '.uidlg-b{min-height:44px;padding:0 18px;border:1px solid #D6CFCB;border-radius:10px;background:#FFFFFF;color:#3E2723;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}',
+   '.uidlg-b:hover{background:#FAFAF9}',
+   '.uidlg-ok{background:#B44B12;border-color:#B44B12;color:#FFFFFF}.uidlg-ok:hover{background:#9A3D0B}',
+   '.uidlg-danger{background:#9F3434;border-color:#9F3434}.uidlg-danger:hover{background:#7F2828}',
+   '.uidlg-b:focus-visible{outline:2px solid #D96B27;outline-offset:2px}'
+  ].join('');
+  document.head.appendChild(s);
+ }
+ function open(o){
+  return new Promise(function(resolve){
+   style();
+   var prev=document.activeElement,id='uidlg'+Date.now();
+   var ov=document.createElement('div');ov.className='uidlg-ov';
+   var d=document.createElement('div');d.className='uidlg';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby',id+'t');d.setAttribute('aria-describedby',id+'d');
+   var h=document.createElement('h2');h.className='uidlg-t';h.id=id+'t';h.textContent=o.title||'';d.appendChild(h);
+   var body=document.createElement('div');body.className='uidlg-body';body.id=id+'d';
+   if(o.message){var p=document.createElement('p');p.className='uidlg-m';p.textContent=o.message;body.appendChild(p)}
+   if(o.html){var w=document.createElement('div');w.innerHTML=o.html;body.appendChild(w)}
+   d.appendChild(body);
+   var bar=document.createElement('div');bar.className='uidlg-bar';
+   var cancel=null,ok=document.createElement('button');ok.type='button';ok.className='uidlg-b uidlg-ok'+(o.danger?' uidlg-danger':'');ok.textContent=o.okText||'ตกลง';
+   if(o.cancelText){cancel=document.createElement('button');cancel.type='button';cancel.className='uidlg-b';cancel.textContent=o.cancelText;bar.appendChild(cancel)}
+   bar.appendChild(ok);d.appendChild(bar);ov.appendChild(d);(document.body||document.documentElement).appendChild(ov);
+   function done(v){document.removeEventListener('keydown',key,true);ov.remove();try{if(prev&&prev.focus&&prev.isConnected)prev.focus()}catch(e){}resolve(v)}
+   function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();done(cancel?false:true);return}
+    if(e.key==='Tab'){var f=cancel?[cancel,ok]:[ok],i=f.indexOf(document.activeElement);e.preventDefault();e.stopImmediatePropagation();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+   }
+   document.addEventListener('keydown',key,true);
+   ok.addEventListener('click',function(){done(true)});
+   if(cancel)cancel.addEventListener('click',function(){done(false)});
+   ov.addEventListener('mousedown',function(e){if(e.target===ov)done(cancel?false:true)});
+   (o.danger&&cancel?cancel:ok).focus();
+  });
+ }
+ window.uiDialog=function(o){var p=chain.then(function(){return open(o||{})});chain=p.then(function(){},function(){});return p};
+ window.uiConfirm=function(m,o){o=o||{};return window.uiDialog({title:o.title||'ยืนยันการดำเนินการ',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:o.cancelText||'ยกเลิก',danger:!!o.danger})};
+ window.uiAlert=function(m,o){o=o||{};return window.uiDialog({title:o.title||'แจ้งเตือน',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:null})};
+})();
+</script>
 </head>
 <body class="min-h-screen bg-canvas text-espresso">
 <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
@@ -65,8 +122,8 @@ input,select,textarea{min-width:0}
       </div>
     </div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
-          <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-        <a class="nav-link" href="01-project-hub-fixed.html">
+      <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+        <a class="nav-link" href="index.html">
           <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
         </a>
         <a class="nav-link" href="02-customer-requirements.html">
@@ -150,9 +207,29 @@ input,select,textarea{min-width:0}
 
 <div id="detail-modal" class="hidden fixed inset-0 z-50 modal-backdrop items-center justify-center p-4">
  <div class="bg-white rounded-xl shadow-2xl border border-[#E7E2DE] w-full max-w-2xl max-h-[92vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-  <div class="px-6 py-4 border-b border-[#E7E2DE] flex items-center justify-between"><div><div class="text-xs text-terracotta-ink font-semibold">รายละเอียดใบเสนอราคา</div><h2 id="detail-title" class="text-lg font-semibold">QT-69001</h2></div><button class="close-detail p-2 rounded-lg hover:bg-espresso-soft" aria-label="ปิดรายละเอียด"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="px-6 py-4 border-b border-[#E7E2DE] flex items-center justify-between">
+   <div>
+    <div id="detail-subtitle" class="text-xs text-terracotta-ink font-semibold">รายละเอียดใบเสนอราคา</div>
+    <h2 id="detail-title" class="text-lg font-semibold">QT-69001</h2>
+   </div>
+   <button class="close-detail p-2 rounded-lg hover:bg-espresso-soft" aria-label="ปิดรายละเอียด"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
   <div id="detail-content" class="p-6"></div>
-  <div class="px-6 py-4 border-t border-[#E7E2DE] flex flex-wrap justify-end gap-2"><button id="mark-sent" class="hidden px-4 py-2 rounded-lg bg-terracotta-ink text-white text-sm font-semibold hover:bg-terracotta-inkHover">บันทึกว่าส่งให้ลูกค้าแล้ว</button><button id="mark-accepted" class="hidden px-4 py-2 rounded-lg bg-[#426044] text-white text-sm font-semibold hover:bg-[#314B33]">บันทึกผลว่าลูกค้าอนุมัติและลงนามแล้ว</button><button class="close-detail px-4 py-2 rounded-lg border border-[#D6CFCB] text-sm font-medium hover:bg-canvas">ปิดหน้าต่าง</button></div>
+  <div class="px-6 py-4 border-t border-[#E7E2DE] flex flex-wrap items-center justify-between gap-2">
+   <div>
+    <button id="edit-quote" type="button" class="hidden inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#D6CFCB] bg-white text-espresso text-sm font-semibold hover:bg-espresso-soft">
+     <svg class="w-4 h-4 text-terracotta-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z"/></svg>
+     แก้ไขข้อมูล
+    </button>
+   </div>
+   <div class="flex flex-wrap justify-end gap-2">
+    <button id="mark-sent" type="button" class="hidden px-4 py-2 rounded-lg bg-terracotta-ink text-white text-sm font-semibold hover:bg-terracotta-inkHover">บันทึกว่าส่งให้ลูกค้าแล้ว</button>
+    <button id="mark-accepted" type="button" class="hidden px-4 py-2 rounded-lg bg-[#426044] text-white text-sm font-semibold hover:bg-[#314B33]">บันทึกผลว่าลูกค้าอนุมัติและลงนามแล้ว</button>
+    <button id="cancel-edit-quote" type="button" class="hidden px-4 py-2 rounded-lg border border-[#D6CFCB] text-sm font-medium hover:bg-canvas">ยกเลิกการแก้ไข</button>
+    <button id="save-edit-quote" type="button" class="hidden px-4 py-2 rounded-lg bg-terracotta-ink text-white text-sm font-semibold hover:bg-terracotta-inkHover">บันทึกการแก้ไข</button>
+    <button id="close-detail-btn" type="button" class="close-detail px-4 py-2 rounded-lg border border-[#D6CFCB] text-sm font-medium hover:bg-canvas">ปิดหน้าต่าง</button>
+   </div>
+  </div>
  </div>
 </div>
 
@@ -183,6 +260,8 @@ try{localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes))}catch(e){}
 const money=n=>'฿'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const statusClass=s=>({'ฉบับร่าง':'status-draft','รอตรวจสอบ':'status-review','ส่งให้ลูกค้าแล้ว':'status-sent','รออนุมัติจากลูกค้า':'status-sent','ลูกค้ายอมรับ':'status-accepted','ขอแก้ไข':'status-revise','หมดอายุ':'status-expired'}[s]||'status-draft');
+const isEditableStatus=s=>s!=='ลูกค้ายอมรับ';
+
 function render(){
  const q=document.getElementById('search').value.trim().toLowerCase(),st=document.getElementById('status-filter').value;
  const rows=quotes.filter(x=>(st==='all'||x.status===st)&&(`${x.id} ${x.customer} ${x.project} ${x.owner}`).toLowerCase().includes(q));
@@ -194,23 +273,173 @@ function render(){
  document.getElementById('kpi-accepted').textContent=quotes.filter(x=>x.status==='ลูกค้ายอมรับ').length;
  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>showDetail(b.dataset.open)));
 }
+
 let activeQuoteId=null;
+let isEditMode=false;
+
+function setModalMode(edit){
+ isEditMode=edit;
+ const x=quotes.find(v=>v.id===activeQuoteId);
+ if(!x)return;
+ document.getElementById('detail-subtitle').textContent=edit?'แก้ไขข้อมูลใบเสนอราคา (ก่อนลูกค้ายอมรับ)':'รายละเอียดใบเสนอราคา';
+ document.getElementById('edit-quote').classList.toggle('hidden',edit||!isEditableStatus(x.status));
+ document.getElementById('mark-sent').classList.toggle('hidden',edit||!['ฉบับร่าง','รอตรวจสอบ'].includes(x.status));
+ document.getElementById('mark-accepted').classList.toggle('hidden',edit||!['ส่งให้ลูกค้าแล้ว','รออนุมัติจากลูกค้า'].includes(x.status));
+ document.getElementById('cancel-edit-quote').classList.toggle('hidden',!edit);
+ document.getElementById('save-edit-quote').classList.toggle('hidden',!edit);
+ document.getElementById('close-detail-btn').classList.toggle('hidden',edit);
+}
+
 function showDetail(id){
  const x=quotes.find(v=>v.id===id);if(!x)return;activeQuoteId=id;
  document.getElementById('detail-title').textContent=x.id;
- document.getElementById('detail-content').innerHTML=`<div class="flex flex-wrap items-center gap-2 mb-4"><span class="status ${statusClass(x.status)}">${esc(x.status)}</span><span class="text-xs text-espresso-light">วันที่จัดทำ ${esc(x.date)}</span></div><h3 class="text-lg font-semibold">${esc(x.project)}</h3><p class="text-sm text-espresso-light mt-1">${esc(x.customer)}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"><div><div class="text-xs text-espresso-light">ผู้จัดทำ</div><div class="text-sm font-medium">${esc(x.owner)}</div></div><div><div class="text-xs text-espresso-light">ยืนราคาถึง</div><div class="text-sm font-medium">${esc(x.valid)}</div></div></div><div class="mt-5 rounded-lg border border-[#E7E2DE] overflow-hidden"><div class="px-4 py-3 bg-canvas text-sm font-semibold">สรุปมูลค่าเสนอราคา</div><div class="p-4 space-y-2 text-sm"><div class="flex justify-between gap-4"><span class="text-espresso-light">มูลค่างานก่อนส่วนลด</span><span class="tabular-nums">${money(x.subtotal)}</span></div><div class="flex justify-between gap-4"><span class="text-espresso-light">ส่วนลด</span><span class="tabular-nums">-${money(x.discount)}</span></div><div class="border-t border-[#E7E2DE] pt-3 flex justify-between gap-4 font-bold"><span>มูลค่าสุทธิ (ก่อน VAT)</span><span class="text-terracotta-ink tabular-nums">${money(x.net)}</span></div></div></div><div class="mt-5"><div class="text-sm font-semibold mb-2">ขอบเขตงาน</div><p class="text-sm text-espresso-light leading-relaxed bg-canvas border border-[#E7E2DE] rounded-lg p-4">${esc(x.scope||'-')}</p></div><div class="mt-4"><div class="text-sm font-semibold mb-2">เงื่อนไขและหมายเหตุ</div><p class="text-sm text-espresso-light">${esc(x.terms||'-')}</p></div><p class="text-xs text-espresso-light mt-5">ข้อมูลตัวอย่างสำหรับ UI Prototype · ไม่ใช่เอกสารเสนอราคาที่มีผลผูกพัน</p>`;
- const mark=document.getElementById('mark-sent');mark.classList.toggle('hidden',!['ฉบับร่าง','รอตรวจสอบ'].includes(x.status));const accept=document.getElementById('mark-accepted');accept.classList.toggle('hidden',!['ส่งให้ลูกค้าแล้ว','รออนุมัติจากลูกค้า'].includes(x.status));accept.textContent=x.quoteType==='BOQ-VO'?'บันทึกผลว่าลูกค้าอนุมัติและลงนาม BOQ-VO แล้ว':'บันทึกผลว่าลูกค้าอนุมัติและลงนามแล้ว';
+ document.getElementById('detail-content').innerHTML=`<div class="flex flex-wrap items-center justify-between gap-2 mb-4"><div class="flex flex-wrap items-center gap-2"><span class="status ${statusClass(x.status)}">${esc(x.status)}</span><span class="text-xs text-espresso-light">วันที่จัดทำ ${esc(x.date)}</span></div>${!isEditableStatus(x.status)?'<span class="text-xs text-[#426044] bg-[#F1F5F0] border border-[#9BB59B] rounded-full px-2.5 py-0.5 font-medium">ล็อกข้อมูลแล้ว (ลูกค้ายอมรับ)</span>':''}</div><h3 class="text-lg font-semibold">${esc(x.project)}</h3><p class="text-sm text-espresso-light mt-1">${esc(x.customer)}</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-5"><div><div class="text-xs text-espresso-light">ผู้จัดทำ</div><div class="text-sm font-medium">${esc(x.owner)}</div></div><div><div class="text-xs text-espresso-light">ยืนราคาถึง</div><div class="text-sm font-medium">${esc(x.valid)}</div></div></div><div class="mt-5 rounded-lg border border-[#E7E2DE] overflow-hidden"><div class="px-4 py-3 bg-canvas text-sm font-semibold">สรุปมูลค่าเสนอราคา</div><div class="p-4 space-y-2 text-sm">${x.quoteType==='BOQ-VO'?`<div class="flex justify-between gap-4"><span class="text-espresso-light">ต้นทุนรวม BOQ-VO (วัสดุ + ค่าแรง)</span><span class="tabular-nums">${money(x.costTotal??x.subtotal)}</span></div><div class="flex justify-between gap-4"><span class="text-espresso-light">Markup ที่กำหนด</span><span class="tabular-nums">${Number(x.markupPercent||0).toLocaleString('en-US',{maximumFractionDigits:2})}%</span></div><div class="flex justify-between gap-4"><span class="text-espresso-light">กำไรที่ต้องการ</span><span class="tabular-nums">${money(x.profitAmount||0)}</span></div>`:''}<div class="flex justify-between gap-4"><span class="text-espresso-light">มูลค่างานก่อนส่วนลด</span><span class="tabular-nums">${money(x.subtotal)}</span></div><div class="flex justify-between gap-4"><span class="text-espresso-light">ส่วนลด</span><span class="tabular-nums">-${money(x.discount)}</span></div><div class="border-t border-[#E7E2DE] pt-3 flex justify-between gap-4 font-bold"><span>มูลค่าสุทธิ (ก่อน VAT)</span><span class="text-terracotta-ink tabular-nums">${money(x.net)}</span></div></div></div><div class="mt-5"><div class="text-sm font-semibold mb-2">ขอบเขตงาน</div><p class="text-sm text-espresso-light leading-relaxed bg-canvas border border-[#E7E2DE] rounded-lg p-4">${esc(x.scope||'-')}</p></div><div class="mt-4"><div class="text-sm font-semibold mb-2">เงื่อนไขและหมายเหตุ</div><p class="text-sm text-espresso-light">${esc(x.terms||'-')}</p></div><p class="text-xs text-espresso-light mt-5">ข้อมูลตัวอย่างสำหรับ UI Prototype · ไม่ใช่เอกสารเสนอราคาที่มีผลผูกพัน</p>`;
+ const accept=document.getElementById('mark-accepted');
+ accept.textContent=x.quoteType==='BOQ-VO'?'บันทึกผลว่าลูกค้าอนุมัติและลงนาม BOQ-VO แล้ว':'บันทึกผลว่าลูกค้าอนุมัติและลงนามแล้ว';
+ setModalMode(false);
  const m=document.getElementById('detail-modal');m.classList.remove('hidden');m.classList.add('flex');
 }
-function closeDetail(){const m=document.getElementById('detail-modal');m.classList.add('hidden');m.classList.remove('flex');activeQuoteId=null}
-// Close detail modal reliably from either close button, backdrop, or Escape.
+
+function openEditMode(){
+ const x=quotes.find(v=>v.id===activeQuoteId);
+ if(!x||!isEditableStatus(x.status))return;
+ const owners=['นพดล ศรีสุข','กิตติพงษ์ แซ่ตั้ง','ธนกร รัตนชัย','ปิยะพร มั่นคง'];
+ if(x.owner&&!owners.includes(x.owner))owners.unshift(x.owner);
+ const statuses=['ฉบับร่าง','รอตรวจสอบ','ส่งให้ลูกค้าแล้ว','ขอแก้ไข','หมดอายุ'];
+ if(x.status&&!statuses.includes(x.status))statuses.unshift(x.status);
+
+ document.getElementById('detail-content').innerHTML=`
+  <div class="space-y-4">
+   <div class="rounded-lg bg-ochre-bg/70 border border-[#EAB30860] px-3.5 py-2.5 text-xs text-ochre-text">
+    กำลังแก้ไขเอกสาร <strong>${esc(x.id)}</strong> · สามารถปรับปรุงข้อมูลและราคาได้จนกว่าลูกค้าจะอนุมัติใบเสนอราคา
+   </div>
+   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+    <div class="sm:col-span-2">
+     <label class="block text-xs font-semibold mb-1" for="edit-customer">ชื่อลูกค้า / หน่วยงานผู้ว่าจ้าง <span class="text-terracotta-ink">*</span></label>
+     <input id="edit-customer" type="text" value="${esc(x.customer)}" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm">
+    </div>
+    <div class="sm:col-span-2">
+     <label class="block text-xs font-semibold mb-1" for="edit-project">ชื่อโครงการก่อสร้าง <span class="text-terracotta-ink">*</span></label>
+     <input id="edit-project" type="text" value="${esc(x.project)}" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm">
+    </div>
+    <div>
+     <label class="block text-xs font-semibold mb-1" for="edit-owner">ผู้จัดทำ</label>
+     <select id="edit-owner" class="w-full rounded-lg border border-[#D6CFCB] bg-white px-3 py-2 text-sm">
+      ${owners.map(o=>`<option value="${esc(o)}" ${o===x.owner?'selected':''}>${esc(o)}</option>`).join('')}
+     </select>
+    </div>
+    <div>
+     <label class="block text-xs font-semibold mb-1" for="edit-status">สถานะเอกสาร</label>
+     <select id="edit-status" class="w-full rounded-lg border border-[#D6CFCB] bg-white px-3 py-2 text-sm">
+      ${statuses.map(st=>`<option value="${esc(st)}" ${st===x.status?'selected':''}>${esc(st)}</option>`).join('')}
+     </select>
+    </div>
+    <div>
+     <label class="block text-xs font-semibold mb-1" for="edit-valid">ยืนราคาถึง</label>
+     <input id="edit-valid" type="text" value="${esc(x.valid)}" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm">
+    </div>
+    <div>
+     <label class="block text-xs font-semibold mb-1" for="edit-subtotal">มูลค่างานก่อนส่วนลด (บาท) <span class="text-terracotta-ink">*</span></label>
+     <input id="edit-subtotal" type="number" min="0" step="0.01" value="${Number(x.subtotal||0)}" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm tabular-nums">
+    </div>
+    <div>
+     <label class="block text-xs font-semibold mb-1" for="edit-discount">ส่วนลด (บาท)</label>
+     <input id="edit-discount" type="number" min="0" step="0.01" value="${Number(x.discount||0)}" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm tabular-nums">
+    </div>
+    <div class="rounded-lg bg-canvas border border-[#E7E2DE] px-3.5 py-2 flex flex-col justify-center">
+     <div class="text-[11px] text-espresso-light">มูลค่าสุทธิหลังหักส่วนลด (ก่อน VAT)</div>
+     <div id="edit-net-preview" class="text-base font-bold text-terracotta-ink tabular-nums">${money(x.net)}</div>
+    </div>
+    <div class="sm:col-span-2">
+     <label class="block text-xs font-semibold mb-1" for="edit-scope">ขอบเขตงานก่อสร้าง</label>
+     <textarea id="edit-scope" rows="3" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm">${esc(x.scope||'')}</textarea>
+    </div>
+    <div class="sm:col-span-2">
+     <label class="block text-xs font-semibold mb-1" for="edit-terms">เงื่อนไขและหมายเหตุ</label>
+     <textarea id="edit-terms" rows="2" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2 text-sm">${esc(x.terms||'')}</textarea>
+    </div>
+   </div>
+  </div>
+ `;
+
+ const updateEditNet=()=>{
+  const sub=Math.max(0,Number(document.getElementById('edit-subtotal').value)||0);
+  const dis=Math.max(0,Number(document.getElementById('edit-discount').value)||0);
+  document.getElementById('edit-net-preview').textContent=money(Math.max(0,sub-dis));
+ };
+ document.getElementById('edit-subtotal').addEventListener('input',updateEditNet);
+ document.getElementById('edit-discount').addEventListener('input',updateEditNet);
+ setModalMode(true);
+ document.getElementById('edit-customer').focus();
+}
+
+async function saveEditMode(){
+ const x=quotes.find(v=>v.id===activeQuoteId);
+ if(!x||!isEditableStatus(x.status))return;
+ const customer=document.getElementById('edit-customer').value.trim();
+ const project=document.getElementById('edit-project').value.trim();
+ const owner=document.getElementById('edit-owner').value;
+ const status=document.getElementById('edit-status').value;
+ const valid=document.getElementById('edit-valid').value.trim()||x.valid;
+ const subtotal=Math.max(0,Number(document.getElementById('edit-subtotal').value)||0);
+ const discount=Math.max(0,Number(document.getElementById('edit-discount').value)||0);
+ const scope=document.getElementById('edit-scope').value.trim();
+ const terms=document.getElementById('edit-terms').value.trim();
+
+ if(!customer||!project){
+  await uiAlert('กรุณาระบุชื่อลูกค้าและชื่อโครงการก่อสร้างให้ครบถ้วน',{title:'ข้อมูลไม่ครบถ้วน'});
+  return;
+ }
+ if(discount>subtotal){
+  await uiAlert('ส่วนลดต้องไม่มากกว่ามูลค่างานก่อนส่วนลด',{title:'ตรวจสอบตัวเลขราคา'});
+  return;
+ }
+
+ x.customer=customer;
+ x.project=project;
+ x.owner=owner;
+ x.status=status;
+ x.valid=valid;
+ x.subtotal=subtotal;
+ x.discount=discount;
+ x.net=subtotal-discount;
+ x.scope=scope;
+ x.terms=terms||'-';
+
+ localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes));
+ render();
+ showDetail(x.id);
+ showToast(`บันทึกการแก้ไขใบเสนอราคา ${x.id} เรียบร้อยแล้ว`);
+}
+
+function closeDetail(){const m=document.getElementById('detail-modal');m.classList.add('hidden');m.classList.remove('flex');activeQuoteId=null;isEditMode=false}
 document.querySelectorAll('#detail-modal .close-detail').forEach(btn=>btn.addEventListener('click',closeDetail));
 document.getElementById('detail-modal').addEventListener('click',e=>{if(e.target.id==='detail-modal')closeDetail()});
 document.querySelector('#detail-modal [role="dialog"]').addEventListener('click',e=>e.stopPropagation());
 
+document.getElementById('edit-quote').addEventListener('click',openEditMode);
+document.getElementById('cancel-edit-quote').addEventListener('click',()=>{if(activeQuoteId)showDetail(activeQuoteId)});
+document.getElementById('save-edit-quote').addEventListener('click',saveEditMode);
+
 ['search','status-filter'].forEach(id=>document.getElementById(id).addEventListener(id==='search'?'input':'change',render));
 document.getElementById('mark-sent').addEventListener('click',()=>{const x=quotes.find(v=>v.id===activeQuoteId);if(!x)return;x.status='ส่งให้ลูกค้าแล้ว';localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes));closeDetail();render();showToast('ปรับสถานะเป็นส่งให้ลูกค้าแล้ว')});
-document.getElementById('mark-accepted').addEventListener('click',()=>{const x=quotes.find(v=>v.id===activeQuoteId);if(!x)return;if(!confirm('ยืนยันว่าลูกค้าอนุมัติและลงนามในใบเสนอราคาฉบับนี้แล้วใช่หรือไม่?'))return;x.status='ลูกค้ายอมรับ';x.acceptedAt=new Date().toISOString();localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes));if(x.quoteType==='BOQ-VO'&&x.linkedBoqId){const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');const d=ds.find(z=>z.id===x.linkedBoqId);if(d){d.status='อนุมัติแล้ว';d.voApproved=true;d.approvedAt=x.acceptedAt;d.approvalRequired=false;localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));}}else{const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');ds.forEach(d=>{if(d.docType!=='VO'&&d.project===x.project){d.quoteId=x.id;d.quoteAccepted=true;d.quoteAcceptedAt=x.acceptedAt;}});localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));}closeDetail();render();showToast(x.quoteType==='BOQ-VO'?'ลูกค้าอนุมัติ BOQ-VO แล้ว · รวมงบเพิ่มในโครงการ':'ลูกค้าอนุมัติใบเสนอราคาแล้ว · สามารถล็อก BOQ ได้')});
+document.getElementById('mark-accepted').addEventListener('click',async()=>{
+ const x=quotes.find(v=>v.id===activeQuoteId);if(!x)return;
+ const ok=await uiConfirm(`ยืนยันว่าลูกค้าอนุมัติและลงนามในใบเสนอราคา ${x.id} (${x.project}) แล้วใช่หรือไม่?`,{title:'ยืนยันการอนุมัติใบเสนอราคา',okText:'ยืนยันอนุมัติ',cancelText:'ยกเลิก'});
+ if(!ok)return;
+ x.status='ลูกค้ายอมรับ';x.acceptedAt=new Date().toISOString();localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes));
+ if(x.quoteType==='BOQ-VO'&&x.linkedBoqId){
+  const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');
+  const d=ds.find(z=>z.id===x.linkedBoqId);
+  if(d){d.status='อนุมัติแล้ว';d.voApproved=true;d.approvedAt=x.acceptedAt;d.approvalRequired=false;localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));}
+ }else{
+  const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');
+  ds.forEach(d=>{if(d.docType!=='VO'&&d.project===x.project){d.quoteId=x.id;d.quoteAccepted=true;d.quoteAcceptedAt=x.acceptedAt;}});
+  localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));
+ }
+ closeDetail();render();
+ showToast(x.quoteType==='BOQ-VO'?'ลูกค้าอนุมัติ BOQ-VO แล้ว · รวมงบเพิ่มในโครงการ':'ลูกค้าอนุมัติใบเสนอราคาแล้ว · สามารถล็อก BOQ ได้');
+});
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
 const sidebarEl=document.getElementById('sidebar'),backdropEl=document.getElementById('sidebar-backdrop'),menuBtn=document.getElementById('mobile-menu-btn'),closeBtn=document.getElementById('sidebar-close-btn');
 function closeMenu(){sidebarEl.classList.remove('open');backdropEl.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}

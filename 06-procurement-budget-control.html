@@ -23,6 +23,63 @@
 @media(max-width:1023px){.sidebar{position:fixed;top:0;bottom:0;left:0;width:min(18rem,86vw);height:100vh;height:100dvh;max-height:100dvh;z-index:50;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.16);flex-basis:auto}.sidebar.open{transform:translateX(0)}.sidebar-close{display:inline-flex}.backdrop.show{display:block}body.menu-open{overflow:hidden}}
 @media(min-width:1024px){.sidebar{transform:none!important}.backdrop{display:none!important}}
 </style>
+<script>
+/* ui-dialog: หน้าต่างยืนยัน/แจ้งเตือนในหน้าเว็บ ใช้แทนป๊อปอัปของเบราว์เซอร์ */
+(function(){
+ if(window.uiDialog)return;
+ var chain=Promise.resolve();
+ function style(){
+  if(document.getElementById('uidlg-style'))return;
+  var s=document.createElement('style');s.id='uidlg-style';
+  s.textContent=[
+   '.uidlg-ov{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(62,39,35,.55)}',
+   '.uidlg{box-sizing:border-box;width:100%;max-width:26rem;max-height:90vh;overflow:auto;background:#FFFFFF;color:#3E2723;border:1px solid #E7E2DE;border-radius:14px;box-shadow:0 25px 50px -12px rgba(0,0,0,.35);font-family:inherit;line-height:1.6}',
+   '.uidlg-t{margin:0;padding:18px 20px 0;font-size:1.0625rem;font-weight:600;color:#3E2723;overflow-wrap:break-word}',
+   '.uidlg-body{padding:8px 20px 0}',
+   '.uidlg-m{margin:0;font-size:.9375rem;color:#5D4037;white-space:pre-line;overflow-wrap:anywhere}',
+   '.uidlg-dl{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.45rem .9rem;margin:.25rem 0 0;font-size:.9375rem}',
+   '.uidlg-dl dt{color:#5D4037}.uidlg-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}',
+   '.uidlg-bar{display:flex;justify-content:flex-end;gap:8px;padding:18px 20px 20px}',
+   '.uidlg-b{min-height:44px;padding:0 18px;border:1px solid #D6CFCB;border-radius:10px;background:#FFFFFF;color:#3E2723;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}',
+   '.uidlg-b:hover{background:#FAFAF9}',
+   '.uidlg-ok{background:#B44B12;border-color:#B44B12;color:#FFFFFF}.uidlg-ok:hover{background:#9A3D0B}',
+   '.uidlg-danger{background:#9F3434;border-color:#9F3434}.uidlg-danger:hover{background:#7F2828}',
+   '.uidlg-b:focus-visible{outline:2px solid #D96B27;outline-offset:2px}'
+  ].join('');
+  document.head.appendChild(s);
+ }
+ function open(o){
+  return new Promise(function(resolve){
+   style();
+   var prev=document.activeElement,id='uidlg'+Date.now();
+   var ov=document.createElement('div');ov.className='uidlg-ov';
+   var d=document.createElement('div');d.className='uidlg';d.setAttribute('role','alertdialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby',id+'t');d.setAttribute('aria-describedby',id+'d');
+   var h=document.createElement('h2');h.className='uidlg-t';h.id=id+'t';h.textContent=o.title||'';d.appendChild(h);
+   var body=document.createElement('div');body.className='uidlg-body';body.id=id+'d';
+   if(o.message){var p=document.createElement('p');p.className='uidlg-m';p.textContent=o.message;body.appendChild(p)}
+   if(o.html){var w=document.createElement('div');w.innerHTML=o.html;body.appendChild(w)}
+   d.appendChild(body);
+   var bar=document.createElement('div');bar.className='uidlg-bar';
+   var cancel=null,ok=document.createElement('button');ok.type='button';ok.className='uidlg-b uidlg-ok'+(o.danger?' uidlg-danger':'');ok.textContent=o.okText||'ตกลง';
+   if(o.cancelText){cancel=document.createElement('button');cancel.type='button';cancel.className='uidlg-b';cancel.textContent=o.cancelText;bar.appendChild(cancel)}
+   bar.appendChild(ok);d.appendChild(bar);ov.appendChild(d);(document.body||document.documentElement).appendChild(ov);
+   function done(v){document.removeEventListener('keydown',key,true);ov.remove();try{if(prev&&prev.focus&&prev.isConnected)prev.focus()}catch(e){}resolve(v)}
+   function key(e){
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();done(cancel?false:true);return}
+    if(e.key==='Tab'){var f=cancel?[cancel,ok]:[ok],i=f.indexOf(document.activeElement);e.preventDefault();e.stopImmediatePropagation();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}
+   }
+   document.addEventListener('keydown',key,true);
+   ok.addEventListener('click',function(){done(true)});
+   if(cancel)cancel.addEventListener('click',function(){done(false)});
+   ov.addEventListener('mousedown',function(e){if(e.target===ov)done(cancel?false:true)});
+   (o.danger&&cancel?cancel:ok).focus();
+  });
+ }
+ window.uiDialog=function(o){var p=chain.then(function(){return open(o||{})});chain=p.then(function(){},function(){});return p};
+ window.uiConfirm=function(m,o){o=o||{};return window.uiDialog({title:o.title||'ยืนยันการดำเนินการ',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:o.cancelText||'ยกเลิก',danger:!!o.danger})};
+ window.uiAlert=function(m,o){o=o||{};return window.uiDialog({title:o.title||'แจ้งเตือน',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:null})};
+})();
+</script>
 </head>
 <body class="min-h-screen bg-canvas">
 <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-[#5D4037]">
@@ -36,7 +93,7 @@
     <div class="px-6 py-5 border-b border-white/10"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-[#D96B27] flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621.621 1.125 1.125 1.125 1.125V21M3 3h12m-.75 4.5H21"/></svg></div><div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div></div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
     <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-      <a class="nav-link" href="01-project-hub-fixed.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span></a>
+      <a class="nav-link" href="index.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span></a>
       <a class="nav-link" href="02-customer-requirements.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span></a>
       <a class="nav-link" href="03-quotations.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span></a>
       <a class="nav-link" href="04-standard-prices-vendors.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span></a>
@@ -51,6 +108,7 @@
 <main class="app-content min-h-screen">
  <div class="bg-white border-b border-[#E7E2DE] px-5 lg:px-8 py-4"><div class="flex flex-wrap items-center justify-between gap-3"><div><div class="text-xs text-[#8B7B74] mb-1">WORKSPACE / PROCUREMENT</div><h1 class="text-xl lg:text-2xl font-semibold">จัดซื้อและควบคุมงบ</h1><p class="text-sm text-[#806F67] mt-1">บริหารใบขอซื้อ (PR) ใบสั่งซื้อ (PO) และติดตามงบประมาณจัดซื้อรายโครงการ</p></div><div class="flex gap-2"><button id="export-btn" class="btn btn-outline">↓ ส่งออกรายงาน</button><a id="new-pr" href="06-create-procurement.html" class="btn btn-orange">＋ สร้างเอกสาร PR / PO</a></div></div></div>
  <div class="p-4 lg:p-8 space-y-6 max-w-[1600px] mx-auto">
+  <div class="flex flex-wrap justify-end gap-2 -mb-3"><a href="06-material-requisition.html" class="rounded-lg bg-[#426044] text-white px-4 py-2 text-sm font-semibold">เบิกจ่ายวัสดุหน้างาน →</a><a href="04-rfq-price-comparison.html" class="rounded-lg border border-[#D6CFCB] bg-white px-4 py-2 text-sm font-semibold">RFQ เปรียบเทียบราคาซัพพลายเออร์ →</a></div>
   <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
    <div class="card p-4"><div class="text-sm text-[#806F67]">งบจัดซื้อทั้งหมด</div><div id="kpi-budget" class="text-2xl font-semibold tabular-nums mt-2">฿8,500,000</div><div class="text-xs text-[#9A8C85] mt-1">งบประมาณที่จัดสรร</div></div>
    <div class="card p-4"><div class="text-sm text-[#806F67]">ยอดสั่งซื้อ / ผูกพัน</div><div id="kpi-committed" class="text-2xl font-semibold tabular-nums mt-2">฿3,260,000</div><div class="text-xs text-[#9A8C85] mt-1">จากใบสั่งซื้อที่ออกแล้ว</div></div>
@@ -81,6 +139,23 @@
 </main>
 </div>
 <div id="receive-modal" class="hidden fixed inset-0 z-[90] items-center justify-center bg-[#3E2723A8] p-3"><div class="bg-white rounded-2xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl"><div class="p-5 border-b flex justify-between items-center"><div><h3 class="font-bold text-lg">ตรวจรับวัสดุหน้างาน</h3><p id="receive-subtitle" class="text-xs text-[#806F67] mt-1"></p></div><button id="receive-close" class="px-3 py-2 rounded-lg border">ปิด</button></div><form id="receive-form" class="p-5 space-y-4"><div id="receive-lines" class="space-y-3"></div><div id="receive-payment-summary" class="rounded-xl border border-[#D8E5D6] bg-[#F3F8F2] p-3 text-sm text-[#315B36]"></div><div class="grid sm:grid-cols-2 gap-3"><label class="text-sm font-semibold">รูปใบส่งของ<input id="delivery-photo" type="file" accept="image/*" capture="environment" required class="block w-full text-xs mt-2" /></label><label class="text-sm font-semibold">รูปวัสดุที่ส่งถึงหน้างาน<input id="material-photo" type="file" accept="image/*" capture="environment" required class="block w-full text-xs mt-2" /></label></div><label class="block text-sm font-semibold">หมายเหตุการตรวจรับ<textarea id="receive-note" rows="2" class="field mt-1" placeholder="เช่น ส่งไม่ครบ / วัสดุชำรุด / นัดส่งรอบถัดไป"></textarea></label><div class="rounded-lg bg-[#FFF7F0] border border-[#E9C5A9] p-3 text-xs text-[#7A3B16]">ระบบจะคำนวณจำนวนรับสะสมและยอดค้างส่งจากจำนวนใน PO โดยอัตโนมัติ · ภาพถ่ายเก็บในเบราว์เซอร์เครื่องนี้สำหรับต้นแบบ</div><div class="flex justify-end gap-2"><button type="button" id="receive-cancel" class="btn btn-outline">ยกเลิก</button><button class="btn btn-orange" type="submit">บันทึกผลตรวจรับ</button></div></form></div></div>
+<div id="po-modal" class="hidden fixed inset-0 z-[90] items-center justify-center bg-[#3E2723A8] p-3" role="dialog" aria-modal="true" aria-labelledby="po-title">
+ <div class="bg-white rounded-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto shadow-2xl">
+  <div class="p-5 border-b flex justify-between items-start gap-3"><div><h3 id="po-title" class="font-bold text-lg">ออกใบสั่งซื้อ (PO)</h3><p id="po-subtitle" class="text-xs text-[#806F67] mt-1"></p></div><button type="button" id="po-close" class="px-3 py-2 rounded-lg border" aria-label="ปิดหน้าต่างออก PO">ปิด</button></div>
+  <form id="po-form" class="p-5 space-y-4" novalidate>
+   <div id="po-summary" class="rounded-xl border border-[#E7E2DE] bg-[#FAF7F5] p-3 text-sm"></div>
+   <div>
+    <label class="block text-sm font-semibold" for="po-vendor">ผู้จำหน่าย / คู่ค้า <span class="text-[#B44B12]">*</span></label>
+    <input id="po-vendor" class="field mt-1" list="po-vendor-list" autocomplete="off" placeholder="พิมพ์ชื่อหรือเลือกจากรายชื่อ" aria-describedby="po-vendor-hint po-vendor-error">
+    <datalist id="po-vendor-list"></datalist>
+    <p id="po-vendor-hint" class="text-xs text-[#806F67] mt-1"></p>
+    <p id="po-vendor-error" class="hidden text-xs text-red-700 mt-1" role="alert">กรุณาระบุชื่อผู้จำหน่ายก่อนออก PO</p>
+   </div>
+   <div id="po-budget" class="rounded-xl border p-3 text-sm"></div>
+   <div class="flex justify-end gap-2"><button type="button" id="po-cancel" class="btn btn-outline">ยกเลิก</button><button type="submit" id="po-submit" class="btn btn-orange">ออก PO</button></div>
+  </form>
+ </div>
+</div>
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-[#3E2723] text-white text-sm px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity"></div>
 <script>
 const $=id=>document.getElementById(id), money=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}), fmt=n=>Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2});
@@ -115,16 +190,83 @@ function drawRecords(){const q=$('search').value.toLowerCase();const list=record
 $('project-filter').addEventListener('change',render);$('search').addEventListener('input',drawRecords);
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab-btn').forEach(x=>x.className='tab-btn px-3 py-1.5 text-sm rounded-md '+(x===b?'bg-white shadow-sm font-medium':'text-[#806F67]'));drawRecords()}));
 
-$('records').addEventListener('click',e=>{const a=e.target.closest('[data-approve]');if(a){const r=records.find(x=>x.id===a.dataset.approve);if(r){r.status='อนุมัติแล้ว';save();render();toast('อนุมัติ '+r.id+' แล้ว')}return}const p=e.target.closest('[data-po]');if(p){const r=records.find(x=>x.id===p.dataset.po);if(!r)return;const id='PO-2026-'+String(Math.max(8,...records.filter(x=>x.type==='PO').map(x=>Number(x.id.split('-').pop())||0))+1).padStart(3,'0');const vendor=prompt('ระบุชื่อคู่ค้า / ผู้จำหน่าย',r.vendor==='—'?'':r.vendor);if(vendor===null)return;records.unshift({id,type:'PO',project:r.project,item:r.item,items:Array.isArray(r.items)?JSON.parse(JSON.stringify(r.items)): [{name:r.item,qty:r.qty||1,unit:r.unit||'',unitPrice:r.unitPrice||r.amount,amount:r.amount,category:r.category||'',source:r.source||'รายการเดิม'}],vendor:vendor.trim()||'รอระบุ',amount:r.amount,date:new Date().toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'}),status:'รอส่งมอบ',sourcePR:r.id});r.status='ออก PO แล้ว';save();render();toast('สร้าง '+id+' จาก '+r.id+' แล้ว');return}const v=e.target.closest('[data-view]');if(v){const r=records.find(x=>x.id===v.dataset.view);if(r)alert(`เอกสาร: ${r.id}\\nประเภท: ${r.type}\\nโครงการ: ${r.project}\\nรายการ: ${r.item}\\nคู่ค้า: ${r.vendor}\\nมูลค่า: ${money(r.amount)}\\nสถานะ: ${r.status}${r.note?'\\nหมายเหตุ: '+r.note:''}`)}});
+$('records').addEventListener('click',e=>{const a=e.target.closest('[data-approve]');if(a){const r=records.find(x=>x.id===a.dataset.approve);if(r){r.status='อนุมัติแล้ว';save();render();toast('อนุมัติ '+r.id+' แล้ว')}return}const p=e.target.closest('[data-po]');if(p){openPoModal(p.dataset.po);return}const v=e.target.closest('[data-view]');if(v){const r=records.find(x=>x.id===v.dataset.view);if(r)uiAlert('',{title:'เอกสาร '+r.id,okText:'ปิด',html:docDetailHtml(r)})}});
 $('export-btn').addEventListener('click',()=>{const rows=[['เลขที่เอกสาร','ประเภท','โครงการ','รายการ','คู่ค้า','มูลค่า (บาท)','วันที่','สถานะ'],...records.map(r=>[r.id,r.type,r.project,r.item,r.vendor,r.amount,r.date,r.status])];const csv='\\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\\r\\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='DEVON-procurement.csv';a.click();URL.revokeObjectURL(url);toast('ส่งออกรายงานแล้ว')});
 const sidebar=$('sidebar'),backdrop=$('sidebar-backdrop'),menuBtn=$('mobile-menu-btn'),closeBtn=$('sidebar-close-btn');function closeMenu(){sidebar.classList.remove('open');backdrop.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}function openMenu(){sidebar.classList.add('open');backdrop.classList.add('show');menuBtn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');closeBtn?.focus()}menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());closeBtn.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);sidebar.querySelectorAll('a.nav-link').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(window.innerWidth>=1024)closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});render();
+</script>
+<script>
+/* ===== ออก PO: modal แทนป๊อปอัปเดิม ===== */
+function toast(msg){const el=document.getElementById('toast');if(!el)return;el.textContent=msg;el.classList.remove('opacity-0');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.add('opacity-0'),2400)}
+function approvedBudget(project){
+ let ds=[];try{ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){}
+ ds=ds.filter(d=>d.project===project&&((d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)));
+ return ds.length?ds.reduce((s,d)=>s+(Number(d.total)||0),0):null}
+const poEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let poRec=null,poOpener=null;
+const poNoVendor=v=>!v||['—','-','ไม่ระบุ','รอระบุ'].includes(String(v).trim());
+function poReadJSON(key,fb){try{const v=JSON.parse(localStorage.getItem(key)||'null');return v??fb}catch(e){return fb}}
+function poBudget(r){
+ const budget=approvedBudget(r.project),committed=records.filter(x=>x.type==='PO'&&x.project===r.project).reduce((s,x)=>s+(Number(x.amount)||0),0),amount=Number(r.amount)||0;
+ return{budget,committed,amount,over:budget!==null&&committed+amount>budget+0.000001}}
+function renderPoBudget(){
+ const r=poRec,box=document.getElementById('po-budget'),btn=document.getElementById('po-submit');if(!r)return;
+ const g=poBudget(r);
+ if(g.budget===null){box.className='rounded-xl border border-[#E9C5A9] bg-[#FFF7F0] p-3 text-sm text-[#7A3B16]';box.textContent='ยังไม่พบ BOQ ตั้งต้นที่ล็อกแล้ว หรือ BOQ-VO ที่อนุมัติ สำหรับโครงการนี้ ระบบจึงยังตรวจวงเงิน BOQ ไม่ได้'}
+ else{
+  box.className='rounded-xl border p-3 text-sm '+(g.over?'border-red-300 bg-red-50 text-red-800':'border-[#C9D9C7] bg-[#F1F7F0] text-[#315B36]');
+  box.innerHTML='<div class="font-semibold">'+(g.over?'เกินงบ BOQ ไม่สามารถออก PO ได้':'อยู่ภายในงบ BOQ')+'</div>'
+   +'<dl class="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-xs"><dt>งบ BOQ ที่อนุมัติ/ล็อกแล้ว</dt><dd class="text-right tabular-nums">'+money(g.budget)+'</dd><dt>PO ที่ออกไปแล้ว</dt><dd class="text-right tabular-nums">'+money(g.committed)+'</dd><dt>PO ใบนี้</dt><dd class="text-right tabular-nums">'+money(g.amount)+'</dd><dt class="font-semibold">'+(g.over?'เกินงบ':'คงเหลือหลังออก PO')+'</dt><dd class="text-right font-semibold tabular-nums">'+money(Math.abs(g.budget-g.committed-g.amount))+'</dd></dl>'}
+ btn.disabled=g.over;btn.classList.toggle('opacity-50',g.over);btn.classList.toggle('cursor-not-allowed',g.over)}
+function openPoModal(id){
+ const r=records.find(x=>x.id===id);if(!r)return;
+ poRec=r;poOpener=document.activeElement;
+ document.getElementById('po-subtitle').textContent='จากใบขอซื้อ '+r.id+' · '+r.project;
+ const lines=Array.isArray(r.items)&&r.items.length?r.items:[{name:r.item,qty:r.qty||1,unit:r.unit||'',amount:r.amount}];
+ document.getElementById('po-summary').innerHTML='<div class="flex justify-between gap-3 font-semibold"><span>รายการในใบขอซื้อ</span><span class="tabular-nums">'+money(r.amount)+'</span></div><ul class="mt-2 space-y-1 text-xs text-[#5D4037]">'
+  +lines.slice(0,6).map(i=>'<li class="flex justify-between gap-3"><span class="min-w-0 break-words">'+poEsc(i.name)+(i.qty?' ('+fmt(i.qty)+' '+poEsc(i.unit||'')+')':'')+'</span><span class="tabular-nums whitespace-nowrap">'+money(i.amount)+'</span></li>').join('')
+  +(lines.length>6?'<li class="text-[#806F67]">และอีก '+(lines.length-6)+' รายการ</li>':'')+'</ul>';
+ // รายชื่อแนะนำ: ซัพพลายเออร์ที่เลือกจาก RFQ ของโครงการนี้ > คู่ค้าจาก PO เดิม > รายชื่อใน master data
+ const rfq=poReadJSON('cf_supplier_rfqs_v1',[]).filter(x=>x&&x.selected&&x.project===r.project&&x.vendor);
+ const itemHit=rfq.find(x=>x.item&&r.item&&(String(r.item).includes(x.item)||String(x.item).includes(r.item)));
+ const sug=[];const add=v=>{v=String(v||'').trim();if(v&&!poNoVendor(v)&&!sug.includes(v))sug.push(v)};
+ rfq.forEach(x=>add(x.vendor));records.filter(x=>x.type==='PO').forEach(x=>add(x.vendor));
+ const cat=poReadJSON('cf_master_catalog_v1',null);
+ try{(cat?.materials||[]).forEach(c=>(c.items||[]).forEach(i=>(i.suppliers||[]).forEach(add)))}catch(e){}
+ document.getElementById('po-vendor-list').innerHTML=sug.map(v=>'<option value="'+poEsc(v)+'"></option>').join('');
+ let pre='',hint='พิมพ์ชื่อใหม่ได้ หรือเลือกจากรายชื่อที่เคยใช้';
+ if(!poNoVendor(r.vendor)){pre=r.vendor}
+ else if(itemHit){pre=itemHit.vendor;hint='แนะนำจากซัพพลายเออร์ที่เลือกไว้ในหน้าเปรียบเทียบราคา แก้ไขได้'}
+ else if(rfq.length===1){pre=rfq[0].vendor;hint='แนะนำจากซัพพลายเออร์ที่เลือกไว้ในหน้าเปรียบเทียบราคา แก้ไขได้'}
+ const vi=document.getElementById('po-vendor');vi.value=pre;vi.removeAttribute('aria-invalid');
+ document.getElementById('po-vendor-hint').textContent=hint;document.getElementById('po-vendor-error').classList.add('hidden');
+ renderPoBudget();
+ const m=document.getElementById('po-modal');m.classList.remove('hidden');m.classList.add('flex');
+ setTimeout(()=>{vi.focus();vi.select()},0)}
+function closePoModal(){
+ const m=document.getElementById('po-modal');m.classList.add('hidden');m.classList.remove('flex');
+ poRec=null;if(poOpener&&poOpener.isConnected)poOpener.focus();poOpener=null}
+document.getElementById('po-close').addEventListener('click',closePoModal);
+document.getElementById('po-cancel').addEventListener('click',closePoModal);
+document.getElementById('po-modal').addEventListener('click',e=>{if(e.target.id==='po-modal')closePoModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&poRec)closePoModal()});
+document.getElementById('po-vendor').addEventListener('input',()=>{document.getElementById('po-vendor-error').classList.add('hidden');document.getElementById('po-vendor').removeAttribute('aria-invalid')});
+document.getElementById('po-form').addEventListener('submit',e=>{
+ e.preventDefault();const r=poRec;if(!r)return;
+ const vi=document.getElementById('po-vendor'),vendor=vi.value.trim();
+ if(!vendor){document.getElementById('po-vendor-error').classList.remove('hidden');vi.setAttribute('aria-invalid','true');vi.focus();return}
+ renderPoBudget();if(poBudget(r).over)return;
+ const id='PO-2026-'+String(Math.max(8,...records.filter(x=>x.type==='PO').map(x=>Number(x.id.split('-').pop())||0))+1).padStart(3,'0');
+ records.unshift({id,type:'PO',project:r.project,item:r.item,items:Array.isArray(r.items)?JSON.parse(JSON.stringify(r.items)):[{name:r.item,qty:r.qty||1,unit:r.unit||'',unitPrice:r.unitPrice||r.amount,amount:r.amount,category:r.category||'',source:r.source||'รายการเดิม'}],vendor,amount:r.amount,date:new Date().toLocaleDateString('th-TH',{day:'2-digit',month:'short',year:'numeric'}),status:'รอส่งมอบ',sourcePR:r.id});
+ r.status='ออก PO แล้ว';save();render();closePoModal();toast('สร้าง '+id+' จาก '+r.id+' แล้ว')});
 </script>
 <script>
 (()=>{
  const $=id=>document.getElementById(id);let activePO=null;
  const read=()=>{try{const v=JSON.parse(localStorage.getItem('cf_procurement_records')||'null');return Array.isArray(v)?v:records}catch(e){return records}},save=a=>localStorage.setItem('cf_procurement_records',JSON.stringify(a));
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const oldRender=render;render=function(){const bd=(()=>{try{return JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){return []}})();const names=[...new Set(bd.filter(d=>(d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)).map(d=>d.project).filter(Boolean))];names.forEach(name=>{let b=budgets.find(x=>x.project===name);if(!b){b={project:name,budget:0,committed:0,pending:0};budgets.push(b);const opt=document.createElement('option');opt.value=name;opt.textContent=name;$('project-filter').appendChild(opt)}const matching=bd.filter(d=>d.project===name&&((d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)));if(matching.length)b.budget=matching.reduce((sum,d)=>sum+(Number(d.total)||0),0)});oldRender();updateBackorderBanner()};
+ const approvedBudget=project=>{const ds=(()=>{try{return JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){return []}})().filter(d=>d.project===project&&((d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)));return ds.length?ds.reduce((sum,d)=>sum+(Number(d.total)||0),0):null};
+ function updateBudgetGuardBanner(){let el=document.getElementById('budget-guard-alerts');if(!el){el=document.createElement('div');el.id='budget-guard-alerts';const table=document.getElementById('records').closest('.table-wrap');table.parentNode.insertBefore(el,table)}const projects=[...new Set(records.filter(r=>r.type==='PO').map(r=>r.project))];const over=projects.map(project=>({project,budget:approvedBudget(project),committed:records.filter(r=>r.type==='PO'&&r.project===project).reduce((sum,r)=>sum+(Number(r.amount)||0),0)})).filter(x=>x.budget!==null&&x.committed>x.budget+0.000001);el.className=over.length?'mx-4 mt-4 rounded-xl border border-red-300 bg-red-50 p-3 text-sm text-red-800':'hidden';el.innerHTML=over.length?`<div class="font-semibold">⛔ Auto Budget Guard: พบยอด PO เกินงบ BOQ ${over.length} โครงการ</div><div class="mt-2 space-y-1 text-xs">${over.map(x=>`<div>${esc(x.project)} · PO รวม ${money(x.committed)} · งบ BOQ ${money(x.budget)} · เกิน ${money(x.committed-x.budget)}</div>`).join('')}</div>`:''}
+ const oldRender=render;render=function(){const bd=(()=>{try{return JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){return []}})();const names=[...new Set(bd.filter(d=>(d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)).map(d=>d.project).filter(Boolean))];names.forEach(name=>{let b=budgets.find(x=>x.project===name);if(!b){b={project:name,budget:0,committed:0,pending:0};budgets.push(b);const opt=document.createElement('option');opt.value=name;opt.textContent=name;$('project-filter').appendChild(opt)}const matching=bd.filter(d=>d.project===name&&((d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)));if(matching.length)b.budget=matching.reduce((sum,d)=>sum+(Number(d.total)||0),0)});oldRender();updateBackorderBanner();updateBudgetGuardBanner()};
  function updateBackorderBanner(){let el=document.getElementById('backorder-alerts');if(!el){el=document.createElement('div');el.id='backorder-alerts';const table=document.getElementById('records').closest('.table-wrap');table.parentNode.insertBefore(el,table)}const pending=records.filter(r=>r.type==='PO').map(r=>({...r,back:(r.items||[]).reduce((s,i)=>s+Math.max(0,Number(i.qty||0)-Number(i.receivedQty||0)),0)})).filter(r=>r.back>0);el.className=pending.length?'mx-4 mt-4 rounded-xl border border-[#E9C5A9] bg-[#FFF7F0] p-3 text-sm':'hidden';el.innerHTML=pending.length?`<div class="font-semibold text-[#7A3B16]">⚠ มีรายการค้างส่ง ${pending.length} ใบสั่งซื้อ</div><div class="mt-2 space-y-1 text-xs text-[#7A3B16]">${pending.map(r=>`<div>${esc(r.id)} · ${esc(r.project)} · ค้าง ${fmt(r.back)} หน่วย</div>`).join('')}</div>`:''}
  const oldDraw=drawRecords;drawRecords=function(){oldDraw();document.querySelectorAll('#records tr').forEach(tr=>{const id=tr.cells[0]?.textContent.trim(),r=records.find(x=>x.id===id);if(!r||r.type!=='PO')return;const td=tr.lastElementChild;if(td&&!td.querySelector('[data-receive]')){const b=document.createElement('button');b.dataset.receive=id;b.className='text-[#426044] text-xs font-semibold whitespace-nowrap';b.textContent='ตรวจรับ';td.appendChild(b)}if(r.receipts?.length&&!td.querySelector('[data-receipt-history]')){const h=document.createElement('button');h.dataset.receiptHistory=id;h.className='text-[#806F67] text-xs underline whitespace-nowrap';h.textContent='ประวัติตรวจรับ';td.appendChild(h)}const back=(r.items||[]).reduce((s,i)=>s+Math.max(0,Number(i.qty||0)-Number(i.receivedQty||0)),0);if(back>0&&r.type==='PO'){const badge=document.createElement('span');badge.className='ml-1 text-[10px] rounded bg-[#FEF9C3] text-[#713F12] px-2 py-1';badge.textContent='ค้างส่ง '+fmt(back);td.appendChild(badge)}})};
  function openReceive(id){records=read();activePO=records.find(x=>x.id===id&&x.type==='PO');if(!activePO)return;const lines=activePO.items?.length?activePO.items:[{name:activePO.item,qty:1,unit:'รายการ',unitPrice:activePO.amount,amount:activePO.amount}];$('receive-subtitle').textContent=activePO.id+' · '+activePO.project+' · '+activePO.vendor;$('receive-lines').innerHTML=lines.map((it,i)=>{const ordered=Number(it.qty||0),received=Number(it.receivedQty||0),remain=Math.max(0,ordered-received);return `<div class="rounded-xl border p-3 grid sm:grid-cols-[1fr_110px_140px] gap-3 items-center"><div><div class="font-semibold text-sm">${esc(it.name)}</div><div class="text-xs text-[#806F67]">สั่ง ${fmt(ordered)} ${esc(it.unit||'')} · รับแล้ว ${fmt(received)} · ค้าง ${fmt(remain)}</div></div><label class="text-xs">รับเพิ่มครั้งนี้<input class="field mt-1 receive-qty" data-index="${i}" type="number" min="0" max="${remain}" step="any" value="0"></label><div class="text-xs text-[#806F67]">คงค้างหลังรับ <strong class="receive-balance">${fmt(remain)}</strong></div></div>`}).join('');$('receive-lines').dataset.lines=JSON.stringify(lines);const receivedValue=lines.reduce((sum,it)=>sum+(Number(it.receivedQty||0)*Number(it.unitPrice||0)),0);$('receive-payment-summary').innerHTML=`<div class="font-semibold">ยอดรับรองเบิกจ่ายสะสม: ${money(receivedValue)}</div><div class="text-xs mt-1">ยอด PO ${money(activePO.amount)} · ยังไม่ควรเบิกจ่าย ${money(Math.max(0,Number(activePO.amount||0)-receivedValue))} (รอตรวจรับ)</div>`;$('delivery-photo').value='';$('material-photo').value='';$('receive-note').value='';$('receive-modal').classList.remove('hidden');$('receive-modal').classList.add('flex');document.body.style.overflow='hidden';document.querySelectorAll('.receive-qty').forEach(inp=>inp.addEventListener('input',()=>{const i=Number(inp.dataset.index),it=lines[i],balance=Math.max(0,Number(it.qty||0)-Number(it.receivedQty||0)-Number(inp.value||0));inp.closest('.grid').querySelector('.receive-balance').textContent=fmt(balance);const batch=[...document.querySelectorAll('.receive-qty')].reduce((sum,x)=>sum+Number(x.value||0)*Number(lines[Number(x.dataset.index)]?.unitPrice||0),0);const prior=lines.reduce((sum,it)=>sum+Number(it.receivedQty||0)*Number(it.unitPrice||0),0);$('receive-payment-summary').innerHTML=`<div class="font-semibold">ยอดรับรองเบิกจ่ายสะสมหลังบันทึก: ${money(prior+batch)}</div><div class="text-xs mt-1">ยอด PO ${money(activePO.amount)} · ยังไม่ควรเบิกจ่าย ${money(Math.max(0,Number(activePO.amount||0)-prior-batch))}</div>`}))}
@@ -133,8 +275,12 @@ const sidebar=$('sidebar'),backdrop=$('sidebar-backdrop'),menuBtn=$('mobile-menu
  $('records').addEventListener('click',e=>{const h=e.target.closest('[data-receipt-history]');if(h){const r=records.find(x=>x.id===h.dataset.receiptHistory);if(r)showReceiptHistory(r);return}const b=e.target.closest('[data-receive]');if(b)openReceive(b.dataset.receive)});
  function showReceiptHistory(r){let box=document.getElementById('receipt-history-modal');if(!box){box=document.createElement('div');box.id='receipt-history-modal';box.className='fixed inset-0 z-[100] bg-[#3E2723A8] p-3 flex items-center justify-center';document.body.appendChild(box)}box.innerHTML=`<div class="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-5"><div class="flex justify-between items-center gap-3"><div><h3 class="font-bold text-lg">ประวัติการตรวจรับ ${esc(r.id)}</h3><p class="text-xs text-[#806F67]">${esc(r.project)} · ${esc(r.vendor)}</p></div><button id="close-receipt-history" class="border rounded-lg px-3 py-2">ปิด</button></div><div class="mt-4 space-y-4">${(r.receipts||[]).map(x=>`<div class="border rounded-xl p-4"><div class="font-semibold text-sm">${new Date(x.date).toLocaleString('th-TH')} · รับเพิ่ม ${fmt(x.acceptedQty)} หน่วย · รับรองเบิกจ่าย ${money(x.acceptedAmount||0)} · ค้าง ${fmt(x.backorderQty)} หน่วย</div><div class="text-xs text-[#806F67] mt-1">${esc(x.note||'ไม่มีหมายเหตุ')}</div><div class="grid sm:grid-cols-2 gap-3 mt-3">${(x.photos||[]).map(ph=>`<figure><figcaption class="text-xs mb-1">${esc(ph.type)} · ${esc(ph.name)}</figcaption><img src="${ph.dataUrl}" alt="${esc(ph.type)}" class="max-h-56 w-full object-contain rounded-lg bg-[#F5F2F0]"></figure>`).join('')}</div></div>`).join('')}</div></div>`;box.querySelector('#close-receipt-history').onclick=()=>box.remove();box.addEventListener('click',e=>{if(e.target===box)box.remove()},{once:true})}
 $('receive-close').addEventListener('click',closeReceive);$('receive-cancel').addEventListener('click',closeReceive);$('receive-modal').addEventListener('click',e=>{if(e.target===$('receive-modal'))closeReceive()});
- $('receive-form').addEventListener('submit',async e=>{e.preventDefault();if(!activePO)return;const all=read(),po=all.find(x=>x.id===activePO.id);if(!po)return;const lines=po.items?.length?po.items:[{name:po.item,qty:1,unit:'รายการ',unitPrice:po.amount,amount:po.amount}];let accepted=0,acceptedAmount=0;for(const inp of document.querySelectorAll('.receive-qty')){const i=Number(inp.dataset.index),qty=Number(inp.value||0),remain=Math.max(0,Number(lines[i].qty||0)-Number(lines[i].receivedQty||0));if(qty<0||qty>remain){alert('จำนวนรับต้องไม่เกินยอดค้างส่ง');return}lines[i].receivedQty=Number(lines[i].receivedQty||0)+qty;accepted+=qty;acceptedAmount+=qty*Number(lines[i].unitPrice||0)}if(accepted<=0){alert('กรุณาระบุจำนวนรับอย่างน้อย 1 รายการ');return}po.items=lines;po.receipts=po.receipts||[];const photos=[];try{const a=await fileData($('delivery-photo').files[0]),b=await fileData($('material-photo').files[0]);if(a)photos.push({...a,type:'ใบส่งของ'});if(b)photos.push({...b,type:'วัสดุหน้างาน'})}catch(err){alert('อ่านไฟล์ภาพไม่สำเร็จ');return}const back=lines.reduce((s,i)=>s+Math.max(0,Number(i.qty||0)-Number(i.receivedQty||0)),0);po.receipts.unshift({id:'RCV-'+Date.now(),date:new Date().toISOString(),lines:lines.map(i=>({name:i.name,ordered:i.qty,received:i.receivedQty,unit:i.unit})),acceptedQty:accepted,acceptedAmount,backorderQty:back,photos,note:$('receive-note').value.trim(),receivedBy:'โฟร์แมน'});po.backorderQty=back;po.receivedAmount=(po.receipts||[]).reduce((sum,x)=>sum+Number(x.acceptedAmount||0),0);po.pendingDeliveryAmount=Math.max(0,Number(po.amount||0)-po.receivedAmount);po.paymentStatus=back===0?'ตรวจรับครบ - พร้อมเบิกจ่าย':'เบิกจ่ายได้เฉพาะยอดที่ตรวจรับแล้ว';po.status=back===0?'ส่งมอบครบแล้ว':'กำลังส่งมอบ · ค้างส่ง '+fmt(back);po.lastReceivedAt=new Date().toISOString();save(all);records=all;closeReceive();render();toast(back===0?'ตรวจรับครบตาม PO แล้ว':'บันทึกตรวจรับแล้ว · ยังมียอดค้างส่ง '+fmt(back))});
+ $('receive-form').addEventListener('submit',async e=>{e.preventDefault();if(!activePO)return;const all=read(),po=all.find(x=>x.id===activePO.id);if(!po)return;const lines=po.items?.length?po.items:[{name:po.item,qty:1,unit:'รายการ',unitPrice:po.amount,amount:po.amount}];let accepted=0,acceptedAmount=0;for(const inp of document.querySelectorAll('.receive-qty')){const i=Number(inp.dataset.index),qty=Number(inp.value||0),remain=Math.max(0,Number(lines[i].qty||0)-Number(lines[i].receivedQty||0));if(qty<0||qty>remain){uiAlert('จำนวนรับต้องไม่เกินยอดค้างส่ง',{title:'จำนวนรับไม่ถูกต้อง'});return}lines[i].receivedQty=Number(lines[i].receivedQty||0)+qty;accepted+=qty;acceptedAmount+=qty*Number(lines[i].unitPrice||0)}if(accepted<=0){uiAlert('กรุณาระบุจำนวนรับอย่างน้อย 1 รายการ',{title:'ยังไม่ได้ระบุจำนวนรับ'});return}po.items=lines;po.receipts=po.receipts||[];const photos=[];try{const a=await fileData($('delivery-photo').files[0]),b=await fileData($('material-photo').files[0]);if(a)photos.push({...a,type:'ใบส่งของ'});if(b)photos.push({...b,type:'วัสดุหน้างาน'})}catch(err){uiAlert('อ่านไฟล์ภาพไม่สำเร็จ',{title:'อ่านรูปไม่สำเร็จ'});return}const back=lines.reduce((s,i)=>s+Math.max(0,Number(i.qty||0)-Number(i.receivedQty||0)),0);po.receipts.unshift({id:'RCV-'+Date.now(),date:new Date().toISOString(),lines:lines.map(i=>({name:i.name,ordered:i.qty,received:i.receivedQty,unit:i.unit})),acceptedQty:accepted,acceptedAmount,backorderQty:back,photos,note:$('receive-note').value.trim(),receivedBy:'โฟร์แมน'});po.backorderQty=back;po.receivedAmount=(po.receipts||[]).reduce((sum,x)=>sum+Number(x.acceptedAmount||0),0);po.pendingDeliveryAmount=Math.max(0,Number(po.amount||0)-po.receivedAmount);po.paymentStatus=back===0?'ตรวจรับครบ - พร้อมเบิกจ่าย':'เบิกจ่ายได้เฉพาะยอดที่ตรวจรับแล้ว';po.status=back===0?'ส่งมอบครบแล้ว':'กำลังส่งมอบ · ค้างส่ง '+fmt(back);po.lastReceivedAt=new Date().toISOString();save(all);records=all;closeReceive();render();toast(back===0?'ตรวจรับครบตาม PO แล้ว':'บันทึกตรวจรับแล้ว · ยังมียอดค้างส่ง '+fmt(back))});
  if(!localStorage.getItem('cf_procurement_records'))save(records);render();
 })();
+</script>
+<script>
+function docDetailHtml(r){const row=(k,v)=>'<dt>'+k+'</dt><dd>'+poEsc(v)+'</dd>';
+ return '<dl class="uidlg-dl">'+row('ประเภท',r.type==='PO'?'ใบสั่งซื้อ (PO)':'ใบขอซื้อ (PR)')+row('โครงการ',r.project)+row('รายการ',r.item)+row('คู่ค้า',r.vendor)+row('มูลค่า',money(r.amount))+row('สถานะ',r.status)+(r.note?row('หมายเหตุ',r.note):'')+'</dl>'}
 </script>
 </body></html>

@@ -1,65 +1,1629 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="#3E2723" name="theme-color" />
+    <title>ติดตามต้นทุนโครงการ | DEVON</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif;
+        background: #fafaf9;
+        color: #3e2723;
+        line-height: 1.65;
+        overflow-x: hidden;
+      }
+      .shell {
+        display: flex;
+        min-height: 100vh;
+      }
+      .sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100dvh;
+        flex: 0 0 18rem;
+        width: 18rem;
+        background: #3e2723;
+        color: #fff;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-right: 1px solid #5d4037;
+        z-index: 50;
+      }
+      .main {
+        min-width: 0;
+        flex: 1;
+      }
+      .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.62rem 0.8rem;
+        border-radius: 0.6rem;
+        color: #ede7e4;
+        font-size: 0.875rem;
+        margin: 0;
+        text-decoration: none;
+        transition: background 0.15s, color 0.15s;
+      }
+      .nav-link:hover {
+        background: #5d4037;
+        color: white;
+      }
+      .nav-link.active {
+        background: #b44b12;
+        color: white;
+        font-weight: 600;
+        box-shadow: 0 1px 2px #0002;
+      }
+      .nav-link svg {
+        width: 19px;
+        height: 19px;
+        flex: none;
+        color: #d7ccc8;
+      }
+      .nav-link.active svg {
+        color: white;
+      }
+      .backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(62, 39, 35, 0.45);
+        z-index: 40;
+      }
+      .backdrop.show {
+        display: block;
+      }
+      .sidebar-close {
+        display: none;
+      }
+      @media (max-width: 1023px) {
+        .shell {
+          display: block;
+        }
+        .main {
+          width: 100%;
+        }
+        .sidebar {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          left: 0;
+          width: min(18rem, 86vw);
+          height: 100vh;
+          height: 100dvh;
+          max-height: 100dvh;
+          z-index: 50;
+          transform: translateX(-105%);
+          transition: transform 0.22s ease;
+          box-shadow: 8px 0 30px rgba(0, 0, 0, 0.16);
+          flex-basis: auto;
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .sidebar-close {
+          display: inline-flex;
+        }
+        body.menu-open {
+          overflow: hidden;
+        }
+      }
+      @media (min-width: 1024px) {
+        .sidebar {
+          transform: none !important;
+        }
+        #sidebar-backdrop {
+          display: none !important;
+        }
+      }
+      .card {
+        background: white;
+        border: 1px solid #e7e2de;
+        border-radius: 13px;
+        box-shadow: 0 1px 2px #3e27230a;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: 0.15s;
+        cursor: pointer;
+      }
+      .primary {
+        background: #d96b27;
+        color: white;
+      }
+      .primary:hover {
+        background: #b44b12;
+      }
+      .outline {
+        border: 1px solid #d8cec8;
+        background: white;
+        color: #5d4037;
+      }
+      .outline:hover {
+        background: #faf7f5;
+      }
+      .field {
+        width: 100%;
+        border: 1px solid #d8cec8;
+        border-radius: 8px;
+        padding: 9px 11px;
+        background: white;
+        color: #3e2723;
+        font-size: 13px;
+      }
+      .field:focus {
+        outline: 2px solid #d96b27;
+        outline-offset: 1px;
+      }
+      .muted {
+        color: #806f67;
+      }
+      .num {
+        font-variant-numeric: tabular-nums;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 3px 9px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .good {
+        background: #edf4ec;
+        color: #426044;
+      }
+      .warn {
+        background: #fef9c3;
+        color: #713f12;
+      }
+      .over {
+        background: #fff1e8;
+        color: #b44b12;
+      }
+      .progress {
+        height: 8px;
+        border-radius: 99px;
+        background: #f0ece9;
+        overflow: hidden;
+      }
+      .progress > span {
+        height: 100%;
+        display: block;
+        border-radius: 99px;
+      }
+      .table-wrap {
+        overflow: auto;
+      }
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 100%;
+        min-width: 900px;
+      }
+      th {
+        background: #faf8f6;
+        color: #806f67;
+        font-size: 11px;
+        font-weight: 600;
+        text-align: left;
+        padding: 12px 14px;
+        white-space: nowrap;
+        border-bottom: 1px solid #e7e2de;
+      }
+      td {
+        padding: 13px 14px;
+        border-bottom: 1px solid #f0ece9;
+        font-size: 12px;
+        vertical-align: middle;
+      }
+      tbody tr:hover {
+        background: #fffcfa;
+      }
+      .modal {
+        display: none;
+      }
+      .modal.open {
+        display: flex;
+      }
+      .modal-backdrop {
+        background: #3e2723a8;
+      }
+    </style>
+    <script>
+      (function () {
+        function ensureDialogHost() {
+          let host = document.getElementById("ui-dialog-backdrop");
+          if (host) return host;
 
-<html lang="th"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="#3E2723" name="theme-color"/><title>ติดตามต้นทุนโครงการ | DEVON</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script>
-<style>
-*{box-sizing:border-box}body{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:#FAFAF9;color:#3E2723;line-height:1.65}.shell{display:flex;min-height:100vh}.sidebar{width:288px;flex:none;background:#3E2723;color:white;position:sticky;top:0;height:100vh;overflow:auto}.main{min-width:0;flex:1}.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;color:#EDE7E4;font-size:14px}.nav:hover{background:#5D4037}.nav.active{background:#B44B12;color:white;font-weight:600}.nav svg{width:19px;height:19px;flex:none}.card{background:white;border:1px solid #E7E2DE;border-radius:13px;box-shadow:0 1px 2px #3E27230A}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px;padding:10px 14px;font-size:13px;font-weight:600;transition:.15s}.primary{background:#D96B27;color:white}.primary:hover{background:#B44B12}.outline{border:1px solid #D8CEC8;background:white;color:#5D4037}.outline:hover{background:#FAF7F5}.field{width:100%;border:1px solid #D8CEC8;border-radius:8px;padding:9px 11px;background:white;color:#3E2723;font-size:13px}.field:focus{outline:2px solid #D96B27;outline-offset:1px}.muted{color:#806F67}.num{font-variant-numeric:tabular-nums}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:600}.good{background:#EDF4EC;color:#426044}.warn{background:#FEF9C3;color:#713F12}.over{background:#FFF1E8;color:#B44B12}.progress{height:8px;border-radius:99px;background:#F0ECE9;overflow:hidden}.progress>span{height:100%;display:block;border-radius:99px}.table-wrap{overflow:auto}table{border-collapse:separate;border-spacing:0;width:100%;min-width:900px}th{background:#FAF8F6;color:#806F67;font-size:11px;font-weight:600;text-align:left;padding:12px 14px;white-space:nowrap;border-bottom:1px solid #E7E2DE}td{padding:13px 14px;border-bottom:1px solid #F0ECE9;font-size:12px;vertical-align:middle}tbody tr:hover{background:#FFFCFA}.modal{display:none}.modal.open{display:flex}.backdrop{background:#3E2723A8}@media(max-width:1023px){.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:min(288px,86vw);height:100dvh;transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.shell{display:block}.main{width:100%}body.menu-open{overflow:hidden}}@media(min-width:1024px){.sidebar{transform:none!important}#backdrop{display:none!important}}
+          const style = document.createElement("style");
+          style.textContent = `
+            #ui-dialog-backdrop {
+              position: fixed; inset: 0; z-index: 9999;
+              background: rgba(62, 39, 35, 0.55);
+              backdrop-filter: blur(2px);
+              display: none; align-items: center; justify-content: center;
+              padding: 1rem;
+            }
+            #ui-dialog-backdrop.open { display: flex; }
+            #ui-dialog-box {
+              width: 100%; max-width: 420px;
+              background: #ffffff; color: #3E2723;
+              border-radius: 14px; border: 1px solid #E7E2DE;
+              box-shadow: 0 20px 25px -5px rgba(62, 39, 35, 0.22);
+              overflow: hidden; animation: uiDialogPop .16s ease-out;
+            }
+            @keyframes uiDialogPop {
+              from { opacity: 0; transform: scale(.96) translateY(4px); }
+              to { opacity: 1; transform: scale(1) translateY(0); }
+            }
+            #ui-dialog-header { padding: 1.1rem 1.25rem .4rem; font-weight: 700; font-size: 1.05rem; color: #3E2723; }
+            #ui-dialog-body { padding: .25rem 1.25rem 1.25rem; font-size: .9rem; color: #5D4037; line-height: 1.55; white-space: pre-line; }
+            #ui-dialog-footer {
+              padding: .75rem 1.25rem; background: #FAF8F6; border-top: 1px solid #E7E2DE;
+              display: flex; justify-content: flex-end; gap: .5rem;
+            }
+            .ui-dlg-btn {
+              padding: .5rem 1rem; border-radius: 9px; font-size: .8125rem; font-weight: 600;
+              cursor: pointer; border: 1px solid transparent; transition: all .15s;
+            }
+            .ui-dlg-cancel { background: #ffffff; border-color: #D8CEC8; color: #5D4037; }
+            .ui-dlg-cancel:hover { background: #FAF7F5; }
+            .ui-dlg-ok { background: #D96B27; color: #ffffff; }
+            .ui-dlg-ok:hover { background: #B44B12; }
+            .ui-dlg-ok.danger { background: #B44B12; color: #ffffff; }
+            .ui-dlg-ok.danger:hover { background: #8F390B; }
+          `;
+          document.head.appendChild(style);
 
-/* Shared DEVON sidebar styling */
-.nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;transition:background .15s,color .15s;text-decoration:none}
-.nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
-.nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
-#sidebar{width:18rem;flex:0 0 18rem;background:#3E2723;color:white;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;z-index:50}
-#sidebar-close-btn{display:none}
-@media(max-width:1023px){#sidebar{position:fixed;top:0;bottom:0;left:0;width:min(18rem,86vw);height:100vh;height:100dvh;max-height:100dvh;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.16)}#sidebar.open{transform:translateX(0)}#sidebar-close-btn{display:inline-flex}#backdrop{z-index:40}body.menu-open{overflow:hidden}.shell{display:block}.main{width:100%}}
-@media(min-width:1024px){#sidebar{transform:none!important}#backdrop{display:none!important}}
+          host = document.createElement("div");
+          host.id = "ui-dialog-backdrop";
+          host.innerHTML = `
+            <div id="ui-dialog-box" role="dialog" aria-modal="true" aria-labelledby="ui-dialog-header">
+              <div id="ui-dialog-header"></div>
+              <div id="ui-dialog-body"></div>
+              <div id="ui-dialog-footer">
+                <button type="button" id="ui-dialog-cancel" class="ui-dlg-btn ui-dlg-cancel">ยกเลิก</button>
+                <button type="button" id="ui-dialog-ok" class="ui-dlg-btn ui-dlg-ok">ตกลง</button>
+              </div>
+            </div>
+          `;
+          document.body.appendChild(host);
+          return host;
+        }
 
-/* Standard DEVON sidebar (shared with page 04) */
-.sidebar{position:sticky;top:0;height:100vh;height:100dvh;flex:0 0 18rem;width:18rem;background:#3E2723;color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:0;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid #5D4037;z-index:50}
-.nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;margin:0;text-decoration:none;transition:background .15s,color .15s}
-.nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}.nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
-.backdrop{display:none;position:fixed;inset:0;background:rgba(62,39,35,.4);z-index:40}.backdrop.show{display:block}.sidebar-close{display:none}
-@media(max-width:1023px){.sidebar{position:fixed;top:0;bottom:0;left:0;width:min(18rem,86vw);height:100vh;height:100dvh;max-height:100dvh;z-index:50;transform:translateX(-105%);transition:transform .22s ease;box-shadow:8px 0 30px rgba(0,0,0,.16);flex-basis:auto}.sidebar.open{transform:translateX(0)}.sidebar-close{display:inline-flex}.backdrop.show{display:block}body.menu-open{overflow:hidden}}
-@media(min-width:1024px){.sidebar{transform:none!important}.backdrop{display:none!important}}
-</style></head><body>
-<header class="lg:hidden sticky top-0 z-40 bg-[#3E2723] text-white px-4 py-3 flex items-center justify-between"><div class="flex items-center gap-3"><button aria-label="เปิดเมนู" class="p-2 rounded-lg hover:bg-[#5D4037]" id="mobile-menu-btn">☰</button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ติดตามต้นทุนโครงการ</div></div></div><span class="text-[11px] bg-[#FEF9C3] text-[#713F12] px-2 py-1 rounded-full">ก่อน VAT</span></header><div id="sidebar-backdrop" class="backdrop"></div>
-<div class="shell"><aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
-  <div>
-    <div class="flex justify-end px-4 pt-3 lg:hidden"><button id="sidebar-close-btn" type="button" aria-label="ปิดเมนู" class="sidebar-close items-center gap-2 rounded-lg px-3 py-2 text-sm text-white bg-espresso-light hover:bg-[#6D4C41]"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 6 12 12M18 6 6 18"/></svg>ปิดเมนู</button></div>
-    <div class="px-6 py-5 border-b border-white/10"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-[#D96B27] flex items-center justify-center"><svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621.621 1.125 1.125 1.125 1.125V21M3 3h12m-.75 4.5H21"/></svg></div><div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div></div>
-    <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
-    <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-      <a class="nav-link" href="01-project-hub-fixed.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span></a>
-      <a class="nav-link" href="02-customer-requirements.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span></a>
-      <a class="nav-link" href="03-quotations.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span></a>
-      <a class="nav-link" href="04-standard-prices-vendors.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span></a>
-      <a class="nav-link" href="05-boq-cost-estimation.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span></a>
-      <a class="nav-link" href="06-procurement-budget-control.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span></a>
-      <a class="nav-link active" href="07-project-cost-tracking.html" aria-current="page"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span></a>
-      <a class="nav-link" href="08-document-approval-center.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span><span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-[#FEF9C3] text-[#713F12] text-[11px] font-bold grid place-items-center">4</span></a>
-    </nav>
-  </div>
-  <div class="p-4 border-t border-white/10 space-y-3"><div class="rounded-lg bg-[#5D4037]/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed"><div class="font-medium text-white mb-1">เกณฑ์การแสดงผล</div><div>ยอดเงินทั้งหมดแสดงเป็น <strong class="text-[#FEF9C3] font-medium">ราคาสุทธิก่อน VAT</strong> ไม่รวมภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย</div></div><div class="flex items-center gap-3 px-1"><div class="w-9 h-9 rounded-full bg-[#5D4037] border border-white/20 grid place-items-center text-xs font-semibold">สช</div><div class="min-w-0"><div class="text-sm font-medium text-white">สมชาย วัฒนากุล</div><div class="text-xs text-[#D7CCC8]">หัวหน้างานและผู้อนุมัติ</div></div></div></div>
-</aside>
-<main class="main"><div class="bg-white border-b border-[#E7E2DE] px-5 lg:px-8 py-5"><div class="flex flex-wrap justify-between items-center gap-3"><div><div class="text-[10px] tracking-widest muted mb-1">WORKSPACE / PROJECT COST</div><h1 class="text-2xl font-semibold">ติดตามต้นทุนโครงการ</h1><p class="text-sm muted mt-1">ติดตามงบประมาณ เปรียบเทียบ BOQ กับยอดสั่งซื้อและค่าใช้จ่ายจริง</p></div><div class="flex flex-wrap gap-2"><button class="btn outline" id="export">↓ ส่งออกรายงาน</button><button class="btn primary" id="addExpense">＋ บันทึกค่าใช้จ่าย</button></div></div></div>
-<div class="p-4 lg:p-8 max-w-[1600px] mx-auto space-y-6"><section class="flex flex-wrap justify-between items-center gap-3"><div><h2 class="font-semibold">ภาพรวมต้นทุน</h2><p class="text-xs muted">ข้อมูลจาก BOQ, เอกสาร PO และค่าใช้จ่ายจริง</p></div><select class="field !w-full sm:!w-72" id="projectFilter"><option value="all">ทุกโครงการ</option><option>อาคารสำนักงาน A</option><option>บ้านพักอาศัย คุณกิตติ</option><option>คลังสินค้า บางนา</option></select></section>
-<section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4"><div class="card p-4"><div class="text-xs muted">งบประมาณตาม BOQ</div><div class="text-2xl font-semibold num mt-2" id="kpiPlan">฿0.00</div><div class="text-[11px] muted mt-1">ต้นทุนประมาณการตั้งต้น</div></div><div class="card p-4"><div class="text-xs muted">ยอดผูกพันจาก PO</div><div class="text-2xl font-semibold num mt-2" id="kpiPO">฿0.00</div><div class="text-[11px] muted mt-1">มูลค่าใบสั่งซื้อที่ออกแล้ว</div></div><div class="card p-4"><div class="text-xs muted">ค่าใช้จ่ายจริง</div><div class="text-2xl font-semibold num mt-2" id="kpiActual">฿0.00</div><div class="text-[11px] muted mt-1">ยอดที่บันทึกว่าเกิดขึ้นแล้ว</div></div><div class="card p-4"><div class="text-xs muted">งบประมาณคงเหลือ</div><div class="text-2xl font-semibold num mt-2" id="kpiRemain">฿0.00</div><div class="text-[11px] muted mt-1" id="remainCaption">BOQ ตั้งต้น + BOQ-VO ที่อนุมัติแล้ว หักค่าใช้จ่ายจริง</div></div></section>
-<section class="grid xl:grid-cols-5 gap-4"><div class="card p-5 xl:col-span-3"><div class="flex justify-between gap-3"><div><h2 class="font-semibold">เปรียบเทียบต้นทุนรายโครงการ</h2><p class="text-xs muted mt-1">สเกลแถบเทียบภายในแต่ละโครงการ</p></div><span class="text-[11px] muted">หน่วย: บาท</span></div><div class="space-y-6 mt-6" id="projectBars"></div><div class="flex flex-wrap gap-4 mt-6 text-[11px] muted"><span>■ BOQ</span><span class="text-[#D96B27]">■ PO ผูกพัน</span><span class="text-[#829579]">■ จ่ายจริง</span></div></div><div class="card p-5 xl:col-span-2"><h2 class="font-semibold">สถานะงบประมาณ</h2><p class="text-xs muted mt-1">ยอดค่าใช้จ่ายจริงเทียบกับงบ BOQ</p><div class="mt-6 text-center"><div class="pill good" id="statusBadge">อยู่ในงบประมาณ</div><div class="text-3xl font-semibold num mt-3" id="remainBig">฿0.00</div><div class="text-xs muted">งบประมาณคงเหลือ / (เกินงบ)</div></div><div class="space-y-3 mt-7 text-sm"><div class="flex justify-between"><span class="muted">ต้นทุนจริง</span><strong class="num" id="sumActual">฿0.00</strong></div><div class="flex justify-between"><span class="muted">ต้นทุนตาม BOQ</span><strong class="num" id="sumPlan">฿0.00</strong></div><div class="flex justify-between border-t border-[#F0ECE9] pt-3"><span class="muted">ใช้ต้นทุนไปแล้ว</span><strong class="num" id="sumPct">0.0%</strong></div></div></div></section>
-<section class="card overflow-hidden"><div class="p-5 border-b border-[#E7E2DE] flex flex-wrap justify-between gap-2"><div><h2 class="font-semibold">ต้นทุนแยกตามหมวดงาน</h2><p class="text-xs muted mt-1">แสดงมูลค่า BOQ, PO และค่าใช้จ่ายจริงของโครงการที่เลือก</p></div></div><div class="table-wrap"><table><thead><tr><th>หมวดงาน</th><th class="text-right">BOQ</th><th class="text-right">PO ผูกพัน</th><th class="text-right">ค่าใช้จ่ายจริง</th><th class="text-right">คงเหลือเทียบ BOQ</th><th>สถานะ</th></tr></thead><tbody id="categoryRows"></tbody></table></div></section>
-<section class="card overflow-hidden"><div class="p-5 border-b border-[#E7E2DE] flex flex-wrap justify-between items-center gap-3"><div><h2 class="font-semibold">ทะเบียนต้นทุนและค่าใช้จ่าย</h2><p class="text-xs muted mt-1">ตรวจสอบรายการ PO และค่าใช้จ่ายจริงที่บันทึกในระบบ</p></div><div class="flex flex-wrap gap-2"><select class="field !w-auto" id="typeFilter"><option value="all">ทุกประเภท</option><option value="PO">ใบสั่งซื้อ (PO)</option><option value="ACT">ค่าใช้จ่ายจริง</option></select><input class="field !w-52" id="search" placeholder="ค้นหาเลขที่ / รายการ / คู่ค้า"/></div></div><div class="table-wrap"><table><thead><tr><th>วันที่</th><th>เลขที่อ้างอิง</th><th>ประเภท</th><th>โครงการ</th><th>รายการ / คู่ค้า</th><th class="text-right">มูลค่า (บาท)</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="ledgerRows"></tbody></table></div><div class="hidden text-center p-10 text-sm muted" id="empty">ไม่พบรายการตามเงื่อนไข</div></section><footer class="flex justify-between flex-wrap gap-2 text-[11px] text-[#9A8C85] pb-4"><span>DEVON · Project Cost Tracking</span><span>ต้นแบบ UI · ยอดเงินสุทธิก่อน VAT</span></footer></div></main></div>
-<div class="modal fixed inset-0 z-[80] items-center justify-center p-3 sm:p-6" id="expenseModal"><div class="backdrop absolute inset-0"></div><div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto"><div class="p-5 border-b border-[#E7E2DE] flex justify-between"><div><h3 class="font-semibold text-lg">บันทึกค่าใช้จ่ายจริง</h3><p class="text-xs muted">เพิ่มต้นทุนที่เกิดขึ้นแล้วในโครงการ</p></div><button class="close text-lg">✕</button></div><form class="p-5 space-y-4" id="expenseForm"><div class="grid sm:grid-cols-2 gap-4"><label class="text-sm font-medium">โครงการ<select class="field mt-1" id="expenseProject"><option>อาคารสำนักงาน A</option><option>บ้านพักอาศัย คุณกิตติ</option><option>คลังสินค้า บางนา</option></select></label><label class="text-sm font-medium">วันที่เกิดค่าใช้จ่าย<input class="field mt-1" id="expenseDate" required="" type="date"/></label></div><div class="grid sm:grid-cols-2 gap-4"><label class="text-sm font-medium">รายการค่าใช้จ่าย<input class="field mt-1" id="expenseName" placeholder="เช่น ค่าแรงติดตั้งแบบหล่อ" required=""/></label><label class="text-sm font-medium">หมวดงาน<select class="field mt-1" id="expenseCategory"><option>วัสดุโครงสร้าง</option><option>วัสดุสถาปัตย์</option><option>งานระบบไฟฟ้าและประปา</option><option>เครื่องมือและอุปกรณ์</option><option>ค่าแรง</option><option>ค่าขนส่ง</option><option>อื่น ๆ</option></select></label></div><div class="grid sm:grid-cols-2 gap-4"><label class="text-sm font-medium">จำนวนเงิน (บาท)<input class="field mt-1" id="expenseAmount" min="0.01" placeholder="0.00" required="" step="0.01" type="number"/></label><label class="text-sm font-medium">เลขที่ใบเสร็จ / อ้างอิง<input class="field mt-1" id="expenseRef" placeholder="เช่น INV-2026-001"/></label></div><label class="block text-sm font-medium">หมายเหตุ<textarea class="field mt-1" id="expenseNote" placeholder="รายละเอียดเพิ่มเติม" rows="2"></textarea></label><div class="rounded-lg bg-[#FAF7F5] p-3 text-xs muted">ข้อมูลจะถูกจัดเก็บใน Local Storage ของเบราว์เซอร์นี้ และนำไปรวมในภาพรวมต้นทุนจริง</div><div class="flex justify-end gap-2"><button class="btn outline close" type="button">ยกเลิก</button><button class="btn primary" type="submit">บันทึกค่าใช้จ่าย</button></div></form></div></div>
-<div class="modal fixed inset-0 z-[85] items-center justify-center p-3 sm:p-6" id="detailModal"><div class="backdrop absolute inset-0"></div><div class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"><div class="p-5 flex justify-between border-b border-[#E7E2DE]"><div><h3 class="font-semibold" id="detailTitle">รายละเอียดเอกสาร</h3><p class="text-xs muted" id="detailSub"></p></div><button class="close text-lg">✕</button></div><div class="p-5" id="detailContent"></div></div></div><div class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#3E2723] text-white px-4 py-2 rounded-lg text-sm opacity-0 pointer-events-none transition" id="toast">บันทึกแล้ว</div>
-<script>
-const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}),money=n=>'฿'+fmt(n),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)??'null')??d}catch{return d}},projects=['อาคารสำนักงาน A','บ้านพักอาศัย คุณกิตติ','คลังสินค้า บางนา'];
-const seedPO=[{id:'PO-2026-008',type:'PO',project:projects[0],item:'คอนกรีตผสมเสร็จ 280 ksc',items:[{name:'คอนกรีตผสมเสร็จ 280 ksc',qty:120,unit:'ลบ.ม.',unitPrice:6000,amount:720000,category:'วัสดุโครงสร้าง'}],vendor:'บริษัท ซีแพค จำกัด',amount:720000,date:'07 ธ.ค. 2569',status:'รอส่งมอบ'},{id:'PO-2026-007',type:'PO',project:projects[2],item:'เหล็กรูปพรรณและเพลท',items:[{name:'เหล็กรูปพรรณและเพลท',qty:1,unit:'งาน',unitPrice:1150000,amount:1150000,category:'วัสดุโครงสร้าง'}],vendor:'บริษัท เอสที สตีล จำกัด',amount:1150000,date:'05 ธ.ค. 2569',status:'กำลังส่งมอบ'},{id:'PO-2026-006',type:'PO',project:projects[1],item:'กระเบื้องพื้นและกาวซีเมนต์',items:[{name:'กระเบื้องพื้นและกาวซีเมนต์',qty:1,unit:'งาน',unitPrice:390000,amount:390000,category:'วัสดุสถาปัตย์'}],vendor:'บริษัท โฮมวัสดุ จำกัด',amount:390000,date:'02 ธ.ค. 2569',status:'ส่งมอบครบแล้ว'}];
-let procurement=read('cf_procurement_records',seedPO),expenses=read('cf_project_actual_costs_v1',[{id:'ACT-2026-021',project:projects[0],date:'2026-12-09',name:'ค่าแรงติดตั้งแบบหล่อ',category:'ค่าแรง',amount:86500,ref:'INV-LB-021',note:'งวดงานที่ 2'},{id:'ACT-2026-020',project:projects[1],date:'2026-12-08',name:'ค่าขนส่งกระเบื้องเข้าหน้างาน',category:'ค่าขนส่ง',amount:12500,ref:'INV-TR-020',note:''},{id:'ACT-2026-019',project:projects[2],date:'2026-12-07',name:'ค่าแรงติดตั้งระบบไฟฟ้า',category:'ค่าแรง',amount:64000,ref:'INV-EL-019',note:''}]);
-const categories=['วัสดุโครงสร้าง','วัสดุสถาปัตย์','งานระบบไฟฟ้าและประปา','เครื่องมือและอุปกรณ์','ค่าแรง','ค่าขนส่ง','อื่น ๆ'];function boqDocs(){return read('DEVON-boq-documents-v1',[])}function lineAmount(i){return Number(i.amount)||((Number(i.qty)||0)*(Number(i.material||i.unitPrice)||0)+(Number(i.qty)||0)*(Number(i.labor)||0))}function lineCategory(i){let c=i.category||'อื่น ๆ';if(c.startsWith('cat-')){for(const d of boqDocs()){const found=(d.data?.categories||[]).find(x=>x.id===c);if(found){c=found.name;break}}}if(/โครงสร้าง|structural/i.test(c))return 'วัสดุโครงสร้าง';if(/สถาปัตย์|architect/i.test(c))return 'วัสดุสถาปัตย์';if(/ระบบ|mep/i.test(c))return 'งานระบบไฟฟ้าและประปา';if(/เครื่องมือ|อุปกรณ์/i.test(c))return 'เครื่องมือและอุปกรณ์';return categories.includes(c)?c:'อื่น ๆ'}function projectPlan(p){return boqDocs().filter(d=>(d.project===p||d.projectName===p)&&((d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true))).reduce((s,d)=>{const items=d.data?.items||[];return s+(items.length?items.reduce((a,i)=>a+((Number(i.qty)||0)*((Number(i.material)||0)+(Number(i.labor)||0))),0):(Number(d.total)||0))},0)}function projectPO(p){return procurement.filter(r=>r.type==='PO'&&r.project===p).reduce((s,r)=>s+(Number(r.amount)||0),0)}function projectActual(p){return expenses.filter(x=>x.project===p).reduce((s,x)=>s+Number(x.amount||0),0)}function toast(t){$('toast').textContent=t;$('toast').classList.remove('opacity-0');setTimeout(()=>$('toast').classList.add('opacity-0'),2200)}
-function render(){procurement=read('cf_procurement_records',procurement);expenses=read('cf_project_actual_costs_v1',expenses);const selected=$('projectFilter').value,ps=selected==='all'?projects:[selected],rows=ps.map(p=>({p,plan:projectPlan(p),po:projectPO(p),actual:projectActual(p)})),plan=rows.reduce((s,r)=>s+r.plan,0),po=rows.reduce((s,r)=>s+r.po,0),actual=rows.reduce((s,r)=>s+r.actual,0),remain=plan-actual;$('kpiPlan').textContent=money(plan);$('kpiPO').textContent=money(po);$('kpiActual').textContent=money(actual);$('kpiRemain').textContent=money(remain);$('kpiRemain').className='text-2xl font-semibold num mt-2 '+(remain<0?'text-[#B44B12]':'text-[#426044]');$('remainCaption').textContent=remain<0?'ค่าใช้จ่ายจริงเกินงบ BOQ':'BOQ ตั้งต้น + BOQ-VO ที่อนุมัติแล้ว หักค่าใช้จ่ายจริง';$('statusBadge').textContent=remain<0?'เกินงบประมาณ':'อยู่ในงบประมาณ';$('statusBadge').className='pill '+(remain<0?'over':'good');$('remainBig').textContent=money(Math.abs(remain));$('remainBig').className='text-3xl font-semibold num mt-3 '+(remain<0?'text-[#B44B12]':'text-[#426044]');$('sumActual').textContent=money(actual);$('sumPlan').textContent=money(plan);$('sumPct').textContent=(plan?actual/plan*100:0).toFixed(1)+'%';
-$('projectBars').innerHTML=rows.map(r=>{let max=Math.max(r.plan,r.po,r.actual,1),w=n=>Math.min(100,n/max*100);return `<div><div class="flex justify-between flex-wrap gap-2 text-sm mb-2"><strong>${r.p}</strong><span class="text-xs muted">BOQ ${money(r.plan)}</span></div><div class="space-y-2"><div class="flex items-center gap-3"><span class="w-16 text-xs muted">PO ผูกพัน</span><div class="progress flex-1"><span style="width:${w(r.po)}%;background:#D96B27"></span></div><span class="w-28 text-right text-xs num">${money(r.po)}</span></div><div class="flex items-center gap-3"><span class="w-16 text-xs muted">จ่ายจริง</span><div class="progress flex-1"><span style="width:${w(r.actual)}%;background:#829579"></span></div><span class="w-28 text-right text-xs num">${money(r.actual)}</span></div></div></div>`}).join('');
-let cm={};categories.forEach(c=>cm[c]={plan:0,po:0,actual:0});boqDocs().filter(d=>ps.includes(d.project)||ps.includes(d.projectName)).forEach(d=>(d.data?.items||[]).forEach(i=>{let c=lineCategory(i);cm[c]??={plan:0,po:0,actual:0};cm[c].plan+=(Number(i.qty)||0)*((Number(i.material)||0)+(Number(i.labor)||0))}));procurement.filter(r=>r.type==='PO'&&ps.includes(r.project)).forEach(r=>(r.items?.length?r.items:[{name:r.item,amount:r.amount,category:r.category}]).forEach(i=>{let c=lineCategory(i);cm[c]??={plan:0,po:0,actual:0};cm[c].po+=lineAmount(i)}));expenses.filter(e=>ps.includes(e.project)).forEach(e=>{cm[e.category]??={plan:0,po:0,actual:0};cm[e.category].actual+=Number(e.amount)||0});$('categoryRows').innerHTML=Object.entries(cm).filter(([c,v])=>v.plan||v.po||v.actual).map(([c,v])=>{let d=v.plan-v.actual;return `<tr><td class="font-medium">${c}</td><td class="text-right num">${money(v.plan)}</td><td class="text-right num">${money(v.po)}</td><td class="text-right num">${money(v.actual)}</td><td class="text-right num font-semibold ${d<0?'text-[#B44B12]':'text-[#426044]'}">${money(d)}</td><td><span class="pill ${d<0?'over':'good'}">${d<0?'เกิน BOQ':'อยู่ใน BOQ'}</span></td></tr>`}).join('')||'<tr><td colspan="6" class="text-center muted py-8">ยังไม่มีข้อมูล BOQ หรือค่าใช้จ่าย</td></tr>';drawLedger()}
-function drawLedger(){let selected=$('projectFilter').value,type=$('typeFilter').value,q=$('search').value.toLowerCase();let a=expenses.map(e=>({...e,kind:'ACT',refno:e.ref||e.id,label:'ค่าใช้จ่ายจริง',title:e.name,status:'บันทึกแล้ว'})),b=procurement.filter(r=>r.type==='PO').map(r=>({...r,kind:'PO',refno:r.id,label:'ใบสั่งซื้อ (PO)',title:r.item,status:r.status}));let all=[...a,...b].filter(r=>(selected==='all'||r.project===selected)&&(type==='all'||r.kind===type)&&[r.refno,r.project,r.title,r.vendor].join(' ').toLowerCase().includes(q));$('ledgerRows').innerHTML=all.map(r=>`<tr><td class="whitespace-nowrap">${r.date||'-'}</td><td class="font-semibold">${r.refno}</td><td><span class="pill ${r.kind==='PO'?'warn':'good'}">${r.label}</span></td><td>${r.project}</td><td><div class="font-medium">${r.title||'-'}</div><div class="text-[11px] muted">${r.vendor||r.category||''}</div></td><td class="text-right num font-semibold">${money(r.amount)}</td><td>${r.status}</td><td><button class="text-[#B44B12] font-semibold" data-detail="${r.refno}">ดูรายละเอียด</button>${r.kind==='ACT'?` · <button class="text-[#806F67]" data-delete="${r.id}">ลบ</button>`:''}</td></tr>`).join('');$('empty').classList.toggle('hidden',all.length>0)}
-function openModal(){ $('expenseForm').reset();$('expenseDate').value=new Date().toISOString().slice(0,10);if($('projectFilter').value!=='all')$('expenseProject').value=$('projectFilter').value;$('expenseModal').classList.add('open');document.body.style.overflow='hidden'}function closeModal(){document.querySelectorAll('.modal').forEach(m=>m.classList.remove('open'));document.body.style.overflow=''}$('addExpense').onclick=openModal;document.querySelectorAll('.close').forEach(b=>b.onclick=closeModal);document.querySelectorAll('.modal .backdrop').forEach(b=>b.onclick=closeModal);$('expenseForm').onsubmit=e=>{e.preventDefault();let amount=Number($('expenseAmount').value);if(!(amount>0))return toast('กรุณาระบุจำนวนเงินให้ถูกต้อง');let n=Math.max(0,...expenses.map(x=>Number(String(x.id).split('-').pop())||0))+1;expenses.unshift({id:`ACT-${new Date().getFullYear()}-${String(n).padStart(3,'0')}`,project:$('expenseProject').value,date:$('expenseDate').value,name:$('expenseName').value.trim(),category:$('expenseCategory').value,amount,ref:$('expenseRef').value.trim(),note:$('expenseNote').value.trim()});localStorage.setItem('cf_project_actual_costs_v1',JSON.stringify(expenses));closeModal();render();toast('บันทึกค่าใช้จ่ายเรียบร้อย')};$('projectFilter').onchange=render;$('typeFilter').onchange=drawLedger;$('search').oninput=drawLedger;
-$('ledgerRows').onclick=e=>{let del=e.target.closest('[data-delete]');if(del){if(!confirm('ยืนยันลบค่าใช้จ่ายรายการนี้หรือไม่?'))return;expenses=expenses.filter(x=>x.id!==del.dataset.delete);localStorage.setItem('cf_project_actual_costs_v1',JSON.stringify(expenses));render();return toast('ลบรายการแล้ว')}let v=e.target.closest('[data-detail]');if(v){let id=v.dataset.detail,r=[...expenses,...procurement].find(x=>(x.ref||x.id)===id);if(!r)return;$('detailTitle').textContent=r.id;$('detailSub').textContent=`${r.project||'-'} · ${r.type==='PO'?'ใบสั่งซื้อ':'ค่าใช้จ่ายจริง'}`;let lines=r.items?.length?r.items:[{name:r.name||r.item,qty:r.qty,unit:r.unit,amount:r.amount,category:r.category}];$('detailContent').innerHTML=`<div class="grid sm:grid-cols-2 gap-3 text-sm mb-4"><div><span class="muted">คู่ค้า / หมวดงาน</span><div class="font-medium">${r.vendor||r.category||'-'}</div></div><div><span class="muted">วันที่</span><div class="font-medium">${r.date||'-'}</div></div></div><div class="table-wrap"><table class="!min-w-[500px]"><thead><tr><th>รายการ</th><th class="text-right">จำนวน</th><th>หน่วย</th><th class="text-right">มูลค่า</th></tr></thead><tbody>${lines.map(i=>`<tr><td>${i.name||'-'}</td><td class="text-right num">${i.qty??'-'}</td><td>${i.unit||'-'}</td><td class="text-right num">${money(lineAmount(i))}</td></tr>`).join('')}</tbody></table></div><div class="flex justify-between font-semibold mt-4 pt-3 border-t"><span>ยอดรวมสุทธิก่อน VAT</span><span class="num">${money(r.amount)}</span></div>${r.note?`<p class="text-sm muted mt-3">หมายเหตุ: ${r.note}</p>`:''}`;$('detailModal').classList.add('open');document.body.style.overflow='hidden'}};
-$('export').onclick=()=>{let rows=[['วันที่','เลขที่','ประเภท','โครงการ','รายการ','คู่ค้า/หมวดงาน','จำนวนเงิน','สถานะ'],...expenses.map(e=>[e.date,e.ref||e.id,'ค่าใช้จ่ายจริง',e.project,e.name,e.category,e.amount,'บันทึกแล้ว']),...procurement.filter(r=>r.type==='PO').map(r=>[r.date,r.id,'PO',r.project,r.item,r.vendor,r.amount,r.status])],csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'),blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DEVON-project-cost-tracking.csv';a.click();URL.revokeObjectURL(url);toast('ส่งออกรายงานแล้ว')};
-const side=$('sidebar'),back=$('backdrop');function closeMenu(){side.classList.remove('open');back.classList.remove('show');document.body.classList.remove('menu-open')}function openMenu(){side.classList.add('open');back.classList.add('show');document.body.classList.add('menu-open')}$('mobile-menu-btn').onclick=openMenu;$('sidebar-close-btn').onclick=closeMenu;back.onclick=closeMenu;side.querySelectorAll('a').forEach(a=>a.onclick=closeMenu);window.addEventListener('resize',()=>{if(innerWidth>=1024)closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});render();
-</script><script>(()=>{const oldRender=render;render=function(){let ds=[];try{ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){};ds.filter(d=>(d.docType==='VO'&&(d.voApproved===true||d.status==='อนุมัติแล้ว'))||(d.docType!=='VO'&&d.locked===true)).forEach(d=>{if(d.project&&!projects.includes(d.project)){projects.push(d.project);const o=document.createElement('option');o.value=d.project;o.textContent=d.project;$('projectFilter').appendChild(o)}});oldRender()};render()})();</script></body></html>
+        window.uiDialog = function (options = {}) {
+          const {
+            title = "ยืนยันการทำรายการ",
+            message = "",
+            confirmText = "ยืนยัน",
+            cancelText = "ยกเลิก",
+            showCancel = true,
+            danger = false,
+          } = options;
+
+          return new Promise((resolve) => {
+            const host = ensureDialogHost();
+            const headerEl = host.querySelector("#ui-dialog-header");
+            const bodyEl = host.querySelector("#ui-dialog-body");
+            const okBtn = host.querySelector("#ui-dialog-ok");
+            const cancelBtn = host.querySelector("#ui-dialog-cancel");
+
+            headerEl.textContent = title;
+            bodyEl.textContent = message;
+            okBtn.textContent = confirmText;
+            cancelBtn.textContent = cancelText;
+            cancelBtn.style.display = showCancel ? "" : "none";
+            okBtn.classList.toggle("danger", Boolean(danger));
+
+            const cleanup = (result) => {
+              host.classList.remove("open");
+              okBtn.onclick = null;
+              cancelBtn.onclick = null;
+              host.onclick = null;
+              document.removeEventListener("keydown", onKey);
+              resolve(result);
+            };
+
+            const onKey = (e) => {
+              if (e.key === "Escape") {
+                e.stopPropagation();
+                cleanup(false);
+              }
+            };
+
+            okBtn.onclick = () => cleanup(true);
+            cancelBtn.onclick = () => cleanup(false);
+            host.onclick = (e) => {
+              if (e.target === host) cleanup(false);
+            };
+            document.addEventListener("keydown", onKey, true);
+
+            host.classList.add("open");
+            okBtn.focus();
+          });
+        };
+
+        window.uiConfirm = function (message, opts = {}) {
+          return window.uiDialog({
+            title: opts.title || "ยืนยันการทำรายการ",
+            message,
+            confirmText: opts.confirmText || "ยืนยัน",
+            cancelText: opts.cancelText || "ยกเลิก",
+            showCancel: true,
+            danger: opts.danger ?? true,
+          });
+        };
+
+        window.uiAlert = function (message, opts = {}) {
+          return window.uiDialog({
+            title: opts.title || "แจ้งเตือน",
+            message,
+            confirmText: opts.confirmText || "ตกลง",
+            showCancel: false,
+            danger: Boolean(opts.danger),
+          });
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <header
+      class="lg:hidden sticky top-0 z-30 bg-[#3E2723] text-white px-4 py-3 flex items-center justify-between border-b border-[#5D4037]"
+    >
+      <div class="flex items-center gap-3">
+        <button
+          aria-label="เปิดเมนู"
+          aria-expanded="false"
+          aria-controls="sidebar"
+          class="p-2 rounded-lg hover:bg-[#5D4037]"
+          id="mobile-menu-btn"
+          type="button"
+        >
+          ☰
+        </button>
+        <div>
+          <div class="font-semibold text-sm">DEVON</div>
+          <div class="text-xs text-[#D7CCC8]">ติดตามต้นทุนโครงการ</div>
+        </div>
+      </div>
+      <span
+        class="text-[11px] bg-[#FEF9C3] text-[#713F12] px-2.5 py-1 rounded-full font-medium"
+        >ก่อน VAT</span
+      >
+    </header>
+    <div id="sidebar-backdrop" class="backdrop"></div>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
+        <div>
+          <div class="flex justify-end px-4 pt-3 lg:hidden">
+            <button
+              id="sidebar-close-btn"
+              type="button"
+              aria-label="ปิดเมนู"
+              class="sidebar-close items-center gap-2 rounded-lg px-3 py-2 text-sm text-white bg-[#5D4037] hover:bg-[#6D4C41]"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="m6 6 12 12M18 6 6 18"
+                /></svg
+              >ปิดเมนู
+            </button>
+          </div>
+          <div class="px-6 py-5 border-b border-white/10">
+            <div class="flex items-center gap-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-[#D96B27] flex items-center justify-center"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621.621 1.125 1.125 1.125 1.125V21M3 3h12m-.75 4.5H21"
+                  />
+                </svg>
+              </div>
+              <div>
+                <div class="text-base font-semibold leading-normal">DEVON</div>
+                <div class="text-xs text-[#D7CCC8]">
+                  ระบบบริหารโครงการและจัดซื้อ
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold"
+          >
+            WORKSPACE
+          </div>
+          <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+            <a class="nav-link" href="index.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"
+                /></svg
+              ><span>ศูนย์รวมโครงการ</span></a
+            >
+            <a class="nav-link" href="02-customer-requirements.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"
+                /></svg
+              ><span>ความต้องการลูกค้า</span></a
+            >
+            <a class="nav-link" href="03-quotations.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"
+                /></svg
+              ><span>จัดการใบเสนอราคา</span></a
+            >
+            <a class="nav-link" href="04-standard-prices-vendors.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"
+                /></svg
+              ><span>ราคากลางและคู่ค้า</span></a
+            >
+            <a class="nav-link" href="05-boq-cost-estimation.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"
+                /></svg
+              ><span>BOQ และประมาณต้นทุน</span></a
+            >
+            <a class="nav-link" href="06-procurement-budget-control.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"
+                /></svg
+              ><span>จัดซื้อและควบคุมงบ</span></a
+            >
+            <a
+              class="nav-link active"
+              href="07-project-cost-tracking.html"
+              aria-current="page"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"
+                /></svg
+              ><span>ติดตามต้นทุนโครงการ</span></a
+            >
+            <a class="nav-link" href="08-document-approval-center.html"
+              ><svg
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"
+                /></svg
+              ><span>ศูนย์อนุมัติเอกสาร</span
+              ><span
+                class="ml-auto min-w-5 h-5 px-1 rounded-full bg-[#FEF9C3] text-[#713F12] text-[11px] font-bold grid place-items-center"
+                >4</span
+              ></a
+            >
+          </nav>
+        </div>
+        <div class="p-4 border-t border-white/10 space-y-3">
+          <div
+            class="rounded-lg bg-[#5D4037]/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed"
+          >
+            <div class="font-medium text-white mb-1">เกณฑ์การแสดงผล</div>
+            <div>
+              ยอดเงินทั้งหมดแสดงเป็น
+              <strong class="text-[#FEF9C3] font-medium"
+                >ราคาสุทธิก่อน VAT</strong
+              >
+              ไม่รวมภาษีมูลค่าเพิ่มและหัก ณ ที่จ่าย
+            </div>
+          </div>
+          <div class="flex items-center gap-3 px-1">
+            <div
+              class="w-9 h-9 rounded-full bg-[#5D4037] border border-white/20 grid place-items-center text-xs font-semibold"
+            >
+              สช
+            </div>
+            <div class="min-w-0">
+              <div class="text-sm font-medium text-white">สมชาย วัฒนากุล</div>
+              <div class="text-xs text-[#D7CCC8]">หัวหน้างานและผู้อนุมัติ</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="bg-white border-b border-[#E7E2DE] px-5 lg:px-8 py-5">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <div class="text-[10px] tracking-widest muted mb-1">
+                WORKSPACE / PROJECT COST
+              </div>
+              <h1 class="text-2xl font-semibold">ติดตามต้นทุนโครงการ</h1>
+              <p class="text-sm muted mt-1">
+                ติดตามงบประมาณ เปรียบเทียบ BOQ กับยอดสั่งซื้อและค่าใช้จ่ายจริง
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn outline" id="export" type="button">
+                ↓ ส่งออกรายงาน
+              </button>
+              <button class="btn primary" id="addExpense" type="button">
+                ＋ บันทึกค่าใช้จ่าย
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 lg:p-8 max-w-[1600px] mx-auto space-y-6">
+          <section class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h2 class="font-semibold">ภาพรวมต้นทุน</h2>
+              <p class="text-xs muted">
+                ข้อมูลจาก BOQ, เอกสาร PO และค่าใช้จ่ายจริง
+              </p>
+            </div>
+            <select class="field !w-full sm:!w-72" id="projectFilter">
+              <option value="all">ทุกโครงการ</option>
+              <option value="อาคารสำนักงาน A">อาคารสำนักงาน A</option>
+              <option value="บ้านพักอาศัย คุณกิตติ">
+                บ้านพักอาศัย คุณกิตติ
+              </option>
+              <option value="คลังสินค้า บางนา">คลังสินค้า บางนา</option>
+            </select>
+          </section>
+
+          <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="card p-4">
+              <div class="text-xs muted">งบประมาณตาม BOQ</div>
+              <div class="text-2xl font-semibold num mt-2" id="kpiPlan">
+                ฿0.00
+              </div>
+              <div class="text-[11px] muted mt-1">ต้นทุนประมาณการตั้งต้น</div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs muted">ยอดผูกพันจาก PO</div>
+              <div class="text-2xl font-semibold num mt-2" id="kpiPO">
+                ฿0.00
+              </div>
+              <div class="text-[11px] muted mt-1">
+                มูลค่าใบสั่งซื้อที่ออกแล้ว
+              </div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs muted">ค่าใช้จ่ายจริง</div>
+              <div class="text-2xl font-semibold num mt-2" id="kpiActual">
+                ฿0.00
+              </div>
+              <div class="text-[11px] muted mt-1">
+                ยอดที่บันทึกว่าเกิดขึ้นแล้ว
+              </div>
+            </div>
+            <div class="card p-4">
+              <div class="text-xs muted">งบประมาณคงเหลือ</div>
+              <div class="text-2xl font-semibold num mt-2" id="kpiRemain">
+                ฿0.00
+              </div>
+              <div class="text-[11px] muted mt-1" id="remainCaption">
+                BOQ ตั้งต้น + BOQ-VO ที่อนุมัติแล้ว หักค่าใช้จ่ายจริง
+              </div>
+            </div>
+          </section>
+
+          <section class="grid xl:grid-cols-5 gap-4">
+            <div class="card p-5 xl:col-span-3">
+              <div class="flex justify-between gap-3">
+                <div>
+                  <h2 class="font-semibold">เปรียบเทียบต้นทุนรายโครงการ</h2>
+                  <p class="text-xs muted mt-1">
+                    สเกลแถบเทียบภายในแต่ละโครงการ
+                  </p>
+                </div>
+                <span class="text-[11px] muted">หน่วย: บาท</span>
+              </div>
+              <div class="space-y-6 mt-6" id="projectBars"></div>
+              <div class="flex flex-wrap gap-4 mt-6 text-[11px] muted">
+                <span>■ BOQ</span>
+                <span class="text-[#D96B27]">■ PO ผูกพัน</span>
+                <span class="text-[#829579]">■ จ่ายจริง</span>
+              </div>
+            </div>
+            <div class="card p-5 xl:col-span-2">
+              <h2 class="font-semibold">สถานะงบประมาณ</h2>
+              <p class="text-xs muted mt-1">ยอดค่าใช้จ่ายจริงเทียบกับงบ BOQ</p>
+              <div class="mt-6 text-center">
+                <div class="pill good" id="statusBadge">อยู่ในงบประมาณ</div>
+                <div class="text-3xl font-semibold num mt-3" id="remainBig">
+                  ฿0.00
+                </div>
+                <div class="text-xs muted">งบประมาณคงเหลือ / (เกินงบ)</div>
+              </div>
+              <div class="space-y-3 mt-7 text-sm">
+                <div class="flex justify-between">
+                  <span class="muted">ต้นทุนจริง</span>
+                  <strong class="num" id="sumActual">฿0.00</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="muted">ต้นทุนตาม BOQ</span>
+                  <strong class="num" id="sumPlan">฿0.00</strong>
+                </div>
+                <div
+                  class="flex justify-between border-t border-[#F0ECE9] pt-3"
+                >
+                  <span class="muted">ใช้ต้นทุนไปแล้ว</span>
+                  <strong class="num" id="sumPct">0.0%</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card overflow-hidden">
+            <div
+              class="p-5 border-b border-[#E7E2DE] flex flex-wrap justify-between gap-2"
+            >
+              <div>
+                <h2 class="font-semibold">ต้นทุนแยกตามหมวดงาน</h2>
+                <p class="text-xs muted mt-1">
+                  แสดงมูลค่า BOQ, PO และค่าใช้จ่ายจริงของโครงการที่เลือก
+                </p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>หมวดงาน</th>
+                    <th class="text-right">BOQ</th>
+                    <th class="text-right">PO ผูกพัน</th>
+                    <th class="text-right">ค่าใช้จ่ายจริง</th>
+                    <th class="text-right">คงเหลือเทียบ BOQ</th>
+                    <th>สถานะ</th>
+                  </tr>
+                </thead>
+                <tbody id="categoryRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card overflow-hidden">
+            <div
+              class="p-5 border-b border-[#E7E2DE] flex flex-wrap justify-between items-center gap-3"
+            >
+              <div>
+                <h2 class="font-semibold">ทะเบียนต้นทุนและค่าใช้จ่าย</h2>
+                <p class="text-xs muted mt-1">
+                  ตรวจสอบรายการ PO และค่าใช้จ่ายจริงที่บันทึกในระบบ
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select class="field !w-auto" id="typeFilter">
+                  <option value="all">ทุกประเภท</option>
+                  <option value="PO">ใบสั่งซื้อ (PO)</option>
+                  <option value="ACT">ค่าใช้จ่ายจริง</option>
+                </select>
+                <input
+                  class="field !w-52"
+                  id="search"
+                  placeholder="ค้นหาเลขที่ / รายการ / คู่ค้า"
+                />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>วันที่</th>
+                    <th>เลขที่อ้างอิง</th>
+                    <th>ประเภท</th>
+                    <th>โครงการ</th>
+                    <th>รายการ / คู่ค้า</th>
+                    <th class="text-right">มูลค่า (บาท)</th>
+                    <th>สถานะ</th>
+                    <th>จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="ledgerRows"></tbody>
+              </table>
+            </div>
+            <div class="hidden text-center p-10 text-sm muted" id="empty">
+              ไม่พบรายการตามเงื่อนไข
+            </div>
+          </section>
+
+          <footer
+            class="flex justify-between flex-wrap gap-2 text-[11px] text-[#9A8C85] pb-4"
+          >
+            <span>DEVON · Project Cost Tracking</span>
+            <span>ต้นแบบ UI · ยอดเงินสุทธิก่อน VAT</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+
+    <div
+      class="modal fixed inset-0 z-[80] items-center justify-center p-3 sm:p-6"
+      id="expenseModal"
+    >
+      <div class="modal-backdrop absolute inset-0"></div>
+      <div
+        class="relative bg-white rounded-2xl shadow-2xl w-full max-w-xl max-h-[92vh] overflow-y-auto"
+      >
+        <div class="p-5 border-b border-[#E7E2DE] flex justify-between">
+          <div>
+            <h3 class="font-semibold text-lg">บันทึกค่าใช้จ่ายจริง</h3>
+            <p class="text-xs muted">เพิ่มต้นทุนที่เกิดขึ้นแล้วในโครงการ</p>
+          </div>
+          <button class="close text-lg px-2" type="button">✕</button>
+        </div>
+        <form class="p-5 space-y-4" id="expenseForm">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="text-sm font-medium"
+              >โครงการ<select class="field mt-1" id="expenseProject">
+                <option value="อาคารสำนักงาน A">อาคารสำนักงาน A</option>
+                <option value="บ้านพักอาศัย คุณกิตติ">
+                  บ้านพักอาศัย คุณกิตติ
+                </option>
+                <option value="คลังสินค้า บางนา">คลังสินค้า บางนา</option>
+              </select></label
+            ><label class="text-sm font-medium"
+              >วันที่เกิดค่าใช้จ่าย<input
+                class="field mt-1"
+                id="expenseDate"
+                required=""
+                type="date"
+            /></label>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="text-sm font-medium"
+              >รายการค่าใช้จ่าย<input
+                class="field mt-1"
+                id="expenseName"
+                placeholder="เช่น ค่าแรงติดตั้งแบบหล่อ"
+                required="" /></label
+            ><label class="text-sm font-medium"
+              >หมวดงาน<select class="field mt-1" id="expenseCategory">
+                <option>วัสดุโครงสร้าง</option>
+                <option>วัสดุสถาปัตย์</option>
+                <option>งานระบบไฟฟ้าและประปา</option>
+                <option>เครื่องมือและอุปกรณ์</option>
+                <option>ค่าแรง</option>
+                <option>ค่าขนส่ง</option>
+                <option>อื่น ๆ</option>
+              </select></label
+            >
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="text-sm font-medium"
+              >จำนวนเงิน (บาท)<input
+                class="field mt-1"
+                id="expenseAmount"
+                min="0.01"
+                placeholder="0.00"
+                required=""
+                step="0.01"
+                type="number" /></label
+            ><label class="text-sm font-medium"
+              >เลขที่ใบเสร็จ / อ้างอิง<input
+                class="field mt-1"
+                id="expenseRef"
+                placeholder="เช่น INV-2026-001"
+            /></label>
+          </div>
+          <label class="block text-sm font-medium"
+            >หมายเหตุ<textarea
+              class="field mt-1"
+              id="expenseNote"
+              placeholder="รายละเอียดเพิ่มเติม"
+              rows="2"
+            ></textarea>
+          </label>
+          <div class="rounded-lg bg-[#FAF7F5] p-3 text-xs muted">
+            ข้อมูลจะถูกจัดเก็บใน Local Storage ของเบราว์เซอร์นี้
+            และนำไปรวมในภาพรวมต้นทุนจริง
+          </div>
+          <div class="flex justify-end gap-2">
+            <button class="btn outline close" type="button">ยกเลิก</button>
+            <button class="btn primary" type="submit">บันทึกค่าใช้จ่าย</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div
+      class="modal fixed inset-0 z-[85] items-center justify-center p-3 sm:p-6"
+      id="detailModal"
+    >
+      <div class="modal-backdrop absolute inset-0"></div>
+      <div
+        class="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+      >
+        <div class="p-5 flex justify-between border-b border-[#E7E2DE]">
+          <div>
+            <h3 class="font-semibold" id="detailTitle">รายละเอียดเอกสาร</h3>
+            <p class="text-xs muted" id="detailSub"></p>
+          </div>
+          <button class="close text-lg px-2" type="button">✕</button>
+        </div>
+        <div class="p-5" id="detailContent"></div>
+      </div>
+    </div>
+
+    <div
+      class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#3E2723] text-white px-4 py-2 rounded-lg text-sm opacity-0 pointer-events-none transition"
+      id="toast"
+    >
+      บันทึกแล้ว
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          ),
+        fmt = (n) =>
+          Number(n || 0).toLocaleString("th-TH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }),
+        money = (n) => "฿" + fmt(n),
+        read = (k, d) => {
+          try {
+            return JSON.parse(localStorage.getItem(k) ?? "null") ?? d;
+          } catch {
+            return d;
+          }
+        },
+        projects = [
+          "อาคารสำนักงาน A",
+          "บ้านพักอาศัย คุณกิตติ",
+          "คลังสินค้า บางนา",
+        ];
+
+      const seedPO = [
+        {
+          id: "PO-2026-008",
+          type: "PO",
+          project: projects[0],
+          item: "คอนกรีตผสมเสร็จ 280 ksc",
+          items: [
+            {
+              name: "คอนกรีตผสมเสร็จ 280 ksc",
+              qty: 120,
+              unit: "ลบ.ม.",
+              unitPrice: 6000,
+              amount: 720000,
+              category: "วัสดุโครงสร้าง",
+            },
+          ],
+          vendor: "บริษัท ซีแพค จำกัด",
+          amount: 720000,
+          date: "07 ธ.ค. 2569",
+          status: "รอส่งมอบ",
+        },
+        {
+          id: "PO-2026-007",
+          type: "PO",
+          project: projects[2],
+          item: "เหล็กรูปพรรณและเพลท",
+          items: [
+            {
+              name: "เหล็กรูปพรรณและเพลท",
+              qty: 1,
+              unit: "งาน",
+              unitPrice: 1150000,
+              amount: 1150000,
+              category: "วัสดุโครงสร้าง",
+            },
+          ],
+          vendor: "บริษัท เอสที สตีล จำกัด",
+          amount: 1150000,
+          date: "05 ธ.ค. 2569",
+          status: "กำลังส่งมอบ",
+        },
+        {
+          id: "PO-2026-006",
+          type: "PO",
+          project: projects[1],
+          item: "กระเบื้องพื้นและกาวซีเมนต์",
+          items: [
+            {
+              name: "กระเบื้องพื้นและกาวซีเมนต์",
+              qty: 1,
+              unit: "งาน",
+              unitPrice: 390000,
+              amount: 390000,
+              category: "วัสดุสถาปัตย์",
+            },
+          ],
+          vendor: "บริษัท โฮมวัสดุ จำกัด",
+          amount: 390000,
+          date: "02 ธ.ค. 2569",
+          status: "ส่งมอบครบแล้ว",
+        },
+      ];
+
+      let procurement = read("cf_procurement_records", seedPO),
+        expenses = read("cf_project_actual_costs_v1", [
+          {
+            id: "ACT-2026-021",
+            project: projects[0],
+            date: "2026-12-09",
+            name: "ค่าแรงติดตั้งแบบหล่อ",
+            category: "ค่าแรง",
+            amount: 86500,
+            ref: "INV-LB-021",
+            note: "งวดงานที่ 2",
+          },
+          {
+            id: "ACT-2026-020",
+            project: projects[1],
+            date: "2026-12-08",
+            name: "ค่าขนส่งกระเบื้องเข้าหน้างาน",
+            category: "ค่าขนส่ง",
+            amount: 12500,
+            ref: "INV-TR-020",
+            note: "",
+          },
+          {
+            id: "ACT-2026-019",
+            project: projects[2],
+            date: "2026-12-07",
+            name: "ค่าแรงติดตั้งระบบไฟฟ้า",
+            category: "ค่าแรง",
+            amount: 64000,
+            ref: "INV-EL-019",
+            note: "",
+          },
+        ]);
+
+      const categories = [
+        "วัสดุโครงสร้าง",
+        "วัสดุสถาปัตย์",
+        "งานระบบไฟฟ้าและประปา",
+        "เครื่องมือและอุปกรณ์",
+        "ค่าแรง",
+        "ค่าขนส่ง",
+        "อื่น ๆ",
+      ];
+
+      function boqDocs() {
+        return read("DEVON-boq-documents-v1", []);
+      }
+
+      function approvedBoqDocs() {
+        return boqDocs().filter(
+          (d) =>
+            (d.docType === "VO" &&
+              (d.voApproved === true || d.status === "อนุมัติแล้ว")) ||
+            (d.docType !== "VO" && d.locked === true),
+        );
+      }
+
+      function syncProjectOptions() {
+        const extra = [
+          ...approvedBoqDocs().map((d) => d.project || d.projectName),
+          ...procurement.filter((r) => r.type === "PO").map((r) => r.project),
+          ...expenses.map((e) => e.project),
+        ].filter(Boolean);
+
+        extra.forEach((p) => {
+          if (!projects.includes(p)) {
+            projects.push(p);
+            const o1 = document.createElement("option");
+            o1.value = p;
+            o1.textContent = p;
+            $("projectFilter").appendChild(o1);
+
+            const o2 = document.createElement("option");
+            o2.value = p;
+            o2.textContent = p;
+            $("expenseProject").appendChild(o2);
+          }
+        });
+      }
+
+      function lineAmount(i) {
+        return (
+          Number(i.amount) ||
+          (Number(i.qty) || 0) * (Number(i.material ?? i.unitPrice) || 0) +
+            (Number(i.qty) || 0) * (Number(i.labor) || 0)
+        );
+      }
+
+      function lineCategory(i) {
+        let c = i.category || "";
+        if (c.startsWith("cat-")) {
+          for (const d of boqDocs()) {
+            const found = (d.data?.categories || []).find((x) => x.id === c);
+            if (found) {
+              c = found.name;
+              break;
+            }
+          }
+        }
+        if (!c) {
+          const name = String(i.name || "");
+          if (/เหล็ก|คอนกรีต|ปูน|ทราย|เสาเข็ม/.test(name))
+            return "วัสดุโครงสร้าง";
+          if (/กระเบื้อง|สี|ฝ้า|ประตู|หน้าต่าง|สุขภัณฑ์/.test(name))
+            return "วัสดุสถาปัตย์";
+          if (/สายไฟ|ท่อ|ไฟฟ้า|ประปา|โคม/.test(name))
+            return "งานระบบไฟฟ้าและประปา";
+          if (/เครื่องมือ|อุปกรณ์|นั่งร้าน/.test(name))
+            return "เครื่องมือและอุปกรณ์";
+          return "อื่น ๆ";
+        }
+        if (/โครงสร้าง|structural/i.test(c)) return "วัสดุโครงสร้าง";
+        if (/สถาปัตย์|architect/i.test(c)) return "วัสดุสถาปัตย์";
+        if (/ระบบ|mep/i.test(c)) return "งานระบบไฟฟ้าและประปา";
+        if (/เครื่องมือ|อุปกรณ์/i.test(c)) return "เครื่องมือและอุปกรณ์";
+        return categories.includes(c) ? c : "อื่น ๆ";
+      }
+
+      function projectPlan(p) {
+        return approvedBoqDocs()
+          .filter((d) => d.project === p || d.projectName === p)
+          .reduce((s, d) => {
+            const items = d.data?.items || [];
+            return (
+              s +
+              (items.length
+                ? items.reduce(
+                    (a, i) =>
+                      a +
+                      (Number(i.qty) || 0) *
+                        ((Number(i.material) || 0) + (Number(i.labor) || 0)),
+                    0,
+                  )
+                : Number(d.total) || 0)
+            );
+          }, 0);
+      }
+
+      function projectPO(p) {
+        return procurement
+          .filter((r) => r.type === "PO" && r.project === p)
+          .reduce((s, r) => s + (Number(r.amount) || 0), 0);
+      }
+
+      function projectActual(p) {
+        return expenses
+          .filter((x) => x.project === p)
+          .reduce((s, x) => s + Number(x.amount || 0), 0);
+      }
+
+      function toast(t) {
+        $("toast").textContent = t;
+        $("toast").classList.remove("opacity-0");
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(
+          () => $("toast").classList.add("opacity-0"),
+          2200,
+        );
+      }
+
+      function render() {
+        procurement = read("cf_procurement_records", procurement);
+        expenses = read("cf_project_actual_costs_v1", expenses);
+        syncProjectOptions();
+
+        const selected = $("projectFilter").value,
+          ps = selected === "all" ? projects : [selected],
+          rows = ps.map((p) => ({
+            p,
+            plan: projectPlan(p),
+            po: projectPO(p),
+            actual: projectActual(p),
+          })),
+          plan = rows.reduce((s, r) => s + r.plan, 0),
+          po = rows.reduce((s, r) => s + r.po, 0),
+          actual = rows.reduce((s, r) => s + r.actual, 0),
+          remain = plan - actual;
+
+        $("kpiPlan").textContent = money(plan);
+        $("kpiPO").textContent = money(po);
+        $("kpiActual").textContent = money(actual);
+        $("kpiRemain").textContent = money(remain);
+        $("kpiRemain").className =
+          "text-2xl font-semibold num mt-2 " +
+          (remain < 0 ? "text-[#B44B12]" : "text-[#426044]");
+        $("remainCaption").textContent =
+          remain < 0
+            ? "ค่าใช้จ่ายจริงเกินงบ BOQ"
+            : "BOQ ตั้งต้น + BOQ-VO ที่อนุมัติแล้ว หักค่าใช้จ่ายจริง";
+        $("statusBadge").textContent =
+          remain < 0 ? "เกินงบประมาณ" : "อยู่ในงบประมาณ";
+        $("statusBadge").className = "pill " + (remain < 0 ? "over" : "good");
+        $("remainBig").textContent = money(Math.abs(remain));
+        $("remainBig").className =
+          "text-3xl font-semibold num mt-3 " +
+          (remain < 0 ? "text-[#B44B12]" : "text-[#426044]");
+        $("sumActual").textContent = money(actual);
+        $("sumPlan").textContent = money(plan);
+        $("sumPct").textContent =
+          (plan ? (actual / plan) * 100 : 0).toFixed(1) + "%";
+
+        $("projectBars").innerHTML = rows
+          .map((r) => {
+            const max = Math.max(r.plan, r.po, r.actual, 1),
+              w = (n) => Math.min(100, (n / max) * 100);
+            return `<div>
+              <div class="flex justify-between flex-wrap gap-2 text-sm mb-2">
+                <strong>${esc(r.p)}</strong>
+                <span class="text-xs muted">BOQ ${money(r.plan)}</span>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-center gap-3">
+                  <span class="w-16 text-xs muted">PO ผูกพัน</span>
+                  <div class="progress flex-1"><span style="width:${w(r.po)}%;background:#D96B27"></span></div>
+                  <span class="w-28 text-right text-xs num">${money(r.po)}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-16 text-xs muted">จ่ายจริง</span>
+                  <div class="progress flex-1"><span style="width:${w(r.actual)}%;background:#829579"></span></div>
+                  <span class="w-28 text-right text-xs num">${money(r.actual)}</span>
+                </div>
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        const cm = {};
+        categories.forEach((c) => (cm[c] = { plan: 0, po: 0, actual: 0 }));
+
+        approvedBoqDocs()
+          .filter((d) => ps.includes(d.project) || ps.includes(d.projectName))
+          .forEach((d) => {
+            const items = d.data?.items || [];
+            if (items.length) {
+              items.forEach((i) => {
+                const c = lineCategory(i);
+                cm[c] ??= { plan: 0, po: 0, actual: 0 };
+                cm[c].plan +=
+                  (Number(i.qty) || 0) *
+                  ((Number(i.material) || 0) + (Number(i.labor) || 0));
+              });
+            } else if (Number(d.total)) {
+              cm["อื่น ๆ"].plan += Number(d.total) || 0;
+            }
+          });
+
+        procurement
+          .filter((r) => r.type === "PO" && ps.includes(r.project))
+          .forEach((r) =>
+            (r.items?.length
+              ? r.items
+              : [{ name: r.item, amount: r.amount, category: r.category }]
+            ).forEach((i) => {
+              const c = lineCategory(i);
+              cm[c] ??= { plan: 0, po: 0, actual: 0 };
+              cm[c].po += lineAmount(i);
+            }),
+          );
+
+        expenses
+          .filter((e) => ps.includes(e.project))
+          .forEach((e) => {
+            cm[e.category] ??= { plan: 0, po: 0, actual: 0 };
+            cm[e.category].actual += Number(e.amount) || 0;
+          });
+
+        $("categoryRows").innerHTML =
+          Object.entries(cm)
+            .filter(([, v]) => v.plan || v.po || v.actual)
+            .map(([c, v]) => {
+              const d = v.plan - v.actual;
+              return `<tr>
+                <td class="font-medium">${esc(c)}</td>
+                <td class="text-right num">${money(v.plan)}</td>
+                <td class="text-right num">${money(v.po)}</td>
+                <td class="text-right num">${money(v.actual)}</td>
+                <td class="text-right num font-semibold ${d < 0 ? "text-[#B44B12]" : "text-[#426044]"}">${money(d)}</td>
+                <td><span class="pill ${d < 0 ? "over" : "good"}">${d < 0 ? "เกิน BOQ" : "อยู่ใน BOQ"}</span></td>
+              </tr>`;
+            })
+            .join("") ||
+          '<tr><td colspan="6" class="text-center muted py-8">ยังไม่มีข้อมูล BOQ หรือค่าใช้จ่าย</td></tr>';
+
+        drawLedger();
+      }
+
+      function drawLedger() {
+        const selected = $("projectFilter").value,
+          type = $("typeFilter").value,
+          q = $("search").value.toLowerCase();
+
+        const a = expenses.map((e) => ({
+            ...e,
+            kind: "ACT",
+            refno: e.ref || e.id,
+            label: "ค่าใช้จ่ายจริง",
+            title: e.name,
+            status: "บันทึกแล้ว",
+          })),
+          b = procurement
+            .filter((r) => r.type === "PO")
+            .map((r) => ({
+              ...r,
+              kind: "PO",
+              refno: r.id,
+              label: "ใบสั่งซื้อ (PO)",
+              title: r.item,
+              status: r.status,
+            }));
+
+        const all = [...a, ...b].filter(
+          (r) =>
+            (selected === "all" || r.project === selected) &&
+            (type === "all" || r.kind === type) &&
+            [r.refno, r.id, r.project, r.title, r.vendor, r.category]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
+        );
+
+        $("ledgerRows").innerHTML = all
+          .map(
+            (r) =>
+              `<tr>
+                <td class="whitespace-nowrap">${esc(r.date || "-")}</td>
+                <td class="font-semibold">${esc(r.refno)}</td>
+                <td><span class="pill ${r.kind === "PO" ? "warn" : "good"}">${r.label}</span></td>
+                <td>${esc(r.project)}</td>
+                <td>
+                  <div class="font-medium">${esc(r.title || "-")}</div>
+                  <div class="text-[11px] muted">${esc(r.vendor || r.category || "")}</div>
+                </td>
+                <td class="text-right num font-semibold">${money(r.amount)}</td>
+                <td>${esc(r.status)}</td>
+                <td class="whitespace-nowrap">
+                  <button type="button" class="text-[#B44B12] font-semibold hover:underline" data-kind="${r.kind}" data-detail="${esc(r.id)}">ดูรายละเอียด</button>${
+                    r.kind === "ACT"
+                      ? ` · <button type="button" class="text-[#806F67] hover:underline" data-delete="${esc(r.id)}">ลบ</button>`
+                      : ""
+                  }
+                </td>
+              </tr>`,
+          )
+          .join("");
+        $("empty").classList.toggle("hidden", all.length > 0);
+      }
+
+      function openModal() {
+        $("expenseForm").reset();
+        $("expenseDate").value = new Date().toISOString().slice(0, 10);
+        if ($("projectFilter").value !== "all")
+          $("expenseProject").value = $("projectFilter").value;
+        $("expenseModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        document
+          .querySelectorAll(".modal")
+          .forEach((m) => m.classList.remove("open"));
+        document.body.style.overflow = "";
+      }
+
+      $("addExpense").onclick = openModal;
+      document
+        .querySelectorAll(".close")
+        .forEach((b) => (b.onclick = closeModal));
+      document
+        .querySelectorAll(".modal .modal-backdrop")
+        .forEach((b) => (b.onclick = closeModal));
+
+      $("expenseForm").onsubmit = (e) => {
+        e.preventDefault();
+        const amount = Number($("expenseAmount").value);
+        if (!(amount > 0)) return toast("กรุณาระบุจำนวนเงินให้ถูกต้อง");
+        const n =
+          Math.max(
+            0,
+            ...expenses.map((x) => Number(String(x.id).split("-").pop()) || 0),
+          ) + 1;
+        expenses.unshift({
+          id: `ACT-${new Date().getFullYear()}-${String(n).padStart(3, "0")}`,
+          project: $("expenseProject").value,
+          date: $("expenseDate").value,
+          name: $("expenseName").value.trim(),
+          category: $("expenseCategory").value,
+          amount,
+          ref: $("expenseRef").value.trim(),
+          note: $("expenseNote").value.trim(),
+        });
+        localStorage.setItem(
+          "cf_project_actual_costs_v1",
+          JSON.stringify(expenses),
+        );
+        closeModal();
+        render();
+        toast("บันทึกค่าใช้จ่ายเรียบร้อย");
+      };
+
+      $("projectFilter").onchange = render;
+      $("typeFilter").onchange = drawLedger;
+      $("search").oninput = drawLedger;
+
+      $("ledgerRows").onclick = async (e) => {
+        const del = e.target.closest("[data-delete]");
+        if (del) {
+          const ok = await uiConfirm("ยืนยันลบค่าใช้จ่ายรายการนี้หรือไม่?", {
+            title: "ยืนยันการลบรายการ",
+            confirmText: "ลบรายการ",
+            cancelText: "ยกเลิก",
+            danger: true,
+          });
+          if (!ok) return;
+          expenses = expenses.filter((x) => x.id !== del.dataset.delete);
+          localStorage.setItem(
+            "cf_project_actual_costs_v1",
+            JSON.stringify(expenses),
+          );
+          render();
+          return toast("ลบรายการแล้ว");
+        }
+
+        const v = e.target.closest("[data-detail]");
+        if (v) {
+          const id = v.dataset.detail,
+            kind = v.dataset.kind,
+            r =
+              kind === "PO"
+                ? procurement.find((x) => x.id === id)
+                : expenses.find((x) => x.id === id);
+          if (!r) return;
+
+          $("detailTitle").textContent = r.ref || r.id;
+          $("detailSub").textContent = `${r.project || "-"} · ${
+            kind === "PO" ? "ใบสั่งซื้อ (PO)" : "ค่าใช้จ่ายจริง"
+          }`;
+          const lines = r.items?.length
+            ? r.items
+            : [
+                {
+                  name: r.name || r.item,
+                  qty: r.qty,
+                  unit: r.unit,
+                  amount: r.amount,
+                  category: r.category,
+                },
+              ];
+
+          $("detailContent").innerHTML = `
+            <div class="grid sm:grid-cols-2 gap-3 text-sm mb-4">
+              <div><span class="muted">คู่ค้า / หมวดงาน</span><div class="font-medium">${esc(r.vendor || r.category || "-")}</div></div>
+              <div><span class="muted">วันที่</span><div class="font-medium">${esc(r.date || "-")}</div></div>
+            </div>
+            <div class="table-wrap">
+              <table class="!min-w-[500px]">
+                <thead>
+                  <tr>
+                    <th>รายการ</th>
+                    <th class="text-right">จำนวน</th>
+                    <th>หน่วย</th>
+                    <th class="text-right">มูลค่า</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${lines
+                    .map(
+                      (i) => `<tr>
+                        <td>${esc(i.name || "-")}</td>
+                        <td class="text-right num">${i.qty ?? "-"}</td>
+                        <td>${esc(i.unit || "-")}</td>
+                        <td class="text-right num">${money(lineAmount(i))}</td>
+                      </tr>`,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+            <div class="flex justify-between font-semibold mt-4 pt-3 border-t">
+              <span>ยอดรวมสุทธิก่อน VAT</span>
+              <span class="num">${money(r.amount)}</span>
+            </div>
+            ${r.note ? `<p class="text-sm muted mt-3">หมายเหตุ: ${esc(r.note)}</p>` : ""}
+          `;
+          $("detailModal").classList.add("open");
+          document.body.style.overflow = "hidden";
+        }
+      };
+
+      $("export").onclick = () => {
+        const rows = [
+            [
+              "วันที่",
+              "เลขที่",
+              "ประเภท",
+              "โครงการ",
+              "รายการ",
+              "คู่ค้า/หมวดงาน",
+              "จำนวนเงิน",
+              "สถานะ",
+            ],
+            ...expenses.map((e) => [
+              e.date,
+              e.ref || e.id,
+              "ค่าใช้จ่ายจริง",
+              e.project,
+              e.name,
+              e.category,
+              e.amount,
+              "บันทึกแล้ว",
+            ]),
+            ...procurement
+              .filter((r) => r.type === "PO")
+              .map((r) => [
+                r.date,
+                r.id,
+                "PO",
+                r.project,
+                r.item,
+                r.vendor,
+                r.amount,
+                r.status,
+              ]),
+          ],
+          csv =
+            "\ufeff" +
+            rows
+              .map((r) =>
+                r
+                  .map((v) => '"' + String(v ?? "").replace(/"/g, '""') + '"')
+                  .join(","),
+              )
+              .join("\r\n"),
+          blob = new Blob([csv], { type: "text/csv;charset=utf-8" }),
+          url = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = url;
+        a.download = "DEVON-project-cost-tracking.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("ส่งออกรายงานแล้ว");
+      };
+
+      const side = $("sidebar"),
+        back = $("sidebar-backdrop"),
+        menuBtn = $("mobile-menu-btn"),
+        closeBtn = $("sidebar-close-btn");
+
+      function closeMenu() {
+        side.classList.remove("open");
+        back.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("menu-open");
+      }
+
+      function openMenu() {
+        side.classList.add("open");
+        back.classList.add("show");
+        menuBtn.setAttribute("aria-expanded", "true");
+        document.body.classList.add("menu-open");
+        closeBtn?.focus();
+      }
+
+      menuBtn.onclick = () =>
+        side.classList.contains("open") ? closeMenu() : openMenu();
+      closeBtn.onclick = closeMenu;
+      back.onclick = closeMenu;
+      side.querySelectorAll("a").forEach((a) => (a.onclick = closeMenu));
+      window.addEventListener("resize", () => {
+        if (innerWidth >= 1024) closeMenu();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          !document.querySelector("#ui-dialog-backdrop.open")
+        ) {
+          closeModal();
+          closeMenu();
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

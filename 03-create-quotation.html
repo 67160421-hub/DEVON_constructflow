@@ -30,15 +30,7 @@ body{line-height:1.65;overflow-x:hidden}
 .nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
 .nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
 .card{background:#fff;border:1px solid #E7E2DE;border-radius:12px;box-shadow:0 1px 2px rgba(62,39,35,.04)}
-.status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.status-draft{background:#EFEBE9;color:#5D4037;border:1px solid #5D403730}
-.status-review{background:#FEF9C3;color:#713F12;border:1px solid #EAB30880}
-.status-sent{background:#FFF1E8;color:#B44B12;border:1px solid #D96B2740}
-.status-accepted{background:#F1F5F0;color:#426044;border:1px solid #9BB59B}
-.status-revise{background:#FCE7E7;color:#9F3434;border:1px solid #E6A5A5}
-.status-expired{background:#F5F2F0;color:#8B7B74;border:1px solid #D6CFCB}
-.modal-backdrop{background:rgba(62,39,35,.48)}
+input[type="range"]{accent-color:#D96B27;cursor:pointer}
 input,select,textarea{min-width:0}
 </style>
 </head>
@@ -65,33 +57,33 @@ input,select,textarea{min-width:0}
       </div>
     </div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
-          <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-        <a class="nav-link" href="01-project-hub-fixed.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
-        </a>
-        <a class="nav-link" href="02-customer-requirements.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span>
-        </a>
-        <a class="nav-link active" href="03-quotations.html" aria-current="page">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span>
-        </a>
-        <a class="nav-link" href="04-standard-prices-vendors.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span>
-        </a>
-        <a class="nav-link" href="05-boq-cost-estimation.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span>
-        </a>
-        <a class="nav-link" href="06-procurement-budget-control.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span>
-        </a>
-        <a class="nav-link" href="07-project-cost-tracking.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span>
-        </a>
-        <a class="nav-link" href="08-document-approval-center.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
-          <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
-        </a>
-      </nav>
+    <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+      <a class="nav-link" href="index.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
+      </a>
+      <a class="nav-link" href="02-customer-requirements.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span>
+      </a>
+      <a class="nav-link active" href="03-quotations.html" aria-current="page">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span>
+      </a>
+      <a class="nav-link" href="04-standard-prices-vendors.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span>
+      </a>
+      <a class="nav-link" href="05-boq-cost-estimation.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span>
+      </a>
+      <a class="nav-link" href="06-procurement-budget-control.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span>
+      </a>
+      <a class="nav-link" href="07-project-cost-tracking.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span>
+      </a>
+      <a class="nav-link" href="08-document-approval-center.html">
+        <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
+        <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
+      </a>
+    </nav>
   </div>
   <div class="p-4 border-t border-white/10 space-y-3">
     <div class="rounded-lg bg-espresso-light/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed">
@@ -112,7 +104,7 @@ input,select,textarea{min-width:0}
    กลับไปหน้าจัดการใบเสนอราคา
   </a>
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-   <div><div class="text-xs text-espresso-light mb-1">จัดการใบเสนอราคา / สร้างใบเสนอราคา</div><h1 class="text-2xl font-bold">สร้างใบเสนอราคาใหม่</h1><p class="text-sm text-espresso-light mt-1">กรอกข้อมูลโครงการ แนบแบบแปลน และกำหนดราคาเสนอให้ลูกค้า</p></div>
+   <div><div class="text-xs text-espresso-light mb-1">จัดการใบเสนอราคา / สร้างใบเสนอราคา</div><h1 class="text-2xl font-bold">สร้างใบเสนอราคาใหม่</h1><p class="text-sm text-espresso-light mt-1">กรอกข้อมูลโครงการ แนบแบบแปลน และจำลองกำไรก่อนเสนอราคาให้ลูกค้า</p></div>
    <span class="text-xs rounded-lg bg-ochre-bg text-ochre-text px-3 py-2 font-medium">ยอดเงินแสดงเป็นราคาสุทธิก่อน VAT</span>
   </div>
  </div>
@@ -131,6 +123,7 @@ input,select,textarea{min-width:0}
   <div class="sm:col-span-2"><label class="block text-sm font-medium mb-1" for="scope">ขอบเขตงานก่อสร้าง (Project Scope)</label><textarea id="scope" rows="4" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2.5 text-sm" placeholder="ระบุรายละเอียดงาน พื้นที่ ข้อยกเว้น และขอบเขตที่รวมในราคา"></textarea></div>
  </div>
 </section>
+
 <section class="card p-5 sm:p-6">
  <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta-ink grid place-items-center font-bold">2</span><div><h2 class="font-semibold text-lg">แนบแบบแปลนก่อสร้าง</h2><p class="text-xs text-espresso-light">ไฟล์แบบแปลนสำหรับใช้อ้างอิงประกอบการประเมินราคา</p></div></div>
  <input id="drawing-files" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png" class="hidden">
@@ -141,8 +134,84 @@ input,select,textarea{min-width:0}
  <div id="drawing-list" class="space-y-2 mt-3"></div>
  <p class="text-xs text-ochre-text bg-ochre-bg rounded-lg p-3 mt-3">หมายเหตุ: ไฟล์แนบใช้เป็นเอกสารอ้างอิง ยังไม่ใช่ระบบถอดแบบอัตโนมัติ และ Prototype นี้ยังไม่อัปโหลดไฟล์ไปยังเซิร์ฟเวอร์</p>
 </section>
+
+<!-- ส่วนที่ 3: ตัวจำลองกำไรขั้นต้น (Margin Simulator) -->
+<section class="card p-5 sm:p-6 border-[#E9C5A9]">
+ <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+  <div class="flex items-start gap-3">
+   <span class="w-8 h-8 rounded-lg bg-terracotta text-white grid place-items-center font-bold">3</span>
+   <div>
+    <div class="flex items-center gap-2">
+     <h2 class="font-semibold text-lg">ตัวจำลองกำไรขั้นต้น (Margin Simulator)</h2>
+     <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-terracotta-soft text-terracotta-ink">คำนวณเรียลไทม์</span>
+    </div>
+    <p class="text-xs text-espresso-light">จำลองอัตราส่วนกำไรจากต้นทุน BOQ หรือต้นทุนประมาณการ เพื่อคำนวณราคาเสนอขายและกำไรคงเหลือหลังส่วนลด</p>
+   </div>
+  </div>
+  <span id="margin-health-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#EFEBE9] text-espresso-light">ยังไม่ระบุต้นทุน</span>
+ </div>
+
+ <div class="rounded-xl bg-[#FAF8F6] border border-[#E7E2DE] p-4 sm:p-5 space-y-4">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+   <div>
+    <label class="block text-sm font-medium mb-1" for="sim-boq-source">อ้างอิงต้นทุนจากเอกสาร BOQ ในระบบ</label>
+    <select id="sim-boq-source" class="w-full rounded-lg border border-[#D6CFCB] bg-white px-3 py-2.5 text-sm">
+     <option value="">-- กรอกต้นทุนประมาณการเอง --</option>
+    </select>
+    <p class="text-[11px] text-espresso-light mt-1">เลือก BOQ เพื่อดึงต้นทุนรวม (วัสดุ + ค่าแรง) มาจำลองราคาเสนอขายทันที</p>
+   </div>
+   <div>
+    <label class="block text-sm font-medium mb-1" for="sim-cost">ต้นทุนประมาณการรวม (บาท)</label>
+    <input id="sim-cost" type="number" min="0" step="0.01" value="0" class="w-full rounded-lg border border-[#D6CFCB] bg-white px-3 py-2.5 text-sm font-semibold tabular-nums" placeholder="0.00">
+    <p class="text-[11px] text-espresso-light mt-1">ต้นทุนสุทธิก่อน VAT สำหรับใช้เป็นฐานคำนวณกำไร</p>
+   </div>
+  </div>
+
+  <div class="pt-2 border-t border-[#E7E2DE]">
+   <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+    <label class="text-sm font-semibold" for="sim-markup-slider">กำหนดอัตรากำไร (Markup % บนต้นทุน)</label>
+    <div class="flex items-center gap-2">
+     <input id="sim-markup-input" type="number" min="0" max="200" step="0.1" value="20" class="w-24 text-right rounded-lg border border-[#D6CFCB] bg-white px-2.5 py-1.5 text-sm font-bold text-terracotta-ink tabular-nums">
+     <span class="text-sm font-semibold">%</span>
+    </div>
+   </div>
+   <input id="sim-markup-slider" type="range" min="0" max="60" step="0.5" value="20" class="w-full h-2 bg-[#E7E2DE] rounded-lg">
+   <div class="flex justify-between text-[11px] text-espresso-light mt-1">
+    <span>0% (เท่าทุน)</span>
+    <span>10% (ขั้นต่ำ)</span>
+    <span>20% (มาตรฐาน)</span>
+    <span>30%</span>
+    <span>45%</span>
+    <span>60%+</span>
+   </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+   <div class="rounded-lg bg-white border border-[#E7E2DE] p-3">
+    <div class="text-xs text-espresso-light">ต้นทุนโครงการ</div>
+    <div id="sim-cost-display" class="text-base font-bold tabular-nums mt-1">฿0.00</div>
+   </div>
+   <div class="rounded-lg bg-white border border-[#E7E2DE] p-3">
+    <div class="text-xs text-espresso-light">กำไรขั้นต้น (ก่อนส่วนลด)</div>
+    <div id="sim-gross-profit" class="text-base font-bold tabular-nums mt-1 text-[#426044]">฿0.00</div>
+   </div>
+   <div class="rounded-lg bg-white border border-[#E7E2DE] p-3">
+    <div class="text-xs text-espresso-light">กำไรสุทธิหลังหักส่วนลด</div>
+    <div id="sim-net-profit" class="text-base font-bold tabular-nums mt-1 text-[#426044]">฿0.00</div>
+   </div>
+   <div class="rounded-lg bg-white border border-[#E7E2DE] p-3">
+    <div class="text-xs text-espresso-light">Gross Margin จริง (%)</div>
+    <div class="flex items-baseline gap-2 mt-1">
+     <span id="sim-effective-margin" class="text-base font-bold tabular-nums">0.00%</span>
+     <span id="sim-effective-markup" class="text-[11px] text-espresso-light tabular-nums">(Markup 0.0%)</span>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
 <section class="card p-5 sm:p-6">
- <div class="flex items-start gap-3 mb-5"><span class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta-ink grid place-items-center font-bold">3</span><div><h2 class="font-semibold text-lg">รายละเอียดราคาเสนอ</h2><p class="text-xs text-espresso-light">ระบุมูลค่างาน ส่วนลด และผู้รับผิดชอบ</p></div></div>
+ <div class="flex items-start gap-3 mb-5"><span class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta-ink grid place-items-center font-bold">4</span><div><h2 class="font-semibold text-lg">รายละเอียดราคาเสนอ</h2><p class="text-xs text-espresso-light">ตรวจสอบมูลค่างาน ส่วนลด และผู้รับผิดชอบ (อัปเดตอัตโนมัติจากตัวจำลองด้านบนหรือแก้ไขเองได้)</p></div></div>
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
   <div><label class="block text-sm font-medium mb-1" for="owner">ผู้จัดทำ</label><select id="owner" class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2.5 text-sm"><option>นพดล ศรีสุข</option><option>กิตติพงษ์ แซ่ตั้ง</option><option>ธนกร รัตนชัย</option><option>ปิยะพร มั่นคง</option></select></div>
   <div><label class="block text-sm font-medium mb-1" for="valid">ยืนราคาถึงวันที่ <span class="text-terracotta-ink">*</span></label><input id="valid" type="date" required class="w-full rounded-lg border border-[#D6CFCB] px-3 py-2.5 text-sm"></div>
@@ -152,9 +221,10 @@ input,select,textarea{min-width:0}
  </div>
  <div class="rounded-xl bg-canvas border border-[#E7E2DE] p-4 mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"><div><div class="text-sm font-semibold">มูลค่าเสนอราคาสุทธิ</div><div class="text-xs text-espresso-light">มูลค่างานหักส่วนลด · ไม่รวม VAT</div></div><div id="net-preview" class="text-2xl font-bold text-terracotta-ink tabular-nums">฿0.00</div></div>
 </section>
+
 <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pb-4">
- <a href="03-quotations.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#D6CFCB] text-sm font-semibold hover:bg-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7 7-7-7 7-7"/></svg>กลับหน้า 3</a>
- <div class="flex gap-2"><button type="reset" class="px-4 py-2.5 rounded-lg border border-[#D6CFCB] text-sm font-semibold hover:bg-white">ล้างข้อมูล</button><button type="submit" class="px-5 py-2.5 rounded-lg bg-terracotta-ink hover:bg-terracotta-inkHover text-white text-sm font-semibold">บันทึกใบเสนอราคา</button></div>
+ <a href="03-quotations.html" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#D6CFCB] text-sm font-semibold hover:bg-white"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m7 7-7-7 7-7"/></svg>กลับหน้าจัดการใบเสนอราคา</a>
+ <div class="flex gap-2"><button type="reset" id="reset-form-btn" class="px-4 py-2.5 rounded-lg border border-[#D6CFCB] text-sm font-semibold hover:bg-white">ล้างข้อมูล</button><button type="submit" class="px-5 py-2.5 rounded-lg bg-terracotta-ink hover:bg-terracotta-inkHover text-white text-sm font-semibold">บันทึกใบเสนอราคา</button></div>
 </div>
 </form>
 <footer class="text-xs text-[#8B7B74] pb-3">© 2569 DEVON · UI Prototype · ข้อมูลตัวอย่างสำหรับการทดสอบระบบ</footer>
@@ -164,21 +234,24 @@ input,select,textarea{min-width:0}
 </div>
 <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-[60] bg-espresso text-white px-4 py-3 rounded-xl shadow-lg text-sm max-w-sm"></div>
 <script>
+const $=id=>document.getElementById(id);
 const money=n=>'฿'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const files=[];
-const fileInput=document.getElementById('drawing-files');
-const fileList=document.getElementById('drawing-list');
+const fileInput=$('drawing-files');
+const fileList=$('drawing-list');
+
 function renderFiles(){
  fileList.innerHTML='';
  files.forEach((f,i)=>{
   const ext=(f.name.split('.').pop()||'FILE').toUpperCase();
   const row=document.createElement('div');row.className='flex items-center justify-between gap-3 rounded-lg border border-[#E7E2DE] bg-white px-3 py-2.5';
   const size=f.size>=1048576?(f.size/1048576).toFixed(1)+' MB':Math.max(1,Math.round(f.size/1024))+' KB';
-  row.innerHTML=`<div class="flex items-center gap-2 min-w-0"><span class="text-[11px] font-bold bg-espresso-soft rounded px-2 py-1">${ext==='DWG'||ext==='DXF'?'CAD':ext}</span><span class="text-xs truncate">${f.name.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))} <span class="text-espresso-light">(${size})</span></span></div><button type="button" data-remove="${i}" class="text-espresso-light hover:text-terracotta-ink px-2" aria-label="นำไฟล์ออก">×</button>`;
+  row.innerHTML=`<div class="flex items-center gap-2 min-w-0"><span class="text-[11px] font-bold bg-espresso-soft rounded px-2 py-1">${ext==='DWG'||ext==='DXF'?'CAD':ext}</span><span class="text-xs truncate">${esc(f.name)} <span class="text-espresso-light">(${size})</span></span></div><button type="button" data-remove="${i}" class="text-espresso-light hover:text-terracotta-ink px-2" aria-label="นำไฟล์ออก">×</button>`;
   fileList.appendChild(row);
  });
 }
-document.getElementById('drawing-picker').addEventListener('click',()=>fileInput.click());
+$('drawing-picker').addEventListener('click',()=>fileInput.click());
 fileInput.addEventListener('change',()=>{
  [...fileInput.files].forEach(f=>{
   const ext=(f.name.split('.').pop()||'').toLowerCase();
@@ -189,27 +262,170 @@ fileInput.addEventListener('change',()=>{
  renderFiles();fileInput.value='';
 });
 fileList.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){files.splice(Number(b.dataset.remove),1);renderFiles()}});
-function updateNet(){const a=Math.max(0,Number(document.getElementById('subtotal').value)||0),d=Math.max(0,Number(document.getElementById('discount').value)||0);document.getElementById('net-preview').textContent=money(Math.max(0,a-d))}
-['subtotal','discount'].forEach(id=>document.getElementById(id).addEventListener('input',updateNet));
-document.getElementById('quotation-form').addEventListener('submit',e=>{
+
+/* ===== Margin Simulator Logic ===== */
+let boqList=[];
+function loadBoqOptions(){
+ try{
+  const raw=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');
+  boqList=Array.isArray(raw)?raw.filter(d=>d.docType!=='VO'):[];
+ }catch(e){boqList=[]}
+ const sel=$('sim-boq-source');
+ sel.innerHTML='<option value="">-- กรอกต้นทุนประมาณการเอง --</option>'+boqList.map(d=>`<option value="${esc(d.id)}">${esc(d.code||d.id)} · ${esc(d.project||d.name)} (ต้นทุน ${money(d.total)})</option>`).join('');
+}
+
+function recalcFromSimulator(){
+ const cost=Math.max(0,Number($('sim-cost').value)||0);
+ const markup=Math.max(0,Number($('sim-markup-input').value)||0);
+ if(cost>0){
+  const calculatedSubtotal=Number((cost*(1+markup/100)).toFixed(2));
+  $('subtotal').value=calculatedSubtotal;
+ }
+ updateMarginDashboard();
+}
+
+function updateMarginDashboard(){
+ const cost=Math.max(0,Number($('sim-cost').value)||0);
+ const subtotal=Math.max(0,Number($('subtotal').value)||0);
+ const discount=Math.max(0,Number($('discount').value)||0);
+ const net=Math.max(0,subtotal-discount);
+
+ $('net-preview').textContent=money(net);
+ $('sim-cost-display').textContent=money(cost);
+
+ const grossProfit=subtotal-cost;
+ const netProfit=net-cost;
+ const effectiveMargin=net>0?(netProfit/net)*100:0;
+ const effectiveMarkup=cost>0?(netProfit/cost)*100:0;
+
+ const gpEl=$('sim-gross-profit');
+ gpEl.textContent=money(grossProfit);
+ gpEl.className='text-base font-bold tabular-nums mt-1 '+(grossProfit<0?'text-red-700':'text-[#426044]');
+
+ const npEl=$('sim-net-profit');
+ npEl.textContent=money(netProfit);
+ npEl.className='text-base font-bold tabular-nums mt-1 '+(netProfit<0?'text-red-700':'text-[#426044]');
+
+ $('sim-effective-margin').textContent=effectiveMargin.toFixed(2)+'%';
+ $('sim-effective-markup').textContent=`(Markup สุทธิ ${effectiveMarkup.toFixed(1)}%)`;
+
+ const badge=$('margin-health-badge');
+ if(cost<=0){
+  badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#EFEBE9] text-espresso-light';
+  badge.textContent='ยังไม่ระบุต้นทุน';
+ }else if(netProfit<0){
+  badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCE7E7] text-[#9F3434]';
+  badge.textContent='⚠ ขาดทุน ('+money(netProfit)+')';
+ }else if(effectiveMargin<10){
+  badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#FCE7E7] text-[#9F3434]';
+  badge.textContent='กำไรต่ำกว่าเกณฑ์ (< 10%)';
+ }else if(effectiveMargin<20){
+  badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-ochre-bg text-ochre-text';
+  badge.textContent='กำไรระดับปานกลาง (10–19.9%)';
+ }else{
+  badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F1F5F0] text-[#426044]';
+  badge.textContent='✓ กำไรตามเป้าหมาย (≥ 20%)';
+ }
+}
+
+$('sim-boq-source').addEventListener('change',e=>{
+ const doc=boqList.find(x=>x.id===e.target.value);
+ if(!doc)return;
+ $('sim-cost').value=Number(doc.total||0);
+ if(!$('project').value.trim()&&doc.project)$('project').value=doc.project;
+ if(!$('project-code').value.trim()&&doc.projectCode)$('project-code').value=doc.projectCode;
+ recalcFromSimulator();
+});
+
+$('sim-markup-slider').addEventListener('input',e=>{
+ $('sim-markup-input').value=e.target.value;
+ recalcFromSimulator();
+});
+$('sim-markup-input').addEventListener('input',e=>{
+ const v=Math.max(0,Number(e.target.value)||0);
+ $('sim-markup-slider').value=Math.min(60,v);
+ recalcFromSimulator();
+});
+$('sim-cost').addEventListener('input',recalcFromSimulator);
+
+$('subtotal').addEventListener('input',()=>{
+ const cost=Math.max(0,Number($('sim-cost').value)||0);
+ const sub=Math.max(0,Number($('subtotal').value)||0);
+ if(cost>0){
+  const derivedMarkup=Math.max(0,((sub-cost)/cost)*100);
+  $('sim-markup-input').value=derivedMarkup.toFixed(2);
+  $('sim-markup-slider').value=Math.min(60,derivedMarkup);
+ }
+ updateMarginDashboard();
+});
+$('discount').addEventListener('input',updateMarginDashboard);
+
+$('reset-form-btn').addEventListener('click',()=>{
+ setTimeout(()=>{
+  $('assessment-date').value=new Date().toISOString().slice(0,10);
+  $('valid').value=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+  $('sim-markup-slider').value=20;
+  $('sim-markup-input').value=20;
+  updateMarginDashboard();
+ },0);
+});
+
+$('quotation-form').addEventListener('submit',e=>{
  e.preventDefault();
- const subtotal=Math.max(0,Number(document.getElementById('subtotal').value)||0),discount=Math.max(0,Number(document.getElementById('discount').value)||0);
- if(discount>subtotal){document.getElementById('discount').setCustomValidity('ส่วนลดต้องไม่มากกว่ามูลค่างาน');document.getElementById('discount').reportValidity();document.getElementById('discount').setCustomValidity('');return}
- const dateRaw=document.getElementById('assessment-date').value,validRaw=document.getElementById('valid').value;
+ const subtotal=Math.max(0,Number($('subtotal').value)||0);
+ const discount=Math.max(0,Number($('discount').value)||0);
+ if(discount>subtotal){
+  $('discount').setCustomValidity('ส่วนลดต้องไม่มากกว่ามูลค่างาน');
+  $('discount').reportValidity();
+  $('discount').setCustomValidity('');
+  return;
+ }
+ const cost=Math.max(0,Number($('sim-cost').value)||0);
+ const net=subtotal-discount;
+ const netProfit=cost>0?net-cost:0;
+ const effectiveMargin=cost>0&&net>0?Number(((netProfit/net)*100).toFixed(2)):null;
+ const selectedBoq=boqList.find(x=>x.id===$('sim-boq-source').value);
+
+ const dateRaw=$('assessment-date').value,validRaw=$('valid').value;
  const fmt=v=>new Date(v+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'});
- const current=JSON.parse(localStorage.getItem('constructflow_new_quote')||'null');
  const id='QT-'+String(Date.now()).slice(-5);
- const q={id,date:fmt(dateRaw),customer:document.getElementById('customer').value.trim(),project:document.getElementById('project').value.trim(),owner:document.getElementById('owner').value,subtotal,discount,net:subtotal-discount,status:'ฉบับร่าง',valid:fmt(validRaw),scope:document.getElementById('scope').value.trim(),terms:document.getElementById('terms').value.trim()||'รอตรวจสอบเงื่อนไขก่อนส่งลูกค้า',projectCode:document.getElementById('project-code').value.trim(),contact:document.getElementById('contact').value.trim(),assessmentDate:dateRaw,drawingNames:files.map(f=>f.name)};
+ const q={
+  id,
+  date:fmt(dateRaw),
+  customer:$('customer').value.trim(),
+  project:$('project').value.trim(),
+  owner:$('owner').value,
+  estimatedCost:cost,
+  markupPercent:Number($('sim-markup-input').value)||0,
+  netProfit,
+  effectiveMarginPercent:effectiveMargin,
+  linkedBoqCode:selectedBoq?.code||null,
+  subtotal,
+  discount,
+  net,
+  status:'ฉบับร่าง',
+  valid:fmt(validRaw),
+  scope:$('scope').value.trim(),
+  terms:$('terms').value.trim()||'รอตรวจสอบเงื่อนไขก่อนส่งลูกค้า',
+  projectCode:$('project-code').value.trim(),
+  contact:$('contact').value.trim(),
+  assessmentDate:dateRaw,
+  drawingNames:files.map(f=>f.name)
+ };
  localStorage.setItem('constructflow_new_quote',JSON.stringify(q));
  window.location.href='03-quotations.html';
 });
-const sidebarEl=document.getElementById('sidebar'),backdropEl=document.getElementById('sidebar-backdrop'),menuBtn=document.getElementById('mobile-menu-btn'),closeBtn=document.getElementById('sidebar-close-btn');
+
+const sidebarEl=$('sidebar'),backdropEl=$('sidebar-backdrop'),menuBtn=$('mobile-menu-btn'),closeBtn=$('sidebar-close-btn');
 function closeMenu(){sidebarEl.classList.remove('open');backdropEl.classList.add('hidden');menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}
 function openMenu(){sidebarEl.classList.add('open');backdropEl.classList.remove('hidden');menuBtn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');closeBtn?.focus()}
 menuBtn.addEventListener('click',()=>sidebarEl.classList.contains('open')?closeMenu():openMenu());closeBtn.addEventListener('click',closeMenu);backdropEl.addEventListener('click',closeMenu);
 sidebarEl.querySelectorAll('a.nav-link').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(window.innerWidth>=1024)closeMenu()});
-document.getElementById('assessment-date').value=new Date().toISOString().slice(0,10);
-document.getElementById('valid').value=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+
+$('assessment-date').value=new Date().toISOString().slice(0,10);
+$('valid').value=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
+loadBoqOptions();
+updateMarginDashboard();
 </script>
 </body>
 </html>
