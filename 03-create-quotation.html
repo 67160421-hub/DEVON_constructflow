@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#D96B27',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
+tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#CC8047',hover:'#C05A1C',ink:'#CC8047',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
 </script>
 <style>
-:root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#D96B27;--border-warm:#E7E2DE}
+:root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#CC8047;--border-warm:#E7E2DE}
 html{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:var(--bg-canvas);color:var(--ink-primary);-webkit-font-smoothing:antialiased}
 body{line-height:1.65;overflow-x:hidden}
 .app-shell{display:flex;min-height:100vh;width:100%}
@@ -27,7 +27,7 @@ body{line-height:1.65;overflow-x:hidden}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:#F5F2F0}::-webkit-scrollbar-thumb{background:#C7BCB6;border-radius:4px}
 :focus-visible{outline:2px solid #D96B27;outline-offset:2px}
 .nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;transition:background .15s,color .15s}
-.nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
+.nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#CC8047;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
 .nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
 .card{background:#fff;border:1px solid #E7E2DE;border-radius:12px;box-shadow:0 1px 2px rgba(62,39,35,.04)}
 input[type="range"]{accent-color:#D96B27;cursor:pointer}
@@ -53,12 +53,12 @@ input,select,textarea{min-width:0}
         <div class="w-10 h-10 rounded-xl bg-terracotta flex items-center justify-center">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621.621 1.125 1.125 1.125 1.125V21M3 3h12m-.75 4.5H21"/></svg>
         </div>
-        <div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div>
+        <div><div class="text-base font-semibold leading-normal">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</div></div>
       </div>
     </div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
     <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-      <a class="nav-link" href="index.html">
+      <a class="nav-link" href="01-project-hub-fixed.html">
         <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
       </a>
       <a class="nav-link" href="02-customer-requirements.html">
@@ -112,6 +112,7 @@ input,select,textarea{min-width:0}
 <main class="flex-1 px-5 sm:px-8 py-6 sm:py-7">
 <div class="max-w-[1100px] mx-auto space-y-5">
 <form id="quotation-form" class="space-y-5">
+<div id="req-banner" role="status" class="hidden rounded-xl border px-4 py-3 text-sm"></div>
 <section class="card p-5 sm:p-6">
  <div class="flex items-start gap-3 mb-5"><span class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta-ink grid place-items-center font-bold">1</span><div><h2 class="font-semibold text-lg">ข้อมูลลูกค้าและโครงการ</h2><p class="text-xs text-espresso-light">ข้อมูลหลักสำหรับระบุผู้ว่าจ้างและขอบเขตงาน</p></div></div>
  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -126,6 +127,7 @@ input,select,textarea{min-width:0}
 
 <section class="card p-5 sm:p-6">
  <div class="flex items-start gap-3 mb-4"><span class="w-8 h-8 rounded-lg bg-terracotta-soft text-terracotta-ink grid place-items-center font-bold">2</span><div><h2 class="font-semibold text-lg">แนบแบบแปลนก่อสร้าง</h2><p class="text-xs text-espresso-light">ไฟล์แบบแปลนสำหรับใช้อ้างอิงประกอบการประเมินราคา</p></div></div>
+ <div id="ref-files-wrap" class="hidden mb-4"><div class="text-sm font-semibold mb-2">ไฟล์อ้างอิงจาก Requirement <span id="ref-files-req" class="text-xs font-normal text-espresso-light"></span></div><div id="ref-files-list" class="space-y-2"></div></div>
  <input id="drawing-files" type="file" multiple accept=".pdf,.dwg,.dxf,.jpg,.jpeg,.png" class="hidden">
  <button id="drawing-picker" type="button" class="w-full rounded-xl border border-dashed border-[#CFC5BE] bg-canvas hover:bg-[#FFFCFA] hover:border-terracotta px-4 py-8 text-center">
   <svg class="w-8 h-8 mx-auto mb-2 text-terracotta-ink" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4.5 15.5v3A1.5 1.5 0 006 20h12a1.5 1.5 0 001.5-1.5v-3"/></svg>
@@ -238,6 +240,8 @@ const $=id=>document.getElementById(id);
 const money=n=>'฿'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const files=[];
+let refFiles=[],fromReqId=null;
+const REQ_KEY='DEVON-requirements-v1';
 const fileInput=$('drawing-files');
 const fileList=$('drawing-list');
 
@@ -250,6 +254,41 @@ function renderFiles(){
   row.innerHTML=`<div class="flex items-center gap-2 min-w-0"><span class="text-[11px] font-bold bg-espresso-soft rounded px-2 py-1">${ext==='DWG'||ext==='DXF'?'CAD':ext}</span><span class="text-xs truncate">${esc(f.name)} <span class="text-espresso-light">(${size})</span></span></div><button type="button" data-remove="${i}" class="text-espresso-light hover:text-terracotta-ink px-2" aria-label="นำไฟล์ออก">×</button>`;
   fileList.appendChild(row);
  });
+}
+function renderRefFiles(){
+ $('ref-files-wrap').classList.toggle('hidden',!refFiles.length);
+ $('ref-files-req').textContent=fromReqId?'('+fromReqId+')':'';
+ $('ref-files-list').innerHTML=refFiles.map((n,i)=>{
+  const ext=(n.split('.').pop()||'FILE').toUpperCase();
+  return `<div class="flex items-center justify-between gap-3 rounded-lg border border-[#E7E2DE] bg-white px-3 py-2.5"><div class="flex items-center gap-2 min-w-0"><span class="text-[11px] font-bold bg-espresso-soft rounded px-2 py-1">${ext==='DWG'||ext==='DXF'?'CAD':esc(ext)}</span><span class="text-xs truncate">${esc(n)}</span></div><button type="button" data-remove-ref="${i}" class="text-espresso-light hover:text-terracotta-ink px-2" aria-label="นำไฟล์ออก">×</button></div>`;
+ }).join('');
+}
+$('ref-files-list').addEventListener('click',e=>{const b=e.target.closest('[data-remove-ref]');if(b){refFiles.splice(Number(b.dataset.removeRef),1);renderRefFiles()}});
+function readRequirements(){try{const l=JSON.parse(localStorage.getItem(REQ_KEY)||'[]');return Array.isArray(l)?l:[]}catch(e){return[]}}
+function applyRequirement(){
+ let id=null;try{id=new URLSearchParams(location.search).get('fromReq')}catch(e){}
+ if(!id)return;
+ const banner=$('req-banner');banner.classList.remove('hidden');
+ const req=readRequirements().find(x=>x.id===id);
+ if(!req){
+  banner.className='rounded-xl border border-[#E9C5A9] bg-ochre-bg text-ochre-text px-4 py-3 text-sm';
+  banner.innerHTML='ไม่พบความต้องการ <strong>'+esc(id)+'</strong> ในระบบ กรุณากรอกข้อมูลเอง หรือ <a class="underline font-semibold" href="02-customer-requirements.html">กลับไปเลือกรายการใหม่</a>';
+  return;
+ }
+ fromReqId=req.id;
+ const name=req.contact&&req.contact!=='-'?req.contact:'',phone=req.phone&&req.phone!=='-'?req.phone:'';
+ $('customer').value=req.customer||'';
+ $('project').value=req.project||'';
+ $('contact').value=name&&phone?`${name} (${phone})`:(name||phone);
+ $('scope').value=req.description||'';
+ refFiles=Array.isArray(req.files)?[...req.files]:[];
+ renderRefFiles();
+ banner.className='rounded-xl border border-[#E9C5A9] bg-terracotta-soft text-terracotta-ink px-4 py-3 text-sm';
+ banner.innerHTML='นำข้อมูลมาจาก <strong>'+esc(req.id)+'</strong> แล้ว (ลูกค้า โครงการ ขอบเขตงาน และไฟล์อ้างอิง) ตรวจสอบและแก้ไขได้ก่อนบันทึก · <a class="underline font-semibold" href="02-customer-requirements.html">กลับไปหน้าความต้องการลูกค้า</a>'+(req.quotationId?' · <span class="font-semibold">รายการนี้เคยสร้างใบเสนอราคาแล้ว ('+esc(req.quotationId)+')</span>':'');
+}
+function linkRequirement(reqId,qid){
+ if(!reqId)return;
+ try{const l=readRequirements();const r=l.find(x=>x.id===reqId);if(r){r.quotationId=qid;localStorage.setItem(REQ_KEY,JSON.stringify(l))}}catch(e){console.warn('เชื่อมใบเสนอราคากับ Requirement ไม่สำเร็จ',e)}
 }
 $('drawing-picker').addEventListener('click',()=>fileInput.click());
 fileInput.addEventListener('change',()=>{
@@ -362,6 +401,8 @@ $('discount').addEventListener('input',updateMarginDashboard);
 
 $('reset-form-btn').addEventListener('click',()=>{
  setTimeout(()=>{
+  fromReqId=null;refFiles=[];renderRefFiles();$('req-banner').classList.add('hidden');
+  try{history.replaceState(null,'',location.pathname)}catch(e){}
   $('assessment-date').value=new Date().toISOString().slice(0,10);
   $('valid').value=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
   $('sim-markup-slider').value=20;
@@ -410,8 +451,10 @@ $('quotation-form').addEventListener('submit',e=>{
   projectCode:$('project-code').value.trim(),
   contact:$('contact').value.trim(),
   assessmentDate:dateRaw,
-  drawingNames:files.map(f=>f.name)
+  drawingNames:[...new Set([...refFiles,...files.map(f=>f.name)])],
+  requirementId:fromReqId
  };
+ linkRequirement(fromReqId,id);
  localStorage.setItem('constructflow_new_quote',JSON.stringify(q));
  window.location.href='03-quotations.html';
 });
@@ -425,6 +468,7 @@ sidebarEl.querySelectorAll('a.nav-link').forEach(a=>a.addEventListener('click',c
 $('assessment-date').value=new Date().toISOString().slice(0,10);
 $('valid').value=new Date(Date.now()+30*86400000).toISOString().slice(0,10);
 loadBoqOptions();
+applyRequirement();
 updateMarginDashboard();
 </script>
 </body>

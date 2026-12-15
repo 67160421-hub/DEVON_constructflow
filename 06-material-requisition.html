@@ -10,10 +10,10 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#D96B27',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
+tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#CC8047',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
 </script>
 <style>
-:root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#D96B27;--border-warm:#E7E2DE}
+:root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#CC8047;--border-warm:#E7E2DE}
 html{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:var(--bg-canvas);color:var(--ink-primary);-webkit-font-smoothing:antialiased}
 body{line-height:1.65;overflow-x:hidden}
 .app-shell{display:flex;min-height:100vh;width:100%}
@@ -64,7 +64,7 @@ input,select,textarea{min-width:0}
    '.uidlg-b:hover{background:#FAFAF9}',
    '.uidlg-ok{background:#B44B12;border-color:#B44B12;color:#FFFFFF}.uidlg-ok:hover{background:#9A3D0B}',
    '.uidlg-danger{background:#9F3434;border-color:#9F3434}.uidlg-danger:hover{background:#7F2828}',
-   '.uidlg-b:focus-visible{outline:2px solid #D96B27;outline-offset:2px}'
+   '.uidlg-b:focus-visible{outline:2px solid #CC8047;outline-offset:2px}'
   ].join('');
   document.head.appendChild(s);
  }
@@ -103,7 +103,7 @@ input,select,textarea{min-width:0}
 </head>
 <body class="min-h-screen bg-canvas text-espresso">
 <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
-  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div>
+  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</div></div></div>
   <span class="text-xs rounded-full bg-ochre-bg text-ochre-text px-2.5 py-1 font-medium">สุทธิก่อน VAT</span>
 </header>
 <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
@@ -126,7 +126,7 @@ input,select,textarea{min-width:0}
     </div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
           <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-        <a class="nav-link" href="index.html">
+        <a class="nav-link" href="01-project-hub-fixed.html">
           <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
         </a>
         <a class="nav-link" href="02-customer-requirements.html">
@@ -173,7 +173,7 @@ input,select,textarea{min-width:0}
   </a>
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
    <div><div class="text-xs text-espresso-light mb-1">WORKSPACE / SITE OPERATIONS / MATERIAL CONTROL</div><h1 class="text-2xl font-bold">เบิกจ่ายวัสดุหน้างาน</h1><p class="text-sm text-espresso-light mt-1">ตัดยอดวัสดุจากรายการที่ตรวจรับแล้ว แยกตามโครงการ พร้อมดูยอดคงเหลือและของระหว่างสั่งซื้อ</p></div>
-   <div class="flex flex-wrap gap-2"><button id="newBtn" class="px-4 py-2.5 rounded-lg bg-espresso hover:bg-espresso-light text-white text-sm font-semibold">＋ สร้างใบเบิกวัสดุ</button></div>
+   <div class="flex flex-wrap gap-2"><button id="newBtn" class="px-4 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-inkHover text-white text-sm font-semibold">＋ สร้างใบเบิกวัสดุ</button></div>
   </div>
  </div>
 </header><main class="max-w-[1700px] mx-auto p-4 sm:p-7 space-y-5"><section class="grid sm:grid-cols-3 gap-3"><div class="card p-4"><div class="text-xs muted">วัสดุรับเข้าแล้ว (รวม)</div><div id="receivedKpi" class="text-2xl font-bold mt-1">0</div></div><div class="card p-4"><div class="text-xs muted">เบิกใช้แล้ว (รวม)</div><div id="issuedKpi" class="text-2xl font-bold mt-1">0</div></div><div class="card p-4"><div class="text-xs muted">วัสดุระหว่างสั่งซื้อ / ค้างส่ง</div><div id="pendingKpi" class="text-2xl font-bold mt-1">0</div></div></section><section class="card p-4"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-semibold">ยอดคงเหลือแยกตามโครงการและวัสดุ</h2><select id="projectFilter" class="field max-w-xs"><option value="">ทุกโครงการ</option></select></div><div class="overflow-x-auto mt-3"><table class="w-full text-sm min-w-[700px]"><thead class="bg-[#F7F5F3] text-xs muted"><tr><th class="p-3 text-left">โครงการ</th><th class="p-3 text-left">วัสดุ</th><th class="p-3 text-right">รับเข้า</th><th class="p-3 text-right">เบิกใช้</th><th class="p-3 text-right">คงเหลือ</th><th class="p-3 text-right">ระหว่างสั่งซื้อ</th></tr></thead><tbody id="stockRows"></tbody></table></div></section><section class="card p-4"><h2 class="font-semibold">ประวัติการเบิกวัสดุ</h2><div class="overflow-x-auto mt-3"><table class="w-full text-sm min-w-[760px]"><thead class="bg-[#F7F5F3] text-xs muted"><tr><th class="p-3 text-left">เลขที่ใบเบิก / วันที่</th><th class="p-3 text-left">โครงการ</th><th class="p-3 text-left">ผู้เบิก / ผู้อนุมัติ</th><th class="p-3 text-left">รายการวัสดุ</th><th class="p-3 text-right">จำนวน</th><th class="p-3 text-left">หมายเหตุ</th></tr></thead><tbody id="historyRows"></tbody></table></div></section></main><div id="modal" class="hidden fixed inset-0 bg-black/40 z-20 p-3 items-center justify-center"><form id="issueForm" class="bg-white rounded-2xl p-5 w-full max-w-xl space-y-3 max-h-[92vh] overflow-y-auto"><div class="flex justify-between"><h2 class="font-bold text-lg">สร้างใบเบิกวัสดุ</h2><button type="button" id="closeBtn">✕</button></div><label class="block text-xs">โครงการ<select id="project" class="field mt-1" required></select></label><label class="block text-xs">วัสดุ<select id="material" class="field mt-1" required></select></label><div id="available" class="text-xs muted"></div><label class="block text-xs">จำนวนที่เบิก<input id="qty" type="number" min="0.01" step="any" class="field mt-1" required></label><div class="grid sm:grid-cols-2 gap-3"><label class="block text-xs">ผู้เบิก<input id="requester" class="field mt-1" value="หัวหน้างาน" required></label><label class="block text-xs">ผู้อนุมัติ<input id="approver" class="field mt-1" value="ผู้จัดการโครงการ" required></label></div><label class="block text-xs">หมายเหตุ<input id="note" class="field mt-1"></label><div class="flex justify-end gap-2"><button type="button" id="cancelBtn" class="border rounded-lg px-4 py-2 text-sm">ยกเลิก</button><button class="btn">บันทึกใบเบิกและตัดสต็อก</button></div></form></div><script>

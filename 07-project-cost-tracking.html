@@ -66,7 +66,7 @@
         color: white;
       }
       .nav-link.active {
-        background: #b44b12;
+        background: #CC8047;
         color: white;
         font-weight: 600;
         box-shadow: 0 1px 2px #0002;
@@ -152,7 +152,7 @@
         cursor: pointer;
       }
       .primary {
-        background: #d96b27;
+        background: #CC8047;
         color: white;
       }
       .primary:hover {
@@ -294,7 +294,7 @@
             }
             .ui-dlg-cancel { background: #ffffff; border-color: #D8CEC8; color: #5D4037; }
             .ui-dlg-cancel:hover { background: #FAF7F5; }
-            .ui-dlg-ok { background: #D96B27; color: #ffffff; }
+            .ui-dlg-ok { background: #CC8047; color: #ffffff; }
             .ui-dlg-ok:hover { background: #B44B12; }
             .ui-dlg-ok.danger { background: #B44B12; color: #ffffff; }
             .ui-dlg-ok.danger:hover { background: #8F390B; }
@@ -465,7 +465,7 @@
               <div>
                 <div class="text-base font-semibold leading-normal">DEVON</div>
                 <div class="text-xs text-[#D7CCC8]">
-                  ระบบบริหารโครงการและจัดซื้อ
+                  ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง
                 </div>
               </div>
             </div>
@@ -476,7 +476,7 @@
             WORKSPACE
           </div>
           <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-            <a class="nav-link" href="index.html"
+            <a class="nav-link" href="01-project-hub-fixed.html"
               ><svg
                 fill="none"
                 stroke="currentColor"
@@ -1378,7 +1378,7 @@
                 <td class="text-right num font-semibold">${money(r.amount)}</td>
                 <td>${esc(r.status)}</td>
                 <td class="whitespace-nowrap">
-                  <button type="button" class="text-[#B44B12] font-semibold hover:underline" data-kind="${r.kind}" data-detail="${esc(r.id)}">ดูรายละเอียด</button>${
+                  <button type="button" class="text-[#B44B12] font-semibold text-xs hover:underline" data-kind="${r.kind}" data-detail="${esc(r.id)}">ดูรายละเอียด →</button>${
                     r.kind === "ACT"
                       ? ` · <button type="button" class="text-[#806F67] hover:underline" data-delete="${esc(r.id)}">ลบ</button>`
                       : ""
