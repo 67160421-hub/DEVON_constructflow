@@ -1,135 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#3E2723" />
-  <title>DEVON | ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"IBM Plex Sans Thai"', '"IBM Plex Sans"', 'sans-serif']
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3E2723" />
+    <title>DEVON | ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"IBM Plex Sans Thai"', '"IBM Plex Sans"', "sans-serif"],
+            },
+            colors: {
+              canvas: "#F2EFE9",
+              espresso: {
+                DEFAULT: "#3E2723",
+                light: "#5D4037",
+                muted: "#806F67",
+              },
+              brand: { DEFAULT: "#CC8047", hover: "#B56D38" },
+            },
           },
-          colors: {
-            canvas: '#F2EFE9',
-            espresso: { DEFAULT: '#3E2723', light: '#5D4037', muted: '#806F67' },
-            brand: { DEFAULT: '#CC8047', hover: '#B56D38' }
-          }
-        }
+        },
+      };
+    </script>
+    <style>
+      html {
+        font-family: "IBM Plex Sans Thai", "IBM Plex Sans", sans-serif;
+        background-color: #ebe7e0;
+        color: #3e2723;
+        -webkit-font-smoothing: antialiased;
       }
-    };
-  </script>
-  <style>
-    html {
-      font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', sans-serif;
-      background-color: #EBE7E0;
-      color: #3E2723;
-      -webkit-font-smoothing: antialiased;
-    }
-    body {
-      line-height: 1.7;
-    }
-    ::selection {
-      background: #FEF9C3;
-      color: #3E2723;
-    }
-    .split-card {
-      box-shadow: 0 28px 60px -15px rgba(62, 39, 35, 0.16);
-    }
-    .art-panel {
-      background: linear-gradient(155deg, #3E2723 0%, #56372C 52%, #8C5230 100%);
-      position: relative;
-      overflow: hidden;
-    }
-  </style>
-</head>
-<body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+      body {
+        line-height: 1.7;
+      }
+      ::selection {
+        background: #fef9c3;
+        color: #3e2723;
+      }
+      .split-card {
+        box-shadow: 0 28px 60px -15px rgba(62, 39, 35, 0.16);
+      }
+      .art-panel {
+        background: linear-gradient(
+          155deg,
+          #3e2723 0%,
+          #56372c 52%,
+          #8c5230 100%
+        );
+        position: relative;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+    <!-- Split Card Layout inspired by reference -->
+    <main
+      class="split-card w-full max-w-[960px] bg-white rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[560px]"
+    >
+      <!-- Left Visual Panel (Warm Espresso & Terracotta Theme) -->
+      <div
+        class="art-panel flex flex-col items-center justify-center p-10 text-center min-h-[260px] md:min-h-full"
+      >
+        <!-- Subtle Decorative Architectural / Botanical SVG Background -->
+        <svg
+          class="absolute inset-0 w-full h-full opacity-25 pointer-events-none"
+          viewBox="0 0 480 600"
+          fill="none"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <circle cx="90" cy="110" r="180" fill="#CC8047" fill-opacity="0.35" />
+          <circle
+            cx="410"
+            cy="490"
+            r="220"
+            fill="#D98A4E"
+            fill-opacity="0.28"
+          />
+          <path
+            d="M-40 430 Q 140 310 290 420 T 540 370 L 540 620 L -40 620 Z"
+            fill="#2A1916"
+            fill-opacity="0.55"
+          />
+          <path
+            d="M-20 510 Q 180 410 340 500 T 520 460 L 520 620 L -20 620 Z"
+            fill="#CC8047"
+            fill-opacity="0.32"
+          />
+          <!-- Minimal architectural lines -->
+          <g stroke="#F7DEC8" stroke-opacity="0.35" stroke-width="1.2">
+            <line x1="60" y1="0" x2="60" y2="600" />
+            <line x1="420" y1="0" x2="420" y2="600" />
+            <line x1="0" y1="140" x2="480" y2="140" />
+            <line x1="0" y1="460" x2="480" y2="460" />
+            <polygon points="240,185 305,225 305,295 175,295 175,225" />
+            <line x1="240" y1="185" x2="240" y2="295" />
+          </g>
+          <!-- Warm accent dots -->
+          <circle cx="155" cy="365" r="5" fill="#F2B880" />
+          <circle cx="172" cy="358" r="3.5" fill="#FEF9C3" />
+          <circle cx="315" cy="390" r="6" fill="#CC8047" />
+          <circle cx="332" cy="382" r="3" fill="#F7DEC8" />
+        </svg>
 
-  <!-- Split Card Layout inspired by reference -->
-  <main class="split-card w-full max-w-[960px] bg-white rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[560px]">
-
-    <!-- Left Visual Panel (Warm Espresso & Terracotta Theme) -->
-    <div class="art-panel flex flex-col items-center justify-center p-10 text-center min-h-[260px] md:min-h-full">
-      <!-- Subtle Decorative Architectural / Botanical SVG Background -->
-      <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 480 600" fill="none" preserveAspectRatio="xMidYMid slice">
-        <circle cx="90" cy="110" r="180" fill="#CC8047" fill-opacity="0.35" />
-        <circle cx="410" cy="490" r="220" fill="#D98A4E" fill-opacity="0.28" />
-        <path d="M-40 430 Q 140 310 290 420 T 540 370 L 540 620 L -40 620 Z" fill="#2A1916" fill-opacity="0.55" />
-        <path d="M-20 510 Q 180 410 340 500 T 520 460 L 520 620 L -20 620 Z" fill="#CC8047" fill-opacity="0.32" />
-        <!-- Minimal architectural lines -->
-        <g stroke="#F7DEC8" stroke-opacity="0.35" stroke-width="1.2">
-          <line x1="60" y1="0" x2="60" y2="600" />
-          <line x1="420" y1="0" x2="420" y2="600" />
-          <line x1="0" y1="140" x2="480" y2="140" />
-          <line x1="0" y1="460" x2="480" y2="460" />
-          <polygon points="240,185 305,225 305,295 175,295 175,225" />
-          <line x1="240" y1="185" x2="240" y2="295" />
-        </g>
-        <!-- Warm accent dots -->
-        <circle cx="155" cy="365" r="5" fill="#F2B880" />
-        <circle cx="172" cy="358" r="3.5" fill="#FEF9C3" />
-        <circle cx="315" cy="390" r="6" fill="#CC8047" />
-        <circle cx="332" cy="382" r="3" fill="#F7DEC8" />
-      </svg>
-
-      <!-- Tracked-out Welcome Typography on Left Panel -->
-      <div class="relative z-10">
-        <p class="text-white/90 text-xl sm:text-2xl font-light tracking-[0.38em] uppercase pl-[0.38em]">
-          WELCOME
-        </p>
-        <div class="w-10 h-[1.5px] bg-[#CC8047] mx-auto mt-4"></div>
-      </div>
-    </div>
-
-    <!-- Right Content Panel (Clean White, No Boxes/Frames) -->
-    <div class="flex flex-col justify-between px-8 py-12 sm:px-14 sm:py-14 bg-white">
-      
-      <div class="my-auto">
-        <!-- Large Orange Brand Title (No Box) -->
-        <h1 class="text-5xl sm:text-6xl font-bold tracking-tight text-brand select-none">
-          DEVON
-        </h1>
-
-        <!-- System Name in Brown (No Box) -->
-        <p class="text-lg sm:text-xl font-semibold text-espresso mt-3">
-          ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง
-        </p>
-
-        <!-- Clean Subtle Divider Line -->
-        <div class="w-full h-px bg-[#E7E2DE] my-6"></div>
-
-        <!-- Prototype Disclaimer in Brown (No Box) -->
-        <p class="text-sm text-espresso-light leading-relaxed">
-          หน้าจอนี้จัดทำขึ้นเป็น <span class="font-semibold text-espresso">ตัวต้นแบบ (UI Prototype)</span> 
-          เพื่อให้เห็นภาพรวมแนวคิดและขั้นตอนการทำงานของระบบ ข้อมูลตัวเลขและเอกสารบางส่วนเป็นข้อมูลจำลอง 
-          อาจยังไม่ถูกต้องครบถ้วนหรือเชื่อมต่อกันทั้งหมดเหมือนระบบจริง
-        </p>
-
-        <!-- Action Button -->
-        <div class="mt-9">
-          <a href="01-project-hub-fixed.html"
-             class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-base transition-colors shadow-sm">
-            <span>ถัดไป-></span>
-          </a>
+        <!-- Tracked-out Welcome Typography on Left Panel -->
+        <div class="relative z-10">
+          <p
+            class="text-white/90 text-xl sm:text-2xl font-light tracking-[0.38em] uppercase pl-[0.38em]"
+          >
+            WELCOME
+          </p>
+          <div class="w-10 h-[1.5px] bg-[#CC8047] mx-auto mt-4"></div>
         </div>
       </div>
 
-      <!-- Subtle Bottom Note -->
-      <div class="pt-8 text-center">
-        <p class="text-xs text-espresso-muted">
-          DEVON · Prototype Version
-        </p>
+      <!-- Right Content Panel (Clean White, No Boxes/Frames) -->
+      <div
+        class="flex flex-col justify-between px-8 py-12 sm:px-14 sm:py-14 bg-white"
+      >
+        <div class="my-auto">
+          <!-- Large Orange Brand Title (No Box) -->
+          <h1
+            class="text-5xl sm:text-6xl font-bold tracking-tight text-brand select-none"
+          >
+            DEVON
+          </h1>
+
+          <!-- System Name in Brown (No Box) -->
+          <p
+            class="text-base sm:text-[17px] lg:text-[18px] sm:whitespace-nowrap font-semibold text-espresso mt-3"
+          >
+            ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง
+          </p>
+
+          <!-- Clean Subtle Divider Line -->
+          <div class="w-full h-px bg-[#E7E2DE] my-6"></div>
+
+          <!-- Prototype Disclaimer in Brown (No Box) -->
+          <p class="text-sm text-espresso-light leading-relaxed">
+            หน้าจอนี้จัดทำขึ้นเป็น
+            <span class="font-semibold text-espresso"
+              >ตัวต้นแบบ (UI Prototype)</span
+            >
+            เพื่อให้เห็นภาพรวมแนวคิดและขั้นตอนการทำงานของระบบ
+            ข้อมูลตัวเลขและเอกสารบางส่วนเป็นข้อมูลจำลอง
+            อาจยังไม่ถูกต้องครบถ้วนหรือเชื่อมต่อกันทั้งหมดเหมือนระบบจริง
+          </p>
+
+          <!-- Action Button -->
+          <div class="mt-9">
+            <a
+              href="01-project-hub-fixed.html"
+              class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-brand hover:bg-brand-hover text-white font-semibold text-base transition-colors shadow-sm"
+            >
+              <span>ถัดไป-></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Bottom Note -->
+        <div class="pt-8 text-center">
+          <p class="text-xs text-espresso-muted">DEVON · Prototype Version</p>
+        </div>
       </div>
-
-    </div>
-
-  </main>
-
-</body>
+    </main>
+  </body>
 </html>
