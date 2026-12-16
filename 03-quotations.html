@@ -101,7 +101,7 @@ input,select,textarea{min-width:0}
 </head>
 <body class="min-h-screen bg-canvas text-espresso">
 <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
-  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div>
+  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</div></div></div>
   <span class="text-xs rounded-full bg-ochre-bg text-ochre-text px-2.5 py-1 font-medium">สุทธิก่อน VAT</span>
 </header>
 <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
@@ -428,17 +428,36 @@ document.getElementById('mark-accepted').addEventListener('click',async()=>{
  const ok=await uiConfirm(`ยืนยันว่าลูกค้าอนุมัติและลงนามในใบเสนอราคา ${x.id} (${x.project}) แล้วใช่หรือไม่?`,{title:'ยืนยันการอนุมัติใบเสนอราคา',okText:'ยืนยันอนุมัติ',cancelText:'ยกเลิก'});
  if(!ok)return;
  x.status='ลูกค้ายอมรับ';x.acceptedAt=new Date().toISOString();localStorage.setItem('cf_quotations_v1',JSON.stringify(quotes));
+ const norm=s=>String(s||'').trim();
  if(x.quoteType==='BOQ-VO'&&x.linkedBoqId){
   const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');
   const d=ds.find(z=>z.id===x.linkedBoqId);
-  if(d){d.status='อนุมัติแล้ว';d.voApproved=true;d.approvedAt=x.acceptedAt;d.approvalRequired=false;localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));}
+  if(d){d.status='อนุมัติแล้ว';d.approvalStatus='อนุมัติแล้ว';d.voApproved=true;d.approvedAt=x.acceptedAt;d.approvalRequired=false;localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));}
  }else{
   const ds=JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]');
-  ds.forEach(d=>{if(d.docType!=='VO'&&d.project===x.project){d.quoteId=x.id;d.quoteAccepted=true;d.quoteAcceptedAt=x.acceptedAt;}});
+  let matched=0;
+  ds.forEach(d=>{
+   if(d.docType==='VO')return;
+   const sameCode=x.linkedBoqCode&&norm(d.code)===norm(x.linkedBoqCode);
+   const sameProjCode=x.projectCode&&d.projectCode&&norm(d.projectCode)===norm(x.projectCode);
+   const sameProject=norm(d.project)===norm(x.project);
+   if(sameCode||sameProjCode||sameProject){
+    matched++;
+    d.quoteId=x.id;
+    d.quoteAccepted=true;
+    d.quoteAcceptedAt=x.acceptedAt;
+    if(!d.locked&&d.status!=='ส่งกลับแก้ไข'){
+     d.status='รออนุมัติ';
+     d.approvalStatus='รออนุมัติ';
+     d.approvalRequired=true;
+    }
+   }
+  });
   localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(ds));
  }
+ window.dispatchEvent(new Event('storage'));
  closeDetail();render();
- showToast(x.quoteType==='BOQ-VO'?'ลูกค้าอนุมัติ BOQ-VO แล้ว · รวมงบเพิ่มในโครงการ':'ลูกค้าอนุมัติใบเสนอราคาแล้ว · สามารถล็อก BOQ ได้');
+ showToast(x.quoteType==='BOQ-VO'?'ลูกค้าอนุมัติ BOQ-VO แล้ว · รวมงบเพิ่มในโครงการ':'ลูกค้าอนุมัติใบเสนอราคาแล้ว · ส่ง BOQ ตั้งต้นเข้าศูนย์อนุมัติ (หน้า 08) แล้ว');
 });
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
 const sidebarEl=document.getElementById('sidebar'),backdropEl=document.getElementById('sidebar-backdrop'),menuBtn=document.getElementById('mobile-menu-btn'),closeBtn=document.getElementById('sidebar-close-btn');

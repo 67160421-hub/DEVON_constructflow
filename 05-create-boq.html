@@ -44,7 +44,7 @@ input,select,textarea{min-width:0}
 </head>
 <body class="min-h-screen bg-canvas text-espresso">
 <header class="lg:hidden sticky top-0 z-30 bg-espresso text-white px-4 py-3 flex items-center justify-between border-b border-espresso-light">
-  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div>
+  <div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" aria-label="เปิดเมนูนำทาง" aria-expanded="false" aria-controls="sidebar" class="p-2 rounded-md hover:bg-espresso-light"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</div></div></div>
   <span class="text-xs rounded-full bg-ochre-bg text-ochre-text px-2.5 py-1 font-medium">สุทธิก่อน VAT</span>
 </header>
 <div id="sidebar-backdrop" class="hidden fixed inset-0 z-30 bg-[#3E2723]/40 lg:hidden"></div>
@@ -185,7 +185,43 @@ function load(){try{const s=localStorage.getItem('DEVON-boq-v1');if(s){const d=J
 function save(){try{localStorage.setItem('DEVON-boq-v1',JSON.stringify(data))}catch(e){toast('ไม่สามารถบันทึกในเบราว์เซอร์ได้')}}
 function readDocuments(){try{return JSON.parse(localStorage.getItem('DEVON-boq-documents-v1')||'[]')}catch(e){return []}}
 function writeDocuments(docs){try{localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(docs));return true}catch(e){toast('พื้นที่จัดเก็บในเบราว์เซอร์ไม่เพียงพอ');return false}}
-function loadDocument(){if(activeDocumentId){const doc=readDocuments().find(x=>x.id===activeDocumentId);if(!doc)return;data=JSON.parse(JSON.stringify(doc.data));$('boq-project').value=doc.project||'';$('boq-project-code').value=doc.projectCode||'';$('boq-doc-name').value=doc.name||'';lockedDocument=!!doc.locked||(doc.docType==='VO'&&doc.voApproved===true);if(doc.docType==='VO'){voParentId=doc.parentBoqId||null;$('vo-change-wrap').classList.remove('hidden');$('vo-change-note').value=doc.changeNote||'';$('vo-markup').value=Number(doc.markupPercent??0);const linkedQuote=(()=>{try{return JSON.parse(localStorage.getItem('cf_quotations_v1')||'[]').find(q=>q.linkedBoqId===doc.id)}catch(e){return null}})();$('vo-discount').value=Number(linkedQuote?.discount||0);document.querySelector('h1').textContent='แก้ไข BOQ-VO ฉบับแก้ไข/เพิ่มเติม';}if(lockedDocument){document.body.insertAdjacentHTML('afterbegin','<div class="bg-[#EDF4EC] text-[#315B36] px-4 py-3 text-sm font-semibold text-center">🔒 BOQ ตั้งต้นถูกล็อกแล้ว · เอกสารนี้เป็นฉบับอ่านอย่างเดียว กรุณาสร้าง BOQ-VO หากต้องแก้ไข</div>');document.querySelectorAll('#boq-groups input, #boq-groups button, #add-category,#add-item,#save-boq-document,#reset-demo,#boq-project,#boq-project-code,#boq-doc-name,#vo-change-note,#vo-markup,#vo-discount').forEach(x=>x.disabled=true);$('save-boq-document').textContent='BOQ ถูกล็อกแล้ว';}}else if(voParentId){const parent=readDocuments().find(x=>x.id===voParentId);if(!parent||!parent.locked){alert('สามารถสร้าง BOQ-VO ได้จาก BOQ ตั้งต้นที่ล็อกแล้วเท่านั้น');location.href='05-boq-cost-estimation.html';return}data={categories:JSON.parse(JSON.stringify(parent.data.categories||[])),items:[]};$('boq-project').value=parent.project||'';$('boq-project-code').value=parent.projectCode||'';$('boq-doc-name').value='BOQ-VO แก้ไข/เพิ่มเติมจาก '+(parent.code||parent.id);$('vo-change-wrap').classList.remove('hidden');$('save-boq-document').textContent='บันทึก BOQ-VO และออกใบเสนอราคาส่วนต่าง';document.querySelector('h1').textContent='สร้าง BOQ-VO ฉบับแก้ไข/เพิ่มเติม';document.querySelector('.text-xs.text-espresso-light.mb-1').textContent='CHANGE ORDER / VARIATION ORDER';document.querySelector('#boq-groups').insertAdjacentHTML('beforebegin','<div class="rounded-xl border border-[#E9C5A9] bg-[#FFF7F0] p-4 text-sm text-[#7A3B16]"><strong>เอกสารแยกจากต้นฉบับ:</strong> ระบบจะเก็บรายการเปลี่ยนแปลงใน BOQ-VO ใหม่ โดยไม่แก้ไข BOQ ตั้งต้น และจะออกใบเสนอราคาส่วนต่างให้ลูกค้าอนุมัติก่อนนำงบเพิ่มไปรวม</div>');} }
+function loadDocument(){
+ if(activeDocumentId){
+  const doc=readDocuments().find(x=>x.id===activeDocumentId);if(!doc)return;
+  data=JSON.parse(JSON.stringify(doc.data));
+  $('boq-project').value=doc.project||'';
+  $('boq-project-code').value=doc.projectCode||'';
+  $('boq-doc-name').value=doc.name||'';
+  const isPendingLock=!doc.locked&&doc.docType!=='VO'&&(doc.approvalRequired===true||doc.status==='รออนุมัติ');
+  lockedDocument=!!doc.locked||(doc.docType==='VO'&&doc.voApproved===true)||isPendingLock;
+  if(doc.docType==='VO'){
+   voParentId=doc.parentBoqId||null;$('vo-change-wrap').classList.remove('hidden');$('vo-change-note').value=doc.changeNote||'';$('vo-markup').value=Number(doc.markupPercent??0);
+   const linkedQuote=(()=>{try{return JSON.parse(localStorage.getItem('cf_quotations_v1')||'[]').find(q=>q.linkedBoqId===doc.id)}catch(e){return null}})();
+   $('vo-discount').value=Number(linkedQuote?.discount||0);
+   document.querySelector('h1').textContent='แก้ไข BOQ-VO ฉบับแก้ไข/เพิ่มเติม';
+  }
+  if(isPendingLock){
+   document.body.insertAdjacentHTML('afterbegin','<div class="bg-[#FEF9C3] text-[#713F12] border-b border-[#EAB30880] px-4 py-3 text-sm font-semibold text-center">⏳ เอกสาร BOQ ตั้งต้นอยู่ระหว่าง "รออนุมัติล็อก BOQ" ในศูนย์อนุมัติเอกสาร (หน้า 08) · ระบบจะล็อกให้อัตโนมัติเมื่อได้รับการอนุมัติ</div>');
+   document.querySelectorAll('#boq-groups input, #boq-groups button, #add-category,#add-item,#save-boq-document,#reset-demo,#boq-project,#boq-project-code,#boq-doc-name,#vo-change-note,#vo-markup,#vo-discount').forEach(x=>x.disabled=true);
+   $('save-boq-document').textContent='รออนุมัติล็อก BOQ';
+  }else if(lockedDocument){
+   document.body.insertAdjacentHTML('afterbegin','<div class="bg-[#EDF4EC] text-[#315B36] px-4 py-3 text-sm font-semibold text-center">🔒 BOQ ตั้งต้นถูกล็อกแล้ว · เอกสารนี้เป็นฉบับอ่านอย่างเดียว กรุณาสร้าง BOQ-VO หากต้องแก้ไข</div>');
+   document.querySelectorAll('#boq-groups input, #boq-groups button, #add-category,#add-item,#save-boq-document,#reset-demo,#boq-project,#boq-project-code,#boq-doc-name,#vo-change-note,#vo-markup,#vo-discount').forEach(x=>x.disabled=true);
+   $('save-boq-document').textContent='BOQ ถูกล็อกแล้ว';
+  }else if(doc.status==='ส่งกลับแก้ไข'){
+   document.body.insertAdjacentHTML('afterbegin',`<div class="bg-[#FCE7E7] text-[#9F3434] px-4 py-3 text-sm font-semibold text-center">↶ เอกสารถูกส่งกลับแก้ไข${doc.approvalNote?' ('+esc(doc.approvalNote)+')':''} · แก้ไขและกด "บันทึกเอกสาร BOQ" เพื่อส่งอนุมัติล็อกอีกครั้ง</div>`);
+  }
+ }else if(voParentId){
+  const parent=readDocuments().find(x=>x.id===voParentId);
+  if(!parent||!parent.locked){alert('สามารถสร้าง BOQ-VO ได้จาก BOQ ตั้งต้นที่ล็อกแล้วเท่านั้น');location.href='05-boq-cost-estimation.html';return}
+  data={categories:JSON.parse(JSON.stringify(parent.data.categories||[])),items:[]};
+  $('boq-project').value=parent.project||'';$('boq-project-code').value=parent.projectCode||'';$('boq-doc-name').value='BOQ-VO แก้ไข/เพิ่มเติมจาก '+(parent.code||parent.id);
+  $('vo-change-wrap').classList.remove('hidden');$('save-boq-document').textContent='บันทึก BOQ-VO และออกใบเสนอราคาส่วนต่าง';
+  document.querySelector('h1').textContent='สร้าง BOQ-VO ฉบับแก้ไข/เพิ่มเติม';
+  document.querySelector('.text-xs.text-espresso-light.mb-1').textContent='CHANGE ORDER / VARIATION ORDER';
+  document.querySelector('#boq-groups').insertAdjacentHTML('beforebegin','<div class="rounded-xl border border-[#E9C5A9] bg-[#FFF7F0] p-4 text-sm text-[#7A3B16]"><strong>เอกสารแยกจากต้นฉบับ:</strong> ระบบจะเก็บรายการเปลี่ยนแปลงใน BOQ-VO ใหม่ โดยไม่แก้ไข BOQ ตั้งต้น และจะออกใบเสนอราคาส่วนต่างให้ลูกค้าอนุมัติก่อนนำงบเพิ่มไปรวม</div>');
+ }
+}
 function updateVOQuotePreview(){const wrap=$('vo-change-wrap');if(!wrap||wrap.classList.contains('hidden'))return;const cost=data.items.reduce((sum,x)=>sum+Number(x.qty||0)*(Number(x.material||0)+Number(x.labor||0)),0);const pct=Math.max(0,Number($('vo-markup')?.value)||0),profit=cost*pct/100,sale=cost+profit,discount=Math.max(0,Number($('vo-discount')?.value)||0),net=Math.max(0,sale-discount);$('vo-cost-preview').textContent=money(cost);$('vo-profit-preview').textContent=money(profit);$('vo-sale-preview').textContent=money(sale);$('vo-net-preview').textContent=money(net);$('vo-discount').max=sale.toFixed(2);$('vo-discount').setCustomValidity(discount>sale?'ส่วนลดต้องไม่มากกว่ามูลค่างานก่อนส่วนลด':'')}
 ['vo-markup','vo-discount'].forEach(id=>$(id).addEventListener('input',updateVOQuotePreview));
 function saveDocument(){
@@ -206,7 +242,8 @@ function saveDocument(){
  if(isVO&&quoteDiscount>quoteSubtotal){$('vo-discount').setCustomValidity('ส่วนลดต้องไม่มากกว่ามูลค่างานก่อนส่วนลด');$('vo-discount').reportValidity();$('vo-discount').setCustomValidity('');return}
  const quoteNet=quoteSubtotal-quoteDiscount;
  const parent=isVO?docs.find(x=>x.id===parentId):null;
- const revisions=Array.isArray(old?.revisions)?old.revisions:[];if(old&&!isVO&&!old.locked){revisions.push({version:revisions.length+1,at:old.updatedAt||now,total:Number(old.total)||0,data:JSON.parse(JSON.stringify(old.data||{categories:[],items:[]}))});}const doc={id,code:old?.code||(isVO?'BOQ-VO-'+String(Date.now()).slice(-6):'BOQ-'+String(Date.now()).slice(-6)),docType:isVO?'VO':'BOQ',parentBoqId:isVO?parentId:null,baseBoqCode:parent?.code||null,changeNote:isVO?$('vo-change-note').value.trim():'',status:isVO?'รออนุมัติจากลูกค้า':(old?.status||'ฉบับร่าง'),approvalRequired:isVO?true:false,voApproved:false,locked:isVO?false:(old?.locked||false),name,project,projectCode:$('boq-project-code').value.trim(),updatedAt:now,revisions,total,markupPercent:isVO?markupPercent:0,profitAmount:isVO?profitAmount:0,quoteSubtotal:isVO?quoteSubtotal:total,quoteDiscount:isVO?quoteDiscount:0,categories:data.categories.length,items:data.items.length,data:JSON.parse(JSON.stringify(data))};
+ const revisions=Array.isArray(old?.revisions)?old.revisions:[];if(old&&!isVO&&!old.locked){revisions.push({version:revisions.length+1,at:old.updatedAt||now,total:Number(old.total)||0,data:JSON.parse(JSON.stringify(old.data||{categories:[],items:[]}))});}const resubmitAfterReturn=!isVO&&old?.status==='ส่งกลับแก้ไข'&&old?.quoteAccepted;
+const doc={...old,id,code:old?.code||(isVO?'BOQ-VO-'+String(Date.now()).slice(-6):'BOQ-'+String(Date.now()).slice(-6)),docType:isVO?'VO':'BOQ',parentBoqId:isVO?parentId:null,baseBoqCode:parent?.code||null,changeNote:isVO?$('vo-change-note').value.trim():'',status:isVO?'รออนุมัติจากลูกค้า':(resubmitAfterReturn?'รออนุมัติ':(old?.status||'ฉบับร่าง')),approvalStatus:isVO?'รออนุมัติจากลูกค้า':(resubmitAfterReturn?'รออนุมัติ':(old?.approvalStatus||old?.status||'ฉบับร่าง')),approvalRequired:isVO?true:(resubmitAfterReturn?true:!!old?.approvalRequired),voApproved:false,locked:isVO?false:(old?.locked||false),name,project,projectCode:$('boq-project-code').value.trim(),updatedAt:now,revisions,total,markupPercent:isVO?markupPercent:0,profitAmount:isVO?profitAmount:0,quoteSubtotal:isVO?quoteSubtotal:total,quoteDiscount:isVO?quoteDiscount:0,categories:data.categories.length,items:data.items.length,data:JSON.parse(JSON.stringify(data))};
  const next=old?docs.map(x=>x.id===id?doc:x):[doc,...docs];if(!writeDocuments(next))return;
  if(isVO){let q=existingQuote;if(!q){q={id:'QT-VO-'+String(Date.now()).slice(-6),date:new Date().toLocaleDateString('th-TH'),customer:'ลูกค้าตามโครงการ',project,owner:'ฝ่ายขายและประเมินราคา',subtotal:quoteSubtotal,discount:quoteDiscount,net:quoteNet,status:'รออนุมัติจากลูกค้า',valid:'รอระบุ',scope:'มูลค่าส่วนต่างตาม BOQ-VO '+doc.code,terms:'เอกสารเปลี่ยนแปลง/เพิ่มเติม · ต้องได้รับการอนุมัติจากลูกค้าก่อนดำเนินงาน',quoteType:'BOQ-VO',linkedBoqId:id,baseBoqId:parentId,changeNote:doc.changeNote};qs.unshift(q)}else{q.costTotal=total;q.markupPercent=markupPercent;q.profitAmount=profitAmount;q.subtotal=quoteSubtotal;q.discount=quoteDiscount;q.net=quoteNet;q.scope='มูลค่าส่วนต่างตาม BOQ-VO '+doc.code;q.changeNote=doc.changeNote}
  q.costTotal=total;q.markupPercent=markupPercent;q.profitAmount=profitAmount;q.subtotal=quoteSubtotal;q.discount=quoteDiscount;q.net=quoteNet;

@@ -1183,7 +1183,7 @@
 
       function projectPO(p) {
         return procurement
-          .filter((r) => r.type === "PO" && r.project === p)
+          .filter((r) => r.type === "PO" && r.project === p && !/ส่งกลับ|ปฏิเสธ|ยกเลิก/.test(String(r.status || "")))
           .reduce((s, r) => s + (Number(r.amount) || 0), 0);
       }
 
@@ -1290,7 +1290,7 @@
           });
 
         procurement
-          .filter((r) => r.type === "PO" && ps.includes(r.project))
+          .filter((r) => r.type === "PO" && ps.includes(r.project) && !/ส่งกลับ|ปฏิเสธ|ยกเลิก/.test(String(r.status || "")))
           .forEach((r) =>
             (r.items?.length
               ? r.items

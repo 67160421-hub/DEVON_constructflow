@@ -152,6 +152,50 @@
   </form>
  </div>
 </div>
+<div id="edit-doc-modal" class="hidden fixed inset-0 z-[95] items-center justify-center bg-[#3E2723A8] p-3" role="dialog" aria-modal="true">
+ <div class="bg-white rounded-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
+  <div class="p-5 border-b flex justify-between items-start gap-3">
+   <div>
+    <h3 id="edit-doc-title" class="font-bold text-lg">แก้ไขเอกสารและส่งอนุมัติใหม่</h3>
+    <p id="edit-doc-sub" class="text-xs text-[#806F67] mt-1"></p>
+   </div>
+   <button type="button" id="edit-doc-close" class="px-3 py-2 rounded-lg border">ปิด</button>
+  </div>
+  <form id="edit-doc-form" class="p-5 space-y-3">
+   <div id="edit-doc-reason" class="hidden rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800"></div>
+   <div>
+    <label class="block text-sm font-semibold">รายการจัดซื้อ <span class="text-[#B44B12]">*</span></label>
+    <input id="edit-doc-item" required class="field mt-1">
+   </div>
+   <div id="edit-doc-vendor-wrap">
+    <label class="block text-sm font-semibold">คู่ค้า / ผู้จำหน่าย <span class="text-[#B44B12]">*</span></label>
+    <input id="edit-doc-vendor" class="field mt-1">
+   </div>
+   <div class="grid grid-cols-2 gap-3">
+    <div>
+     <label class="block text-sm font-semibold">จำนวน</label>
+     <input id="edit-doc-qty" type="number" min="0.01" step="any" required class="field mt-1">
+    </div>
+    <div>
+     <label class="block text-sm font-semibold">ราคาต่อหน่วย (บาท)</label>
+     <input id="edit-doc-price" type="number" min="0" step="any" required class="field mt-1">
+    </div>
+   </div>
+   <div class="rounded-xl bg-[#FAF7F5] border border-[#E7E2DE] p-3 flex justify-between text-sm font-semibold">
+    <span>มูลค่ารวมหลังแก้ไข</span>
+    <span id="edit-doc-total" class="tabular-nums text-[#B44B12]">฿0.00</span>
+   </div>
+   <div>
+    <label class="block text-sm font-semibold">หมายเหตุ / คำชี้แจงการแก้ไข</label>
+    <textarea id="edit-doc-note" rows="2" class="field mt-1" placeholder="ระบุรายละเอียดที่แก้ไขเพื่อส่งให้ผู้อนุมัติพิจารณา"></textarea>
+   </div>
+   <div class="flex justify-end gap-2 pt-2">
+    <button type="button" id="edit-doc-cancel" class="btn btn-outline">ยกเลิก</button>
+    <button type="submit" class="btn btn-orange">บันทึกและส่งอนุมัติใหม่</button>
+   </div>
+  </form>
+ </div>
+</div>
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-[#3E2723] text-white text-sm px-4 py-2.5 rounded-lg shadow-lg opacity-0 pointer-events-none transition-opacity"></div>
 <script>
 const $=id=>document.getElementById(id), money=n=>'฿'+Number(n||0).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}), fmt=n=>Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2});
@@ -165,7 +209,7 @@ const seed=[
 {id:'PO-2026-006',type:'PO',project:'บ้านพักอาศัย คุณกิตติ',item:'กระเบื้องพื้นและกาวซีเมนต์',vendor:'บริษัท โฮมวัสดุ จำกัด',amount:390000,date:'02 ธ.ค. 2569',status:'ส่งมอบครบแล้ว'},
 {id:'PO-2026-005',type:'PO',project:'อาคารสำนักงาน A',item:'ปูนซีเมนต์และทรายหยาบ',vendor:'หจก. วัสดุก่อสร้างรุ่งเรือง',amount:1000000,date:'28 พ.ย. 2569',status:'ส่งมอบครบแล้ว'}
 ];
-let records=JSON.parse(localStorage.getItem('cf_procurement_records')||'null')||seed;records=records.map(r=>r.type==='PO'&&!Array.isArray(r.items)?{...r,items:[{name:r.item,qty:1,unit:'ล็อต',unitPrice:Number(r.amount)||0,amount:Number(r.amount)||0,receivedQty:0}]}:r);
+let records=JSON.parse(localStorage.getItem('cf_procurement_records')||'null')||seed;records=records.map(r=>r.type==='PO'&&!Array.isArray(r.items)?{...r,items:[{name:r.item,qty:1,unit:'ล็อต',unitPrice:Number(r.amount)||0,amount:Number(r.amount)||0,receivedQty:/ส่งมอบครบ/.test(String(r.status||''))?1:0}]}:r);
 const budgets=[
 {project:'อาคารสำนักงาน A',budget:4200000,committed:1720000,pending:485000},
 {project:'บ้านพักอาศัย คุณกิตติ',budget:1800000,committed:390000,pending:96500},
@@ -194,7 +238,7 @@ function renderTracking(){
  listEl.innerHTML=items.slice(0,5).map(it=>`<div class="py-3 flex gap-3"><span class="w-8 h-8 rounded-lg ${it.bg} grid place-items-center flex-none font-bold">${it.icon}</span><div class="min-w-0 flex-1"><div class="text-sm font-medium truncate">${it.title}</div><div class="text-xs text-[#8B7B74] truncate">${it.sub}</div></div><span class="text-xs text-[#8B7B74] whitespace-nowrap">${it.date}</span></div>`).join('')||'<div class="py-6 text-center text-xs text-[#8B7B74]">ไม่มีรายการค้างดำเนินการ</div>';
 }
 function render(){
- try{const stored=JSON.parse(localStorage.getItem('cf_procurement_records')||'null');if(Array.isArray(stored))records=stored.map(r=>r.type==='PO'&&!Array.isArray(r.items)?{...r,items:[{name:r.item,qty:1,unit:'ล็อต',unitPrice:Number(r.amount)||0,amount:Number(r.amount)||0,receivedQty:0}]}:r)}catch(e){}
+ try{const stored=JSON.parse(localStorage.getItem('cf_procurement_records')||'null');if(Array.isArray(stored))records=stored.map(r=>r.type==='PO'&&!Array.isArray(r.items)?{...r,items:[{name:r.item,qty:1,unit:'ล็อต',unitPrice:Number(r.amount)||0,amount:Number(r.amount)||0,receivedQty:/ส่งมอบครบ/.test(String(r.status||''))?1:0}]}:r)}catch(e){}
  const totalBudget=budgets.reduce((a,b)=>a+b.budget,0),committed=records.filter(r=>r.type==='PO'&&!isPoCancelled(r)).reduce((a,r)=>a+r.amount,0);
  const pendingPR=records.filter(r=>r.type==='PR'&&r.status==='รออนุมัติ').length,pendingPO=records.filter(r=>r.type==='PO'&&r.status==='รออนุมัติ').length;
  $('kpi-budget').textContent=money(totalBudget);$('kpi-committed').textContent=money(committed);$('kpi-remaining').textContent=money(totalBudget-committed);
@@ -210,55 +254,88 @@ let activeTab='all';
 function drawRecords(){const q=$('search').value.toLowerCase();const list=records.filter(r=>(activeTab==='all'||r.type.toLowerCase()===activeTab)&&[r.id,r.project,r.item,r.vendor].join(' ').toLowerCase().includes(q));$('records').innerHTML=list.map(r=>{
  let actions='';
  if(r.type==='PR'&&r.status==='อนุมัติแล้ว')actions=`<button data-po="${r.id}" class="text-[#B44B12] text-xs font-semibold whitespace-nowrap">ออก PO</button>`;
- else if(r.type==='PR'&&r.status==='รออนุมัติ')actions=`<button data-approve="${r.id}" class="text-[#426044] text-xs font-semibold whitespace-nowrap">อนุมัติ</button>`;
- else if(r.type==='PO'&&r.status==='รออนุมัติ')actions=`<button data-approve="${r.id}" class="text-[#426044] text-xs font-semibold whitespace-nowrap">อนุมัติ PO</button><button data-return="${r.id}" class="text-[#9F3434] text-xs font-semibold whitespace-nowrap">ส่งกลับ</button>`;
- else if(r.type==='PO'&&r.status==='ส่งกลับแก้ไข')actions=`<button data-resubmit="${r.id}" class="text-[#B44B12] text-xs font-semibold whitespace-nowrap">ส่งอนุมัติใหม่</button>`;
+ else if(r.type==='PR'&&r.status==='รออนุมัติ')actions=`<a href="08-document-approval-center.html?doc=${encodeURIComponent(r.id)}" class="text-[#713F12] text-xs font-semibold hover:underline whitespace-nowrap">อนุมัติที่หน้า 08 →</a>`;
+ else if(r.type==='PO'&&r.status==='รออนุมัติ')actions=`<a href="08-document-approval-center.html?doc=${encodeURIComponent(r.id)}" class="text-[#713F12] text-xs font-semibold hover:underline whitespace-nowrap">อนุมัติที่หน้า 08 →</a>`;
+ else if(r.status==='ส่งกลับแก้ไข'||r.status==='ปฏิเสธ')actions=`<button data-edit-resubmit="${r.id}" class="text-[#B44B12] text-xs font-semibold whitespace-nowrap">แก้ไขแล้วส่งใหม่</button>`;
  return `<tr><td class="font-semibold text-[#5D4037]">${r.id}</td><td><span class="px-2 py-1 rounded-md text-xs font-semibold ${r.type==='PR'?'bg-[#FEF9C3] text-[#713F12]':'bg-[#FFF1E8] text-[#B44B12]'}">${r.type==='PR'?'ใบขอซื้อ':'ใบสั่งซื้อ'}</span></td><td>${r.project}</td><td>${r.items?.length>1?`${r.items[0].name} และอีก ${r.items.length-1} รายการ`:r.item}</td><td>${r.vendor}</td><td class="text-right tabular-nums font-medium">${fmt(r.amount)}</td><td class="whitespace-nowrap">${r.date}</td><td><span class="status ${statusClass(r.status)}">${r.status}</span></td><td><div class="flex items-center gap-2">${actions}<button data-view="${r.id}" class="text-[#B44B12] font-semibold text-xs hover:underline whitespace-nowrap">ดูรายละเอียด →</button></div></td></tr>`;
 }).join('');$('empty').classList.toggle('hidden',list.length>0)}
 $('project-filter').addEventListener('change',render);$('search').addEventListener('input',drawRecords);
 document.querySelectorAll('.tab-btn').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;document.querySelectorAll('.tab-btn').forEach(x=>x.className='tab-btn px-3 py-1.5 text-sm rounded-md '+(x===b?'bg-white shadow-sm font-medium':'text-[#806F67]'));drawRecords()}));
 
-$('records').addEventListener('click',async e=>{
- const a=e.target.closest('[data-approve]');
- if(a){
-  const r=records.find(x=>x.id===a.dataset.approve);
-  if(r){
-   if(r.type==='PO'){
-    const ok=await uiConfirm(`ยืนยันอนุมัติใบสั่งซื้อ ${r.id} (${r.vendor} · ${money(r.amount)}) หรือไม่?\nเมื่ออนุมัติแล้วจึงจะดำเนินการส่งมอบและตรวจรับวัสดุได้`,{title:'อนุมัติใบสั่งซื้อ (PO)',okText:'ยืนยันอนุมัติ PO',cancelText:'ยกเลิก'});
-    if(!ok)return;
-   }
-   r.status='อนุมัติแล้ว';r.approvalStatus='อนุมัติแล้ว';r.approvedAt=new Date().toISOString();
-   logApprovalHistory(r,'approve','อนุมัติจากหน้าจัดซื้อและควบคุมงบ');
-   save();render();toast('อนุมัติ '+r.id+' แล้ว');
-  }
+$('records').addEventListener('click', e => {
+ const editBtn = e.target.closest('[data-edit-resubmit]');
+ if (editBtn) {
+  const r = records.find(x => x.id === editBtn.dataset.editResubmit);
+  if (r) openEditDocModal(r);
   return;
  }
- const ret=e.target.closest('[data-return]');
- if(ret){
-  const r=records.find(x=>x.id===ret.dataset.return);
-  if(r){
-   const ok=await uiConfirm(`ต้องการส่งใบสั่งซื้อ ${r.id} กลับแก้ไขหรือไม่?`,{title:'ส่งกลับแก้ไข PO',okText:'ส่งกลับแก้ไข',cancelText:'ยกเลิก',danger:true});
-   if(!ok)return;
-   r.status='ส่งกลับแก้ไข';r.approvalStatus='ส่งกลับแก้ไข';r.approvedAt=new Date().toISOString();
-   logApprovalHistory(r,'return','ส่งกลับแก้ไขจากหน้าจัดซื้อและควบคุมงบ');
-   save();render();toast('ส่ง '+r.id+' กลับแก้ไขแล้ว');
-  }
-  return;
+ const p = e.target.closest('[data-po]');
+ if (p) { openPoModal(p.dataset.po); return; }
+ const v = e.target.closest('[data-view]');
+ if (v) {
+  const r = records.find(x => x.id === v.dataset.view);
+  if (r) uiAlert('', { title: 'เอกสาร ' + r.id, okText: 'ปิด', html: docDetailHtml(r) });
  }
- const res=e.target.closest('[data-resubmit]');
- if(res){
-  const r=records.find(x=>x.id===res.dataset.resubmit);
-  if(r){
-   r.status='รออนุมัติ';r.approvalStatus='รออนุมัติ';
-   save();render();toast('ส่ง '+r.id+' ขออนุมัติใหม่แล้ว');
-  }
-  return;
- }
- const p=e.target.closest('[data-po]');if(p){openPoModal(p.dataset.po);return}
- const v=e.target.closest('[data-view]');if(v){const r=records.find(x=>x.id===v.dataset.view);if(r)uiAlert('',{title:'เอกสาร '+r.id,okText:'ปิด',html:docDetailHtml(r)})}
 });
 $('export-btn').addEventListener('click',()=>{const rows=[['เลขที่เอกสาร','ประเภท','โครงการ','รายการ','คู่ค้า','มูลค่า (บาท)','วันที่','สถานะ'],...records.map(r=>[r.id,r.type,r.project,r.item,r.vendor,r.amount,r.date,r.status])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='DEVON-procurement.csv';a.click();URL.revokeObjectURL(url);toast('ส่งออกรายงานแล้ว')});
 const sidebar=$('sidebar'),backdrop=$('sidebar-backdrop'),menuBtn=$('mobile-menu-btn'),closeBtn=$('sidebar-close-btn');function closeMenu(){sidebar.classList.remove('open');backdrop.classList.remove('show');menuBtn.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open')}function openMenu(){sidebar.classList.add('open');backdrop.classList.add('show');menuBtn.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');closeBtn?.focus()}menuBtn.addEventListener('click',()=>sidebar.classList.contains('open')?closeMenu():openMenu());closeBtn.addEventListener('click',closeMenu);backdrop.addEventListener('click',closeMenu);sidebar.querySelectorAll('a.nav-link').forEach(a=>a.addEventListener('click',closeMenu));window.addEventListener('resize',()=>{if(window.innerWidth>=1024)closeMenu()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});render();
+let editingDoc=null;
+function updateEditDocTotal(){
+ const q=Number($('edit-doc-qty').value||0),p=Number($('edit-doc-price').value||0);
+ $('edit-doc-total').textContent=money(q*p);
+}
+function openEditDocModal(r){
+ editingDoc=r;
+ const first=Array.isArray(r.items)&&r.items.length?r.items[0]:null;
+ const qty=first?Number(first.qty||1):1;
+ const price=first?Number(first.unitPrice||r.amount||0):Number(r.amount||0);
+ $('edit-doc-title').textContent=`แก้ไข${r.type==='PO'?'ใบสั่งซื้อ':'ใบขอซื้อ'} ${r.id}`;
+ $('edit-doc-sub').textContent=`โครงการ: ${r.project} · สถานะเดิม: ${r.status}`;
+ const reasonBox=$('edit-doc-reason');
+ if(r.approvalNote){reasonBox.textContent='เหตุผลที่ส่งกลับ: '+r.approvalNote;reasonBox.classList.remove('hidden')}
+ else{reasonBox.classList.add('hidden')}
+ $('edit-doc-item').value=first?first.name:(r.item||'');
+ $('edit-doc-vendor-wrap').classList.toggle('hidden',r.type!=='PO');
+ $('edit-doc-vendor').required=(r.type==='PO');
+ $('edit-doc-vendor').value=r.vendor&&r.vendor!=='—'?r.vendor:'';
+ $('edit-doc-qty').value=qty;
+ $('edit-doc-price').value=price;
+ $('edit-doc-note').value=r.note||'';
+ updateEditDocTotal();
+ $('edit-doc-modal').classList.remove('hidden');
+ $('edit-doc-modal').classList.add('flex');
+}
+function closeEditDocModal(){
+ $('edit-doc-modal').classList.add('hidden');
+ $('edit-doc-modal').classList.remove('flex');
+ editingDoc=null;
+}
+$('edit-doc-qty').addEventListener('input',updateEditDocTotal);
+$('edit-doc-price').addEventListener('input',updateEditDocTotal);
+$('edit-doc-close').addEventListener('click',closeEditDocModal);
+$('edit-doc-cancel').addEventListener('click',closeEditDocModal);
+$('edit-doc-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!editingDoc)return;
+ const item=$('edit-doc-item').value.trim();
+ const qty=Number($('edit-doc-qty').value||0);
+ const price=Number($('edit-doc-price').value||0);
+ const total=qty*price;
+ if(!item||qty<=0)return;
+ editingDoc.item=item;
+ editingDoc.amount=total;
+ if(editingDoc.type==='PO')editingDoc.vendor=$('edit-doc-vendor').value.trim()||'—';
+ if(Array.isArray(editingDoc.items)&&editingDoc.items.length){
+  editingDoc.items[0]={...editingDoc.items[0],name:item,qty,unitPrice:price,amount:total};
+  editingDoc.amount=editingDoc.items.reduce((s,x)=>s+Number(x.amount||0),0);
+ }
+ editingDoc.note=$('edit-doc-note').value.trim();
+ editingDoc.status='รออนุมัติ';
+ editingDoc.approvalStatus='รออนุมัติ';
+ logApprovalHistory(editingDoc,'resubmit',editingDoc.note||'แก้ไขข้อมูลและส่งขออนุมัติใหม่');
+ save();render();closeEditDocModal();
+ toast(`บันทึกการแก้ไข ${editingDoc.id} และส่งกลับไปรออนุมัติที่หน้า 08 แล้ว`);
+});
 </script>
 <script>
 /* ===== ออก PO: modal แทนป๊อปอัปเดิม ===== */

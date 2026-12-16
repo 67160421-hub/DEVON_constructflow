@@ -19,7 +19,7 @@
 @media(min-width:1024px){.sidebar{transform:none!important}.backdrop{display:none!important}}
 </style></head>
 <body class="min-h-screen bg-[#FAFAF9]">
-<header class="lg:hidden sticky top-0 z-30 bg-[#3E2723] text-white px-4 py-3 flex items-center justify-between border-b border-[#5D4037]"><div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" class="p-2 rounded-md hover:bg-[#5D4037]" aria-label="เปิดเมนู" aria-expanded="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบบริหารโครงการและจัดซื้อ</div></div></div><span class="text-xs rounded-full bg-[#FEF9C3] text-[#713F12] px-2.5 py-1">ศูนย์อนุมัติ</span></header>
+<header class="lg:hidden sticky top-0 z-30 bg-[#3E2723] text-white px-4 py-3 flex items-center justify-between border-b border-[#5D4037]"><div class="flex items-center gap-3"><button id="mobile-menu-btn" type="button" class="p-2 rounded-md hover:bg-[#5D4037]" aria-label="เปิดเมนู" aria-expanded="false"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg></button><div><div class="font-semibold text-sm">DEVON</div><div class="text-xs text-[#D7CCC8]">ระบบการขายและการตลาดของผู้รับเหมาก่อสร้าง</div></div></div><span class="text-xs rounded-full bg-[#FEF9C3] text-[#713F12] px-2.5 py-1">ศูนย์อนุมัติ</span></header>
 <div id="sidebar-backdrop" class="backdrop"></div>
 <div class="app-shell"><aside class="sidebar" id="sidebar" aria-label="เมนูหลัก">
   <div>
@@ -255,7 +255,8 @@ function openDetail(type,id){
   if(d.docType==='BOQ'||d.docType==='BOQ-VO')lines=d.source?.data?.items||[];
   const lineHtml=lines.length?`<div class="table-wrap mt-5"><table class="!min-w-[580px]"><thead><tr><th>รายการ</th><th class="text-right">จำนวน</th><th>หน่วย</th><th class="text-right">ราคาต่อหน่วย</th><th class="text-right">รวม</th></tr></thead><tbody>${lines.map(i=>{const unitRate=i.unitPrice??((Number(i.material)||0)+(Number(i.labor)||0));const lineSum=i.amount??(Number(i.qty||0)*Number(unitRate||0));return `<tr><td>${esc(i.name)}</td><td class="text-right tabular-nums">${Number(i.qty||0).toLocaleString('th-TH')}</td><td>${esc(i.unit||'—')}</td><td class="text-right tabular-nums">${money(unitRate)}</td><td class="text-right tabular-nums font-semibold">${money(lineSum)}</td></tr>`}).join('')}</tbody></table></div>`:'<div class="mt-5 rounded-lg bg-[#FAF7F5] p-4 text-sm text-[#806F67]">ไม่มีรายละเอียดรายการย่อยในเอกสารนี้</div>';
   $('detail-content').innerHTML=`<div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div class="rounded-lg bg-[#FAF7F5] p-3"><div class="text-xs text-[#8B7B74]">โครงการ</div><div class="font-semibold mt-1">${esc(d.docProject)}</div></div><div class="rounded-lg bg-[#FAF7F5] p-3"><div class="text-xs text-[#8B7B74]">${d.docType==='MR'?'ผู้ขอเบิกวัสดุ':'ผู้ขาย / ผู้จัดทำ'}</div><div class="font-semibold mt-1">${esc(d.docOwner)}</div></div><div class="rounded-lg bg-[#FAF7F5] p-3"><div class="text-xs text-[#8B7B74]">วันที่ส่งเอกสาร</div><div class="font-semibold mt-1">${esc(d.docDate)}</div></div><div class="rounded-lg bg-[#FAF7F5] p-3"><div class="text-xs text-[#8B7B74]">${d.docType==='MR'?'จำนวนขอเบิก / มูลค่า':'มูลค่ารวมสุทธิก่อน VAT'}</div><div class="font-semibold mt-1 tabular-nums">${d.docType==='MR'?`${esc(d.docQtyText)} (${money(d.docAmount)})`:money(d.docAmount)}</div></div></div>${stockBox}${d.sourcePR?`<div class="mt-4 text-sm"><span class="text-[#806F67]">อ้างอิงใบขอซื้อ (PR):</span> <strong>${esc(d.sourcePR)}</strong></div>`:''}${d.note?`<div class="mt-2 text-sm"><span class="text-[#806F67]">หมายเหตุ:</span> ${esc(d.note)}</div>`:''}${lineHtml}<div class="mt-4 flex items-center justify-between gap-3"><span class="text-sm text-[#806F67]">สถานะปัจจุบัน</span><span class="status ${statusClass(d.docStatus)}">${statusLabel(d.docStatus)}</span></div>`;
-  $('detail-actions').innerHTML=d.docStatus==='pending'?`<button type="button" class="btn btn-outline close-modal">ปิด</button><button type="button" class="btn btn-danger" data-decision="return">ส่งกลับแก้ไข</button><button type="button" class="btn btn-orange" data-decision="approve">${d.docType==='MR'?'อนุมัติและตัดสต็อก':'อนุมัติเอกสาร'}</button>`:`<button type="button" class="btn btn-outline close-modal">ปิด</button>`;
+  const approveLabel=d.docType==='MR'?'อนุมัติและตัดสต็อก':d.docType==='BOQ'?'อนุมัติและล็อก BOQ':'อนุมัติเอกสาร';
+  $('detail-actions').innerHTML=d.docStatus==='pending'?`<button type="button" class="btn btn-outline close-modal">ปิด</button><button type="button" class="btn btn-danger" data-decision="return">ส่งกลับแก้ไข</button><button type="button" class="btn btn-orange" data-decision="approve">${approveLabel}</button>`:`<button type="button" class="btn btn-outline close-modal">ปิด</button>`;
   $('detail-modal').classList.add('show');
   document.body.style.overflow='hidden';
 }
@@ -266,11 +267,11 @@ function openDecision(action){
   $('decision-id').value=currentDetail.docId;
   $('decision-type').value=currentDetail.docType;
   $('decision-action').value=action;
-  $('decision-title').textContent=action==='approve'?(currentDetail.docType==='MR'?'ยืนยันอนุมัติและตัดสต็อก':'ยืนยันอนุมัติเอกสาร'):'ส่งเอกสารกลับแก้ไข';
+  $('decision-title').textContent=action==='approve'?(currentDetail.docType==='MR'?'ยืนยันอนุมัติและตัดสต็อก':currentDetail.docType==='BOQ'?'ยืนยันอนุมัติและล็อก BOQ ตั้งต้น':'ยืนยันอนุมัติเอกสาร'):'ส่งเอกสารกลับแก้ไข';
   $('decision-description').textContent=`${currentDetail.docId} (${currentDetail.docType}) · ${currentDetail.docProject}`;
   $('decision-note').value='';
   $('decision-note').required=action==='return';
-  $('decision-hint').textContent=action==='return'?'กรุณาระบุเหตุผลหรือรายการที่ต้องแก้ไข':(currentDetail.docType==='MR'?'เมื่อยืนยัน ระบบจะตัดยอดวัสดุออกจากสต็อกของโครงการทันที':'สามารถเพิ่มหมายเหตุประกอบการอนุมัติได้');
+  $('decision-hint').textContent=action==='return'?'กรุณาระบุเหตุผลหรือรายการที่ต้องแก้ไข':(currentDetail.docType==='MR'?'เมื่อยืนยัน ระบบจะตัดยอดวัสดุออกจากสต็อกของโครงการทันที':currentDetail.docType==='BOQ'?'เมื่อยืนยัน ระบบจะล็อกเอกสาร BOQ ตั้งต้นของโครงการนี้ในหน้า 05 อัตโนมัติ':'สามารถเพิ่มหมายเหตุประกอบการอนุมัติได้');
   $('decision-submit').textContent=action==='approve'?'ยืนยันอนุมัติ':'ยืนยันส่งกลับ';
   $('decision-submit').className='btn '+(action==='approve'?'btn-orange':'btn-danger');
   $('decision-modal').classList.add('show');
@@ -293,8 +294,9 @@ $('decision-form').addEventListener('submit',e=>{
     records=Array.isArray(stored)?stored:JSON.parse(JSON.stringify(sampleRecords));
     const record=records.find(r=>r.id===id&&normalProcType(r)===type);
     if(record){
-      record.status=isApprove?'อนุมัติแล้ว':'ส่งกลับแก้ไข';
-      record.approvalStatus=record.status;
+      // PR อนุมัติแล้วรอออก PO / PO อนุมัติแล้วเข้าสู่ขั้นรอส่งมอบและตรวจรับ
+      record.approvalStatus=isApprove?'อนุมัติแล้ว':'ส่งกลับแก้ไข';
+      record.status=isApprove?(type==='PO'?'รอส่งมอบ':'อนุมัติแล้ว'):'ส่งกลับแก้ไข';
       record.approvalNote=note;
       record.approvedAt=new Date().toISOString();
       saveRecords();
@@ -329,6 +331,7 @@ $('decision-form').addEventListener('submit',e=>{
         doc.voApproved=isApprove;
       }else if(isApprove){
         doc.locked=true;
+        doc.lockedAt=doc.approvedAt;
       }
       localStorage.setItem('DEVON-boq-documents-v1',JSON.stringify(docs));
     }
@@ -338,7 +341,7 @@ $('decision-form').addEventListener('submit',e=>{
   closeDecision();
   closeDetail();
   render();
-  toast(isApprove?(type==='MR'?'อนุมัติใบเบิก '+id+' และตัดสต็อกแล้ว':'อนุมัติเอกสาร '+id+' แล้ว'):'ส่งเอกสาร '+id+' กลับแก้ไขแล้ว');
+  toast(isApprove?(type==='MR'?'อนุมัติใบเบิก '+id+' และตัดสต็อกแล้ว':type==='BOQ'?'อนุมัติและล็อกเอกสาร BOQ '+id+' อัตโนมัติแล้ว':'อนุมัติเอกสาร '+id+' แล้ว'):'ส่งเอกสาร '+id+' กลับแก้ไขแล้ว');
 });
 
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{activeTab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));render()}));

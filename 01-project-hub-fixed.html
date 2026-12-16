@@ -305,7 +305,7 @@
       }, 0);
 
       const poSum = procRecords
-        .filter(r => r.type === 'PO' && r.project === p.name)
+        .filter(r => r.type === 'PO' && r.project === p.name && !/ส่งกลับ|ปฏิเสธ|ยกเลิก/.test(String(r.status || '')))
         .reduce((s, r) => s + (Number(r.amount) || 0), 0);
 
       const actSum = actualCosts
