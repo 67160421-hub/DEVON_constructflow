@@ -342,6 +342,14 @@
         urgent: r.type === 'PO'
       }));
 
+    const pendingMr = read('cf_material_issues_v1', [])
+      .filter(m => /รออนุมัติ|pending|รอตรวจสอบ|รอพิจารณา/i.test(String(m.status || '')))
+      .map(m => ({
+        title: `อนุมัติใบเบิกวัสดุ ${m.id}`,
+        sub: `${m.project || 'ไม่ระบุโครงการ'} · ${m.material || 'รอพิจารณา'}`,
+        urgent: false
+      }));
+
     const pendingBoq = boqDocs
       .filter(d => /รออนุมัติ|pending|รอตรวจสอบ|รอพิจารณา/i.test(String(d.status || d.approvalStatus || '')) || d.approvalRequired === true)
       .map(d => ({
@@ -350,7 +358,7 @@
         urgent: d.docType === 'VO'
       }));
 
-    return [...pendingProc, ...pendingBoq];
+    return [...pendingProc, ...pendingMr, ...pendingBoq];
   }
 
   function badge(status){

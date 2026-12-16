@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#CC8047',hover:'#C05A1C',ink:'#B44B12',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
+tailwind.config={theme:{extend:{fontFamily:{sans:['"IBM Plex Sans Thai"','"IBM Plex Sans"','sans-serif']},colors:{canvas:'#FAFAF9',surface:'#FFFFFF',espresso:{DEFAULT:'#3E2723',light:'#5D4037',soft:'#EFEBE9'},terracotta:{DEFAULT:'#CC8047',hover:'#C05A1C',ink:'#CC8047',inkHover:'#9A3D0B',soft:'#FFF1E8'},ochre:{DEFAULT:'#EAB308',bg:'#FEF9C3',text:'#713F12'}}}}};
 </script>
 <style>
 :root{--bg-canvas:#FAFAF9;--ink-primary:#3E2723;--ink-secondary:#5D4037;--accent-orange:#CC8047;--border-warm:#E7E2DE}
 html{font-family:'IBM Plex Sans Thai','IBM Plex Sans',sans-serif;background:var(--bg-canvas);color:var(--ink-primary);-webkit-font-smoothing:antialiased}
-body{line-height:1.65;overflow-x:hidden}
+body{line-height:1.65;overflow-x:hidden;background:#F7F5F3;color:#3E2723}
 .app-shell{display:flex;min-height:100vh;width:100%}
 #sidebar{position:sticky;top:0;height:100vh;height:100dvh;flex:0 0 18rem;overflow-y:auto;overscroll-behavior:contain}
 .app-content{flex:1 1 0%;min-width:0}
@@ -29,20 +29,18 @@ body{line-height:1.65;overflow-x:hidden}
 .nav-link{display:flex;align-items:center;gap:.75rem;padding:.62rem .8rem;border-radius:.6rem;color:#EDE7E4;font-size:.875rem;transition:background .15s,color .15s}
 .nav-link:hover{background:#5D4037;color:white}.nav-link.active{background:#B44B12;color:white;font-weight:600;box-shadow:0 1px 2px #0002}
 .nav-link svg{width:19px;height:19px;flex:none;color:#D7CCC8}.nav-link.active svg{color:white}
-.card{background:#fff;border:1px solid #E7E2DE;border-radius:12px;box-shadow:0 1px 2px rgba(62,39,35,.04)}
+.card{background:white;border:1px solid #E7E2DE;border-radius:14px}
+.field{width:100%;border:1px solid #D6CFCB;border-radius:8px;padding:9px 11px;font-size:13px;background:#fff}
+.btn{background:#3E2723;color:white;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer}
+.btn:hover{background:#5D4037}
+.muted{color:#806F67}
 .status{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.status-draft{background:#EFEBE9;color:#5D4037;border:1px solid #5D403730}
 .status-review{background:#FEF9C3;color:#713F12;border:1px solid #EAB30880}
-.status-sent{background:#FFF1E8;color:#B44B12;border:1px solid #D96B2740}
-.status-accepted{background:#F1F5F0;color:#426044;border:1px solid #9BB59B}
+.status-accepted{background:#EDF4EC;color:#426044;border:1px solid #9BB59B}
 .status-revise{background:#FCE7E7;color:#9F3434;border:1px solid #E6A5A5}
-.status-expired{background:#F5F2F0;color:#8B7B74;border:1px solid #D6CFCB}
-.modal-backdrop{background:rgba(62,39,35,.48)}
 input,select,textarea{min-width:0}
 </style>
-
-<style>body{font-family:'IBM Plex Sans Thai',sans-serif;background:#F7F5F3;color:#3E2723}.card{background:white;border:1px solid #E7E2DE;border-radius:14px}.field{width:100%;border:1px solid #D6CFCB;border-radius:8px;padding:9px 11px;font-size:13px}.btn{background:#3E2723;color:white;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600}.muted{color:#806F67}</style>
 <script>
 /* ui-dialog: หน้าต่างยืนยัน/แจ้งเตือนในหน้าเว็บ ใช้แทนป๊อปอัปของเบราว์เซอร์ */
 (function(){
@@ -57,13 +55,10 @@ input,select,textarea{min-width:0}
    '.uidlg-t{margin:0;padding:18px 20px 0;font-size:1.0625rem;font-weight:600;color:#3E2723;overflow-wrap:break-word}',
    '.uidlg-body{padding:8px 20px 0}',
    '.uidlg-m{margin:0;font-size:.9375rem;color:#5D4037;white-space:pre-line;overflow-wrap:anywhere}',
-   '.uidlg-dl{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.45rem .9rem;margin:.25rem 0 0;font-size:.9375rem}',
-   '.uidlg-dl dt{color:#5D4037}.uidlg-dl dd{margin:0;font-weight:500;overflow-wrap:anywhere}',
    '.uidlg-bar{display:flex;justify-content:flex-end;gap:8px;padding:18px 20px 20px}',
    '.uidlg-b{min-height:44px;padding:0 18px;border:1px solid #D6CFCB;border-radius:10px;background:#FFFFFF;color:#3E2723;font:inherit;font-size:.9375rem;font-weight:600;cursor:pointer}',
    '.uidlg-b:hover{background:#FAFAF9}',
    '.uidlg-ok{background:#B44B12;border-color:#B44B12;color:#FFFFFF}.uidlg-ok:hover{background:#9A3D0B}',
-   '.uidlg-danger{background:#9F3434;border-color:#9F3434}.uidlg-danger:hover{background:#7F2828}',
    '.uidlg-b:focus-visible{outline:2px solid #CC8047;outline-offset:2px}'
   ].join('');
   document.head.appendChild(s);
@@ -80,7 +75,7 @@ input,select,textarea{min-width:0}
    if(o.html){var w=document.createElement('div');w.innerHTML=o.html;body.appendChild(w)}
    d.appendChild(body);
    var bar=document.createElement('div');bar.className='uidlg-bar';
-   var cancel=null,ok=document.createElement('button');ok.type='button';ok.className='uidlg-b uidlg-ok'+(o.danger?' uidlg-danger':'');ok.textContent=o.okText||'ตกลง';
+   var cancel=null,ok=document.createElement('button');ok.type='button';ok.className='uidlg-b uidlg-ok';ok.textContent=o.okText||'ตกลง';
    if(o.cancelText){cancel=document.createElement('button');cancel.type='button';cancel.className='uidlg-b';cancel.textContent=o.cancelText;bar.appendChild(cancel)}
    bar.appendChild(ok);d.appendChild(bar);ov.appendChild(d);(document.body||document.documentElement).appendChild(ov);
    function done(v){document.removeEventListener('keydown',key,true);ov.remove();try{if(prev&&prev.focus&&prev.isConnected)prev.focus()}catch(e){}resolve(v)}
@@ -92,11 +87,10 @@ input,select,textarea{min-width:0}
    ok.addEventListener('click',function(){done(true)});
    if(cancel)cancel.addEventListener('click',function(){done(false)});
    ov.addEventListener('mousedown',function(e){if(e.target===ov)done(cancel?false:true)});
-   (o.danger&&cancel?cancel:ok).focus();
+   ok.focus();
   });
  }
  window.uiDialog=function(o){var p=chain.then(function(){return open(o||{})});chain=p.then(function(){},function(){});return p};
- window.uiConfirm=function(m,o){o=o||{};return window.uiDialog({title:o.title||'ยืนยันการดำเนินการ',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:o.cancelText||'ยกเลิก',danger:!!o.danger})};
  window.uiAlert=function(m,o){o=o||{};return window.uiDialog({title:o.title||'แจ้งเตือน',message:m,html:o.html,okText:o.okText||'ตกลง',cancelText:null})};
 })();
 </script>
@@ -125,33 +119,16 @@ input,select,textarea{min-width:0}
       </div>
     </div>
     <div class="px-5 pt-5 pb-2 text-[11px] tracking-wider text-[#BCAFA9] font-semibold">WORKSPACE</div>
-          <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
-        <a class="nav-link" href="01-project-hub-fixed.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span>
-        </a>
-        <a class="nav-link" href="02-customer-requirements.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span>
-        </a>
-        <a class="nav-link" href="03-quotations.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span>
-        </a>
-        <a class="nav-link" href="04-standard-prices-vendors.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span>
-        </a>
-        <a class="nav-link" href="05-boq-cost-estimation.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span>
-        </a>
-        <a class="nav-link" href="06-procurement-budget-control.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span>
-        </a>
-        <a class="nav-link" href="07-project-cost-tracking.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span>
-        </a>
-        <a class="nav-link" href="08-document-approval-center.html">
-          <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
-          <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
-        </a>
-      </nav>
+    <nav class="px-3 space-y-1" aria-label="เมนูระบบ">
+      <a class="nav-link" href="01-project-hub-fixed.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h7.5v6.5h-7.5zm9 0h7.5v4h-7.5zm-9 8.5h7.5v4h-7.5zm9-2.5h7.5v6.5h-7.5z"/></svg><span>ศูนย์รวมโครงการ</span></a>
+      <a class="nav-link" href="02-customer-requirements.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 20.25a7.5 7.5 0 0 1 15 0M18 8.25h3m-1.5-1.5v3"/></svg><span>ความต้องการลูกค้า</span></a>
+      <a class="nav-link" href="03-quotations.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h6.75L19.5 9v11.25H7.5zM14.25 3.75V9h5.25M10.5 13.5h6m-6 3h6M4.5 6.75v13.5"/></svg><span>จัดการใบเสนอราคา</span></a>
+      <a class="nav-link" href="04-standard-prices-vendors.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5 12 3l8.25 4.5L12 12 3.75 7.5ZM3.75 12 12 16.5 20.25 12M3.75 16.5 12 21l8.25-4.5"/></svg><span>ราคากลางและคู่ค้า</span></a>
+      <a class="nav-link" href="05-boq-cost-estimation.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3.75h7.5m-7.5 0v3h7.5v-3m-9 0h-1.5v16.5h15V3.75h-1.5M8.25 11.25h7.5m-7.5 3.75h7.5m-7.5 3.75h4.5"/></svg><span>BOQ และประมาณต้นทุน</span></a>
+      <a class="nav-link active" href="06-procurement-budget-control.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.5l2.1 11.1a2.25 2.25 0 0 0 2.2 1.83h9.6a2.25 2.25 0 0 0 2.2-1.83L21 7.5H5.25M9 20.25h.008v.008H9zm8.25 0h.008v.008h-.008z"/></svg><span>จัดซื้อและควบคุมงบ</span></a>
+      <a class="nav-link" href="07-project-cost-tracking.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 19.5V4.5m0 15h16.5M7.5 16.5v-4.5m4.5 4.5V7.5m4.5 9V10.5m4.5 6V6"/></svg><span>ติดตามต้นทุนโครงการ</span></a>
+      <a class="nav-link" href="08-document-approval-center.html"><svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span><span id="nav-approval-badge" class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">0</span></a>
+    </nav>
   </div>
   <div class="p-4 border-t border-white/10 space-y-3">
     <div class="rounded-lg bg-espresso-light/60 px-3 py-2.5 text-xs text-[#EDE7E4] leading-relaxed">
@@ -172,16 +149,236 @@ input,select,textarea{min-width:0}
    กลับหน้าจัดซื้อและควบคุมงบ
   </a>
   <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-3">
-   <div><div class="text-xs text-espresso-light mb-1">WORKSPACE / SITE OPERATIONS / MATERIAL CONTROL</div><h1 class="text-2xl font-bold">เบิกจ่ายวัสดุหน้างาน</h1><p class="text-sm text-espresso-light mt-1">ตัดยอดวัสดุจากรายการที่ตรวจรับแล้ว แยกตามโครงการ พร้อมดูยอดคงเหลือและของระหว่างสั่งซื้อ</p></div>
-   <div class="flex flex-wrap gap-2"><button id="newBtn" class="px-4 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-inkHover text-white text-sm font-semibold">＋ สร้างใบเบิกวัสดุ</button></div>
+   <div><div class="text-xs text-espresso-light mb-1">WORKSPACE / SITE OPERATIONS / MATERIAL CONTROL</div><h1 class="text-2xl font-bold">เบิกจ่ายวัสดุหน้างาน</h1><p class="text-sm text-espresso-light mt-1">สร้างใบเบิกวัสดุ (MR) ส่งเข้าศูนย์อนุมัติเอกสาร ระบบจะตัดสต็อกเมื่อผ่านการอนุมัติแล้ว</p></div>
+   <div class="flex flex-wrap gap-2">
+    <a href="08-document-approval-center.html" class="px-4 py-2.5 rounded-lg border border-[#D6CFCB] bg-white hover:bg-[#FAF7F5] text-sm font-semibold">ไปที่ศูนย์อนุมัติเอกสาร →</a>
+    <button id="newBtn" class="px-4 py-2.5 rounded-lg bg-terracotta hover:bg-terracotta-inkHover text-white text-sm font-semibold">＋ สร้างใบเบิกวัสดุ</button>
+   </div>
   </div>
  </div>
-</header><main class="max-w-[1700px] mx-auto p-4 sm:p-7 space-y-5"><section class="grid sm:grid-cols-3 gap-3"><div class="card p-4"><div class="text-xs muted">วัสดุรับเข้าแล้ว (รวม)</div><div id="receivedKpi" class="text-2xl font-bold mt-1">0</div></div><div class="card p-4"><div class="text-xs muted">เบิกใช้แล้ว (รวม)</div><div id="issuedKpi" class="text-2xl font-bold mt-1">0</div></div><div class="card p-4"><div class="text-xs muted">วัสดุระหว่างสั่งซื้อ / ค้างส่ง</div><div id="pendingKpi" class="text-2xl font-bold mt-1">0</div></div></section><section class="card p-4"><div class="flex flex-wrap justify-between gap-2"><h2 class="font-semibold">ยอดคงเหลือแยกตามโครงการและวัสดุ</h2><select id="projectFilter" class="field max-w-xs"><option value="">ทุกโครงการ</option></select></div><div class="overflow-x-auto mt-3"><table class="w-full text-sm min-w-[700px]"><thead class="bg-[#F7F5F3] text-xs muted"><tr><th class="p-3 text-left">โครงการ</th><th class="p-3 text-left">วัสดุ</th><th class="p-3 text-right">รับเข้า</th><th class="p-3 text-right">เบิกใช้</th><th class="p-3 text-right">คงเหลือ</th><th class="p-3 text-right">ระหว่างสั่งซื้อ</th></tr></thead><tbody id="stockRows"></tbody></table></div></section><section class="card p-4"><h2 class="font-semibold">ประวัติการเบิกวัสดุ</h2><div class="overflow-x-auto mt-3"><table class="w-full text-sm min-w-[760px]"><thead class="bg-[#F7F5F3] text-xs muted"><tr><th class="p-3 text-left">เลขที่ใบเบิก / วันที่</th><th class="p-3 text-left">โครงการ</th><th class="p-3 text-left">ผู้เบิก / ผู้อนุมัติ</th><th class="p-3 text-left">รายการวัสดุ</th><th class="p-3 text-right">จำนวน</th><th class="p-3 text-left">หมายเหตุ</th></tr></thead><tbody id="historyRows"></tbody></table></div></section></main><div id="modal" class="hidden fixed inset-0 bg-black/40 z-20 p-3 items-center justify-center"><form id="issueForm" class="bg-white rounded-2xl p-5 w-full max-w-xl space-y-3 max-h-[92vh] overflow-y-auto"><div class="flex justify-between"><h2 class="font-bold text-lg">สร้างใบเบิกวัสดุ</h2><button type="button" id="closeBtn">✕</button></div><label class="block text-xs">โครงการ<select id="project" class="field mt-1" required></select></label><label class="block text-xs">วัสดุ<select id="material" class="field mt-1" required></select></label><div id="available" class="text-xs muted"></div><label class="block text-xs">จำนวนที่เบิก<input id="qty" type="number" min="0.01" step="any" class="field mt-1" required></label><div class="grid sm:grid-cols-2 gap-3"><label class="block text-xs">ผู้เบิก<input id="requester" class="field mt-1" value="หัวหน้างาน" required></label><label class="block text-xs">ผู้อนุมัติ<input id="approver" class="field mt-1" value="ผู้จัดการโครงการ" required></label></div><label class="block text-xs">หมายเหตุ<input id="note" class="field mt-1"></label><div class="flex justify-end gap-2"><button type="button" id="cancelBtn" class="border rounded-lg px-4 py-2 text-sm">ยกเลิก</button><button class="btn">บันทึกใบเบิกและตัดสต็อก</button></div></form></div><script>
-const $=id=>document.getElementById(id),read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(d))}catch(e){return d}},write=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),fmt=n=>Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2}),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function calc(){const pos=read('cf_procurement_records').filter(x=>x.type==='PO'),issues=read('cf_material_issues_v1');let stock={};pos.forEach(po=>(po.items||[{name:po.item,qty:1}]).forEach(it=>{let k=po.project+'||'+it.name;let v=stock[k]||(stock[k]={project:po.project,name:it.name,received:0,pending:0,issued:0});v.received+=Number(it.receivedQty||0);v.pending+=Math.max(0,Number(it.qty||0)-Number(it.receivedQty||0))}));issues.forEach(r=>{let k=r.project+'||'+r.material;if(stock[k])stock[k].issued+=Number(r.qty||0);else stock[k]={project:r.project,name:r.material,received:0,pending:0,issued:Number(r.qty||0)}});return Object.values(stock).map(x=>({...x,balance:x.received-x.issued}))}
-function render(){let s=calc(),f=$('projectFilter').value;$('receivedKpi').textContent=fmt(s.reduce((a,x)=>a+x.received,0));$('issuedKpi').textContent=fmt(s.reduce((a,x)=>a+x.issued,0));$('pendingKpi').textContent=fmt(s.reduce((a,x)=>a+x.pending,0));let projects=[...new Set(s.map(x=>x.project))];let old=$('projectFilter').value;$('projectFilter').innerHTML='<option value="">ทุกโครงการ</option>'+projects.map(x=>`<option>${esc(x)}</option>`).join('');$('projectFilter').value=old;$('stockRows').innerHTML=s.filter(x=>!f||x.project===f).map(x=>`<tr class="border-t"><td class="p-3">${esc(x.project)}</td><td class="p-3">${esc(x.name)}</td><td class="p-3 text-right">${fmt(x.received)}</td><td class="p-3 text-right">${fmt(x.issued)}</td><td class="p-3 text-right font-bold ${x.balance<0?'text-red-600':''}">${fmt(x.balance)}</td><td class="p-3 text-right">${fmt(x.pending)}</td></tr>`).join('')||'<tr><td colspan="6" class="p-5 text-center muted">ยังไม่มีวัสดุที่ตรวจรับจาก PO</td></tr>';$('historyRows').innerHTML=read('cf_material_issues_v1').map(x=>`<tr class="border-t"><td class="p-3">${esc(x.id)}<div class="text-xs muted">${new Date(x.date).toLocaleString('th-TH')}</div></td><td class="p-3">${esc(x.project)}</td><td class="p-3">${esc(x.requester)} / ${esc(x.approver)}</td><td class="p-3">${esc(x.material)}</td><td class="p-3 text-right">${fmt(x.qty)} ${esc(x.unit||'')}</td><td class="p-3">${esc(x.note||'—')}</td></tr>`).join('')||'<tr><td colspan="6" class="p-5 text-center muted">ยังไม่มีประวัติการเบิก</td></tr>'}
-function open(){let s=calc().filter(x=>x.balance>0);let projects=[...new Set(s.map(x=>x.project))];$('project').innerHTML=projects.map(x=>`<option>${esc(x)}</option>`).join('');fillMaterials();$('modal').classList.remove('hidden');$('modal').classList.add('flex')}function fillMaterials(){let p=$('project').value,s=calc().filter(x=>x.project===p&&x.balance>0);$('material').innerHTML=s.map(x=>`<option value="${esc(x.name)}" data-balance="${x.balance}">${esc(x.name)} · คงเหลือ ${fmt(x.balance)}</option>`).join('');showAvail()}function showAvail(){let o=$('material').selectedOptions[0];$('available').textContent=o?'คงเหลือที่เบิกได้: '+fmt(o.dataset.balance):'ไม่มีวัสดุคงเหลือให้เบิก';$('qty').max=o?.dataset.balance||0}
-$('newBtn').onclick=open;$('closeBtn').onclick=$('cancelBtn').onclick=()=>$('modal').classList.add('hidden');$('project').onchange=fillMaterials;$('material').onchange=showAvail;$('projectFilter').onchange=render;$('issueForm').onsubmit=e=>{e.preventDefault();let o=$('material').selectedOptions[0],q=Number($('qty').value),balance=Number(o?.dataset.balance||0);if(!o||q<=0||q>balance){uiAlert('จำนวนเบิกต้องมากกว่า 0 และไม่เกินยอดคงเหลือ',{title:'จำนวนเบิกไม่ถูกต้อง'});return}let rows=read('cf_material_issues_v1');rows.unshift({id:'MI-'+Date.now(),date:new Date().toISOString(),project:$('project').value,material:o.value,qty:q,requester:$('requester').value.trim(),approver:$('approver').value.trim(),note:$('note').value.trim()});write('cf_material_issues_v1',rows);$('modal').classList.add('hidden');$('issueForm').reset();render()};render();
+</header>
+<main class="max-w-[1700px] mx-auto w-full p-4 sm:p-7 space-y-5">
+ <section class="grid sm:grid-cols-4 gap-3">
+  <div class="card p-4"><div class="text-xs muted">วัสดุรับเข้าแล้ว (รวม)</div><div id="receivedKpi" class="text-2xl font-bold tabular-nums mt-1">0</div></div>
+  <div class="card p-4"><div class="text-xs muted">เบิกใช้แล้ว · อนุมัติแล้ว</div><div id="issuedKpi" class="text-2xl font-bold tabular-nums mt-1">0</div></div>
+  <div class="card p-4"><div class="text-xs muted">ใบเบิกรออนุมัติ (จองสต็อก)</div><div id="reservedKpi" class="text-2xl font-bold tabular-nums text-[#B44B12] mt-1">0</div></div>
+  <div class="card p-4"><div class="text-xs muted">วัสดุระหว่างสั่งซื้อ / ค้างส่ง</div><div id="pendingKpi" class="text-2xl font-bold tabular-nums mt-1">0</div></div>
+ </section>
+
+ <section class="card p-4">
+  <div class="flex flex-wrap justify-between items-center gap-2">
+   <div><h2 class="font-semibold">ยอดคงเหลือแยกตามโครงการและวัสดุ</h2><p class="text-xs muted">สต็อกจะถูกตัดจริงเมื่อใบเบิกผ่านการอนุมัติในศูนย์อนุมัติเอกสาร</p></div>
+   <select id="projectFilter" class="field max-w-xs"><option value="">ทุกโครงการ</option></select>
+  </div>
+  <div class="overflow-x-auto mt-3">
+   <table class="w-full text-sm min-w-[820px]">
+    <thead class="bg-[#F7F5F3] text-xs muted">
+     <tr>
+      <th class="p-3 text-left">โครงการ</th>
+      <th class="p-3 text-left">วัสดุ</th>
+      <th class="p-3 text-right">รับเข้า</th>
+      <th class="p-3 text-right">ตัดสต็อกแล้ว</th>
+      <th class="p-3 text-right">คงเหลือในคลัง</th>
+      <th class="p-3 text-right">รออนุมัติเบิก</th>
+      <th class="p-3 text-right">พร้อมเบิก</th>
+      <th class="p-3 text-right">ระหว่างสั่งซื้อ</th>
+     </tr>
+    </thead>
+    <tbody id="stockRows"></tbody>
+   </table>
+  </div>
+ </section>
+
+ <section class="card p-4">
+  <h2 class="font-semibold">ประวัติและสถานะใบเบิกวัสดุ</h2>
+  <div class="overflow-x-auto mt-3">
+   <table class="w-full text-sm min-w-[860px]">
+    <thead class="bg-[#F7F5F3] text-xs muted">
+     <tr>
+      <th class="p-3 text-left">เลขที่ใบเบิก / วันที่</th>
+      <th class="p-3 text-left">โครงการ</th>
+      <th class="p-3 text-left">ผู้เบิก / ผู้อนุมัติ</th>
+      <th class="p-3 text-left">รายการวัสดุ</th>
+      <th class="p-3 text-right">จำนวน</th>
+      <th class="p-3 text-left">สถานะ</th>
+      <th class="p-3 text-left">หมายเหตุ</th>
+     </tr>
+    </thead>
+    <tbody id="historyRows"></tbody>
+   </table>
+  </div>
+ </section>
+</main>
+
+<div id="modal" class="hidden fixed inset-0 bg-black/40 z-20 p-3 items-center justify-center">
+ <form id="issueForm" class="bg-white rounded-2xl p-5 w-full max-w-xl space-y-3 max-h-[92vh] overflow-y-auto">
+  <div class="flex justify-between items-center"><h2 class="font-bold text-lg">สร้างใบเบิกวัสดุ (ส่งขออนุมัติ)</h2><button type="button" id="closeBtn" class="px-2 py-1 rounded hover:bg-[#F5F2F0]">✕</button></div>
+  <label class="block text-xs font-medium">โครงการ<select id="project" class="field mt-1" required></select></label>
+  <label class="block text-xs font-medium">วัสดุ<select id="material" class="field mt-1" required></select></label>
+  <div id="available" class="text-xs muted"></div>
+  <label class="block text-xs font-medium">จำนวนที่เบิก<input id="qty" type="number" min="0.01" step="any" class="field mt-1" required></label>
+  <div class="grid sm:grid-cols-2 gap-3">
+   <label class="block text-xs font-medium">ผู้เบิก<input id="requester" class="field mt-1" value="หัวหน้างาน" required></label>
+   <label class="block text-xs font-medium">ผู้อนุมัติ<input id="approver" class="field mt-1" value="สมชาย วัฒนากุล" required></label>
+  </div>
+  <label class="block text-xs font-medium">หมายเหตุ / จุดใช้งาน<input id="note" class="field mt-1" placeholder="เช่น ใช้สำหรับงานเทพื้นชั้น 2"></label>
+  <div class="rounded-lg bg-[#FFF7F0] border border-[#E9C5A9] p-3 text-xs text-[#7A3B16]">ใบเบิกนี้จะถูกส่งไปยัง <strong>ศูนย์อนุมัติเอกสาร (หน้า 08)</strong> เพื่อรออนุมัติก่อนตัดสต็อกจริง</div>
+  <div class="flex justify-end gap-2 pt-1">
+   <button type="button" id="cancelBtn" class="border rounded-lg px-4 py-2 text-sm">ยกเลิก</button>
+   <button type="submit" class="btn">ส่งใบเบิกขออนุมัติ</button>
+  </div>
+ </form>
+</div>
+
+<script>
+const $=id=>document.getElementById(id),
+read=(k,d=[])=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return Array.isArray(v)?v:d}catch(e){return d}},
+write=(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+fmt=n=>Number(n||0).toLocaleString('th-TH',{maximumFractionDigits:2}),
+esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function issueState(r){
+ const s=String(r.status||'').trim();
+ if(!s)return 'approved'; // รองรับรายการเก่าที่เคยบันทึกก่อนมีระบบอนุมัติ
+ if(/ส่งกลับ|แก้ไข|ไม่อนุมัติ|ยกเลิก/.test(s))return 'returned';
+ if(/อนุมัติ|ตัดสต็อกแล้ว|เบิกแล้ว/.test(s))return 'approved';
+ return 'pending';
+}
+
+function calc(){
+ const pos=read('cf_procurement_records').filter(x=>x.type==='PO'),
+ issues=read('cf_material_issues_v1');
+ let stock={};
+ pos.forEach(po=>(po.items||[{name:po.item,qty:1,unit:'',unitPrice:po.amount}]).forEach(it=>{
+  let k=po.project+'||'+it.name;
+  let v=stock[k]||(stock[k]={project:po.project,name:it.name,unit:it.unit||'',unitPrice:Number(it.unitPrice||0),received:0,pending:0,issued:0,reserved:0});
+  v.received+=Number(it.receivedQty||0);
+  v.pending+=Math.max(0,Number(it.qty||0)-Number(it.receivedQty||0));
+  if(!v.unit&&it.unit)v.unit=it.unit;
+  if(!v.unitPrice&&it.unitPrice)v.unitPrice=Number(it.unitPrice||0);
+ }));
+ issues.forEach(r=>{
+  let k=r.project+'||'+r.material;
+  let st=issueState(r),q=Number(r.qty||0);
+  let v=stock[k]||(stock[k]={project:r.project,name:r.material,unit:r.unit||'',unitPrice:Number(r.unitPrice||0),received:0,pending:0,issued:0,reserved:0});
+  if(st==='approved')v.issued+=q;
+  else if(st==='pending')v.reserved+=q;
+ });
+ return Object.values(stock).map(x=>({
+  ...x,
+  balance:x.received-x.issued,
+  available:x.received-x.issued-x.reserved
+ }));
+}
+
+function statusBadge(r){
+ const st=issueState(r);
+ if(st==='approved')return '<span class="status status-accepted">อนุมัติแล้ว · ตัดสต็อกแล้ว</span>';
+ if(st==='returned')return '<span class="status status-revise">ส่งกลับแก้ไข</span>';
+ return '<span class="status status-review">รออนุมัติ</span>';
+}
+
+function render(){
+ let s=calc(),f=$('projectFilter').value;
+ $('receivedKpi').textContent=fmt(s.reduce((a,x)=>a+x.received,0));
+ $('issuedKpi').textContent=fmt(s.reduce((a,x)=>a+x.issued,0));
+ $('reservedKpi').textContent=fmt(s.reduce((a,x)=>a+x.reserved,0));
+ $('pendingKpi').textContent=fmt(s.reduce((a,x)=>a+x.pending,0));
+
+ let projects=[...new Set(s.map(x=>x.project))];
+ let old=$('projectFilter').value;
+ $('projectFilter').innerHTML='<option value="">ทุกโครงการ</option>'+projects.map(x=>`<option>${esc(x)}</option>`).join('');
+ $('projectFilter').value=old;
+
+ $('stockRows').innerHTML=s.filter(x=>!f||x.project===f).map(x=>`<tr class="border-t">
+  <td class="p-3">${esc(x.project)}</td>
+  <td class="p-3">${esc(x.name)}</td>
+  <td class="p-3 text-right tabular-nums">${fmt(x.received)}</td>
+  <td class="p-3 text-right tabular-nums">${fmt(x.issued)}</td>
+  <td class="p-3 text-right tabular-nums font-semibold ${x.balance<0?'text-red-600':''}">${fmt(x.balance)}</td>
+  <td class="p-3 text-right tabular-nums text-[#B44B12]">${x.reserved>0?fmt(x.reserved):'—'}</td>
+  <td class="p-3 text-right tabular-nums font-bold ${x.available<=0?'text-red-600':'text-[#426044]'}">${fmt(x.available)}</td>
+  <td class="p-3 text-right tabular-nums">${fmt(x.pending)}</td>
+ </tr>`).join('')||'<tr><td colspan="8" class="p-5 text-center muted">ยังไม่มีวัสดุที่ตรวจรับจาก PO</td></tr>';
+
+ $('historyRows').innerHTML=read('cf_material_issues_v1').map(x=>`<tr class="border-t">
+  <td class="p-3 font-medium">${esc(x.id)}<div class="text-xs muted">${new Date(x.date).toLocaleString('th-TH')}</div></td>
+  <td class="p-3">${esc(x.project)}</td>
+  <td class="p-3">${esc(x.requester)} / ${esc(x.approver||'—')}</td>
+  <td class="p-3">${esc(x.material)}</td>
+  <td class="p-3 text-right tabular-nums font-semibold">${fmt(x.qty)} ${esc(x.unit||'')}</td>
+  <td class="p-3">${statusBadge(x)}</td>
+  <td class="p-3">${esc(x.note||'—')}${x.approvalNote?`<div class="text-xs text-[#9F3434] mt-0.5">ความเห็นผู้อนุมัติ: ${esc(x.approvalNote)}</div>`:''}</td>
+ </tr>`).join('')||'<tr><td colspan="7" class="p-5 text-center muted">ยังไม่มีประวัติการเบิก</td></tr>';
+}
+
+function open(){
+ let s=calc().filter(x=>x.available>0);
+ if(!s.length){
+  uiAlert('ไม่มีวัสดุคงเหลือพร้อมเบิกในขณะนี้ (อาจยังไม่ได้ตรวจรับของเข้าคลัง หรือมียอดรออนุมัติเบิกเต็มจำนวนแล้ว)',{title:'ไม่สามารถสร้างใบเบิกได้'});
+  return;
+ }
+ let projects=[...new Set(s.map(x=>x.project))];
+ $('project').innerHTML=projects.map(x=>`<option>${esc(x)}</option>`).join('');
+ fillMaterials();
+ $('modal').classList.remove('hidden');
+ $('modal').classList.add('flex');
+}
+
+function fillMaterials(){
+ let p=$('project').value,s=calc().filter(x=>x.project===p&&x.available>0);
+ $('material').innerHTML=s.map(x=>`<option value="${esc(x.name)}" data-available="${x.available}" data-unit="${esc(x.unit||'')}" data-price="${x.unitPrice||0}">${esc(x.name)} · พร้อมเบิก ${fmt(x.available)} ${esc(x.unit||'')}</option>`).join('');
+ showAvail();
+}
+
+function showAvail(){
+ let o=$('material').selectedOptions[0];
+ $('available').textContent=o?`ยอดพร้อมเบิก (หักใบเบิกที่รออนุมัติแล้ว): ${fmt(o.dataset.available)} ${o.dataset.unit||''}`:'ไม่มีวัสดุพร้อมเบิก';
+ $('qty').max=o?.dataset.available||0;
+}
+
+$('newBtn').onclick=open;
+$('closeBtn').onclick=$('cancelBtn').onclick=()=>$('modal').classList.add('hidden');
+$('project').onchange=fillMaterials;
+$('material').onchange=showAvail;
+$('projectFilter').onchange=render;
+
+$('issueForm').onsubmit=async e=>{
+ e.preventDefault();
+ let o=$('material').selectedOptions[0],q=Number($('qty').value),avail=Number(o?.dataset.available||0);
+ if(!o||q<=0||q>avail){
+  uiAlert('จำนวนเบิกต้องมากกว่า 0 และไม่เกินยอดพร้อมเบิกคงเหลือ ('+fmt(avail)+')',{title:'จำนวนเบิกไม่ถูกต้อง'});
+  return;
+ }
+ let rows=read('cf_material_issues_v1');
+ let maxNo=Math.max(0,...rows.map(r=>Number(String(r.id).split('-').pop())||0));
+ let docId='MR-2026-'+String(maxNo+1).padStart(3,'0');
+ let unitPrice=Number(o.dataset.price||0);
+ rows.unshift({
+  id:docId,
+  type:'MR',
+  date:new Date().toISOString(),
+  project:$('project').value,
+  material:o.value,
+  unit:o.dataset.unit||'',
+  unitPrice:unitPrice,
+  amount:q*unitPrice,
+  qty:q,
+  requester:$('requester').value.trim(),
+  approver:$('approver').value.trim(),
+  status:'รออนุมัติ',
+  note:$('note').value.trim()
+ });
+ write('cf_material_issues_v1',rows);
+ $('modal').classList.add('hidden');
+ $('issueForm').reset();
+ render();
+ await uiAlert('สร้างใบเบิกวัสดุ '+docId+' และส่งเข้าศูนย์อนุมัติเอกสารเรียบร้อยแล้ว\nระบบจะตัดสต็อกจริงเมื่อได้รับการอนุมัติ',{title:'ส่งใบเบิกขออนุมัติแล้ว'});
+};
+
+window.addEventListener('storage',render);
+window.addEventListener('pageshow',render);
+render();
 </script>
 </div></div>
 <script>
@@ -190,5 +387,6 @@ function closeMenu(){sidebar.classList.remove("open");backdrop.classList.add("hi
 function openMenu(){sidebar.classList.add("open");backdrop.classList.remove("hidden");menuBtn.setAttribute("aria-expanded","true");document.body.classList.add("menu-open");closeBtn.focus()}
 menuBtn.addEventListener("click",()=>sidebar.classList.contains("open")?closeMenu():openMenu());closeBtn.addEventListener("click",closeMenu);backdrop.addEventListener("click",closeMenu);sidebar.querySelectorAll("a.nav-link").forEach(a=>a.addEventListener("click",closeMenu));window.addEventListener("resize",()=>{if(window.innerWidth>=1024)closeMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 </script>
+<script src="nav-approval-badge.js"></script>
 </body>
 </html>

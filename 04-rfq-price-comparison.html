@@ -93,7 +93,7 @@ input,select,textarea{min-width:0}
         </a>
         <a class="nav-link" href="08-document-approval-center.html">
           <svg fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 3.75h9l3 3v13.5h-15V3.75h3Zm2.25 8.25 1.5 1.5 3-3.75M9 17.25h6"/></svg><span>ศูนย์อนุมัติเอกสาร</span>
-          <span class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">4</span>
+          <span id="nav-approval-badge" class="ml-auto min-w-5 h-5 px-1 rounded-full bg-ochre-bg text-ochre-text text-[11px] font-bold grid place-items-center">0</span>
         </a>
       </nav>
   </div>
@@ -132,5 +132,6 @@ function closeMenu(){sidebar.classList.remove("open");backdrop.classList.add("hi
 function openMenu(){sidebar.classList.add("open");backdrop.classList.remove("hidden");menuBtn.setAttribute("aria-expanded","true");document.body.classList.add("menu-open");closeBtn.focus()}
 menuBtn.addEventListener("click",()=>sidebar.classList.contains("open")?closeMenu():openMenu());closeBtn.addEventListener("click",closeMenu);backdrop.addEventListener("click",closeMenu);sidebar.querySelectorAll("a.nav-link").forEach(a=>a.addEventListener("click",closeMenu));window.addEventListener("resize",()=>{if(window.innerWidth>=1024)closeMenu()});document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 </script>
+<script src="nav-approval-badge.js"></script>
 </body>
 </html>
